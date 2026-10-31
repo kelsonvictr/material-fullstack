@@ -1,0 +1,44 @@
+{
+  "C01": [
+    {
+      "role": "LLM",
+      "text": "Peça três: a esteira. O find All devolve uma lista de entidades."
+    }
+  ],
+  "C02": [
+    {
+      "role": "LIA",
+      "text": "Mas o Controller só fala DTO. E agora, um por um?"
+    }
+  ],
+  "C03": [
+    {
+      "role": "BETO",
+      "text": "Eu faço um for, crio uma lista nova e adiciono um por um..."
+    }
+  ],
+  "C04": [
+    {
+      "role": "LLM",
+      "text": "Funciona. Mas pegar cada item, transformar e juntar é tão comum que tem um jeito curto."
+    }
+  ],
+  "C05": [
+    {
+      "role": "LLM",
+      "text": "O stream liga a esteira. O map transforma cada produto em comprovante. E o to List junta tudo na caixa."
+    }
+  ],
+  "C06": [
+    {
+      "role": "LIA",
+      "text": "E a setinha da lambda é hífen e sinal de maior. Não copia aquele símbolo de seta!"
+    }
+  ],
+  "C07": [
+    {
+      "role": "LLM",
+      "text": "Essa é a esteira: entram três produtos, saem três comprovantes."
+    }
+  ]
+}

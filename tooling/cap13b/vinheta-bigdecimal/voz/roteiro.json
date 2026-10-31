@@ -1,0 +1,44 @@
+{
+  "C01": [
+    {
+      "role": "LLM",
+      "text": "Peça dois: o Big Decimal. Na cantina, a bala custa dez centavos, e o chiclete, vinte."
+    }
+  ],
+  "C02": [
+    {
+      "role": "BETO",
+      "text": "Somei em double: zero vírgula três... e mais um monte de quatro no final!"
+    }
+  ],
+  "C03": [
+    {
+      "role": "LIA",
+      "text": "Trinta centavos e uns quebradinhos? Quem leva esse troco?"
+    }
+  ],
+  "C04": [
+    {
+      "role": "LLM",
+      "text": "O double guarda o número em binário, e um décimo não cabe exato lá dentro."
+    }
+  ],
+  "C05": [
+    {
+      "role": "LLM",
+      "text": "Então dinheiro vira Big Decimal, e a coluna vira numeric dez vírgula dois: oito dígitos de reais e dois de centavos."
+    }
+  ],
+  "C06": [
+    {
+      "role": "LLM",
+      "text": "Esse é o Big Decimal: dinheiro não é double."
+    }
+  ],
+  "C07": [
+    {
+      "role": "BETO",
+      "text": "Trinta centavos. Redondinho, professor Kelson!"
+    }
+  ]
+}

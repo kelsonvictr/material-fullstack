@@ -1,0 +1,44 @@
+{
+  "C01": [
+    {
+      "role": "LLM",
+      "text": "Peça seis: o tratador de erros. A porta barrou o produto, mas o quatrocentos chegou mudo."
+    }
+  ],
+  "C02": [
+    {
+      "role": "LIA",
+      "text": "Barrou por quê? O nome? O preço? Os dois?"
+    }
+  ],
+  "C03": [
+    {
+      "role": "LLM",
+      "text": "Então a recepção explica o não. Uma classe com arroba Rest Controller Advice atende todos os Controllers."
+    }
+  ],
+  "C04": [
+    {
+      "role": "LLM",
+      "text": "Ela pega cada campo recusado e devolve a mensagem que você escreveu no DTO."
+    }
+  ],
+  "C05": [
+    {
+      "role": "BETO",
+      "text": "Nome: o nome é obrigatório. Agora sim!"
+    }
+  ],
+  "C06": [
+    {
+      "role": "LLM",
+      "text": "E uma linha no application properties faz o quatrocentos e quatro mostrar a mensagem também."
+    }
+  ],
+  "C07": [
+    {
+      "role": "LLM",
+      "text": "Esse é o tratador de erros: o não vem com o porquê."
+    }
+  ]
+}

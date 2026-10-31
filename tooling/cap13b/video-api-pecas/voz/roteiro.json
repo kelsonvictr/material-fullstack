@@ -1,0 +1,188 @@
+{
+  "C01": [
+    {
+      "role": "LLM",
+      "text": "No Cap 12, a API do Gestor Pro funcionou: fornecedor entra, fornecedor sai. Linda."
+    }
+  ],
+  "C02": [
+    {
+      "role": "LLM",
+      "text": "Mas alguém manda um id no corpo do POST... e o teclado vira mouse."
+    }
+  ],
+  "C03": [
+    {
+      "role": "BETO",
+      "text": "Eu só cadastrei um produto novo!"
+    }
+  ],
+  "C04": [
+    {
+      "role": "LLM",
+      "text": "Então a API ganha um formulário na entrada e um comprovante na saída."
+    }
+  ],
+  "C05": [
+    {
+      "role": "BETO",
+      "text": "Mandei o id de novo... e ele nem entrou!"
+    }
+  ],
+  "C06": [
+    {
+      "role": "LLM",
+      "text": "Esse é o DTO. Quem chama não escolhe o id."
+    }
+  ],
+  "C07": [
+    {
+      "role": "LLM",
+      "text": "Mas o preço vinha em double. Dez centavos mais vinte dá trinta... e uns quebradinhos."
+    }
+  ],
+  "C08": [
+    {
+      "role": "LIA",
+      "text": "Quem ficou com o troco quebrado?"
+    }
+  ],
+  "C09": [
+    {
+      "role": "LLM",
+      "text": "Então dinheiro vira Big Decimal: conta exata, com duas casas."
+    }
+  ],
+  "C10": [
+    {
+      "role": "LLM",
+      "text": "Esse é o Big Decimal. Dinheiro não é double."
+    }
+  ],
+  "C11": [
+    {
+      "role": "LLM",
+      "text": "Mas o banco devolve uma lista de entidades, e a resposta precisa de um comprovante para cada produto."
+    }
+  ],
+  "C12": [
+    {
+      "role": "LLM",
+      "text": "Então a lista passa pela esteira: entra produto, sai comprovante."
+    }
+  ],
+  "C13": [
+    {
+      "role": "LLM",
+      "text": "Essa é a esteira: stream, map e to List."
+    }
+  ],
+  "C14": [
+    {
+      "role": "LLM",
+      "text": "Mas alguém pede o produto noventa e nove mil... e a API responde duzentos, com nada dentro."
+    }
+  ],
+  "C15": [
+    {
+      "role": "BETO",
+      "text": "Deu certo... só que não veio nada?"
+    }
+  ],
+  "C16": [
+    {
+      "role": "LLM",
+      "text": "Então o Service abre a caixa. Veio vazia? O or Else Throw lança o erro: quatro zero quatro."
+    }
+  ],
+  "C17": [
+    {
+      "role": "LIA",
+      "text": "E repara nos parênteses vazios antes da seta: a receita do erro não recebe nada."
+    }
+  ],
+  "C18": [
+    {
+      "role": "LLM",
+      "text": "Esse é o quatro zero quatro. Não existe é não existe."
+    }
+  ],
+  "C19": [
+    {
+      "role": "LLM",
+      "text": "Mas um produto sem nome chega... e vai direto para o banco."
+    }
+  ],
+  "C20": [
+    {
+      "role": "LLM",
+      "text": "Então a porta ganha um segurança: o arroba Valid, com as regras escritas no DTO."
+    }
+  ],
+  "C21": [
+    {
+      "role": "LLM",
+      "text": "Esse é o arroba Valid. Lixo para na porta."
+    }
+  ],
+  "C22": [
+    {
+      "role": "LLM",
+      "text": "Mas o quatrocentos chega mudo. Barrou por quê?"
+    }
+  ],
+  "C23": [
+    {
+      "role": "LIA",
+      "text": "O nome? O preço? Os dois?"
+    }
+  ],
+  "C24": [
+    {
+      "role": "LLM",
+      "text": "Então a recepção explica o não, campo por campo."
+    }
+  ],
+  "C25": [
+    {
+      "role": "LLM",
+      "text": "Esse é o tratador de erros. O não vem com o porquê."
+    }
+  ],
+  "C26": [
+    {
+      "role": "LLM",
+      "text": "Mas o produto não sabe de quem ele vem."
+    }
+  ],
+  "C27": [
+    {
+      "role": "LLM",
+      "text": "Então ele aponta para a ficha do fornecedor, e o banco garante a ligação."
+    }
+  ],
+  "C28": [
+    {
+      "role": "LLM",
+      "text": "Esse é o Many To One. Muitos produtos, um fornecedor."
+    }
+  ],
+  "C29": [
+    {
+      "role": "LLM",
+      "text": "Parabéns! Sete peças, uma API profissional."
+    }
+  ],
+  "C30": [
+    {
+      "role": "LIA",
+      "text": "E o Cliente segue a mesma receita! O professor Kelson conferiu."
+    }
+  ],
+  "C31": [
+    {
+      "role": "LLM",
+      "text": "Na Programa Aí, a gente monta peça por peça. Agora abre o IntelliJ!"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>Peça 5 · @Valid · Cap 13b · Programa AI</title>
+<link rel="stylesheet" href="assets/hud.css" />
+<script type="importmap">{"imports": {"three": "./assets/vendor/three.module.js", "three/addons/": "./assets/vendor/addons/"}}</script>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/timings.js"></script>
+<script src="assets/digita.js"></script>
+</head>
+<body class="h" style="width:1920px;height:1080px">
+<div id="root" data-composition-id="main" data-start="0" data-duration="41.12" data-width="1920" data-height="1080" data-fps="30">
+  <canvas id="cena" width="1920" height="1080"></canvas>
+  <div id="rotulos"></div>
+  <div id="editor"><div class="barra"><i></i><i></i><i></i><span id="editor-titulo" data-layout-ignore>IntelliJ</span></div><div id="editor-texto"></div></div>
+  <div id="pecas">PEÇAS <b id="pecas-n">0/7</b></div>
+  <div id="titulo-peca"><span id="titulo-letra"></span><span id="titulo-nome"></span></div>
+  <div id="legenda"><span id="palavra"></span></div>
+  <div id="carimbo">CONFERIDO<small>PROF. KELSON · PROGRAMA AI</small></div>
+  <div id="fim"><img src="assets/logo-full.svg" alt="Programa AI" /><h1>A API <em>peça por peça</em></h1><p>Cap 13 · Prof. Kelson · Programa AI</p></div>
+<audio id="trilha" src="assets/trilha.mp3" data-start="0" data-duration="41.12" data-track-index="9" data-volume="0.28"></audio>
+<audio id="voz-C01" src="assets/voz/llm-018b0e3a0b9019322185.mp3" data-start="0.8" data-duration="5.387" data-track-index="8"></audio>
+<audio id="voz-C02" src="assets/voz/beto-a04a785cf05c8aa3426a.mp3" data-start="6.587" data-duration="1.811" data-track-index="8"></audio>
+<audio id="voz-C03" src="assets/voz/lia-9e0eaa5979230a499c4c.mp3" data-start="8.798" data-duration="2.694" data-track-index="8"></audio>
+<audio id="voz-C04" src="assets/voz/llm-75bc56ee4861d21b9d00.mp3" data-start="11.892" data-duration="8.266" data-track-index="8"></audio>
+<audio id="voz-C05" src="assets/voz/llm-249a7750e4785a2b6c82.mp3" data-start="20.558" data-duration="5.526" data-track-index="8"></audio>
+<audio id="voz-C06" src="assets/voz/beto-4876b8f1896dfcdc58fb.mp3" data-start="26.484" data-duration="2.508" data-track-index="8"></audio>
+<audio id="voz-C07" src="assets/voz/lia-606919b0824e6c7293bc.mp3" data-start="29.392" data-duration="3.158" data-track-index="8"></audio>
+<audio id="voz-C08" src="assets/voz/llm-648f8e03e39d99f6b7b7.mp3" data-start="32.95" data-duration="3.669" data-track-index="8"></audio>
+<audio id="sfx-000" src="assets/sfx/whoosh.mp3" data-start="2.9" data-duration="0.45" data-track-index="7" data-volume="0.7"></audio>
+<audio id="sfx-001" src="assets/sfx/erro.mp3" data-start="7.187" data-duration="0.62" data-track-index="7" data-volume="0.7"></audio>
+<audio id="sfx-002" src="assets/sfx/digita.mp3" data-start="12.042" data-duration="2.2" data-track-index="7" data-volume="0.35"></audio>
+<audio id="sfx-003" src="assets/sfx/pop.mp3" data-start="12.372" data-duration="0.18" data-track-index="6" data-volume="0.7"></audio>
+<audio id="sfx-004" src="assets/sfx/boom.mp3" data-start="22.978" data-duration="0.7" data-track-index="7" data-volume="0.7"></audio>
+<audio id="sfx-005" src="assets/sfx/ding.mp3" data-start="33.45" data-duration="0.9" data-track-index="7" data-volume="0.7"></audio>
+<audio id="sfx-006" src="assets/sfx/whoosh.mp3" data-start="37.919" data-duration="0.45" data-track-index="7" data-volume="0.7"></audio>
+</div>
+<script>
+  // A cena 3D é desenhada pelo hf-seek (scene.js); a linha do tempo GSAP só registra a composição.
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = gsap.timeline({ paused: true });
+</script>
+<script type="module" src="assets/scene.js"></script>
+</body>
+</html>

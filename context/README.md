@@ -26,6 +26,7 @@ A ideia (Spec-Driven Development) é simples: **nunca perder o contexto** — qu
 | [12-plano-cap-12-spring.md](12-plano-cap-12-spring.md) | Plano e implementação do Cap 12: Initializr, Docker/PostgreSQL, SQL, IntelliJ/JDK 21 e CRUD de Fornecedor; checkpoints e validação |
 | [12a-plano-teoria-http.md](12a-plano-teoria-http.md) | Parte 0 do Cap 12: HTTP, API e REST com o filme HyperFrames `jornada-http` (6 fluxos, player controlado pelo professor), labs de status e de endpoints |
 | [13-plano-cap-13-dto-validacao.md](13-plano-cap-13-dto-validacao.md) | Plano e implementação do Cap 13: Produto com DTO/record (conversão no Service, sem Mapper desde 24/10), BigDecimal, lambda/stream, 404, Bean Validation (400), tratador de erros, @ManyToOne e Cliente feito pelo aluno; fonte única `tooling/cap13/` + build e validadores |
+| [13b-guia-telao.md](13b-guia-telao.md) | Cap 13b: guia de telão do Cap 13 (7 peças × Fornecedor da turma 06), vídeos 3D "peça por peça", fluxos animados, `() ->` em destaque |
 
 ## Regra de ouro
 

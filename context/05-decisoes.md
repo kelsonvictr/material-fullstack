@@ -972,6 +972,13 @@ que veio do banco.
 - Cliente igual (6 arquivos, não 7). LAB 03 ficou com 7 peças (sem a peça Mapper).
 - O Mapper pode voltar mais tarde como refatoração, quando a repetição dos `set` incomodar.
 
+## 2026-10-31 — Cap 13b: guia de telão das novidades do Cap 13
+
+Pedido do prof: vídeos no estilo do "SOLID peça por peça" + fluxos animados de tudo o que Produto e
+Cliente têm de novo em relação ao Fornecedor, num capítulo à parte, "guia rápido e muito ilustrativo"
+para abrir antes e durante a explicação do código; `orElseThrow(() -> …)` com destaque próprio.
+Comparações contra o Fornecedor real da turma 06 (sem DELETE). Detalhes em `13b-guia-telao.md`.
+
 ## Pendências reconhecidas
 - Planejar em detalhe os **Caps 6–9** (React: state → efeitos/dados → router → integração).
   Caps 4 e 5 já fixaram o tom, o setup Vite base e a Mini-loja como artefato contínuo do arco React.

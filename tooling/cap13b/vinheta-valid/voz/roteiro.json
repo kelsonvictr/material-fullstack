@@ -1,0 +1,50 @@
+{
+  "C01": [
+    {
+      "role": "LLM",
+      "text": "Peça cinco: a porta. Chega um produto sem nome e com preço negativo."
+    }
+  ],
+  "C02": [
+    {
+      "role": "BETO",
+      "text": "E o Cap 12 gravou assim mesmo!"
+    }
+  ],
+  "C03": [
+    {
+      "role": "LIA",
+      "text": "Um produto chamado nada, por menos cinco reais?"
+    }
+  ],
+  "C04": [
+    {
+      "role": "LLM",
+      "text": "Então as regras vão para o próprio DTO: arroba Not Blank no nome, arroba Positive no preço."
+    }
+  ],
+  "C05": [
+    {
+      "role": "LLM",
+      "text": "E o arroba Valid no Controller confere tudo antes de o método começar."
+    }
+  ],
+  "C06": [
+    {
+      "role": "BETO",
+      "text": "Barrado na porta: quatrocentos, Bad Request!"
+    }
+  ],
+  "C07": [
+    {
+      "role": "LIA",
+      "text": "E no Cliente, o arroba Email confere o formato do e-mail."
+    }
+  ],
+  "C08": [
+    {
+      "role": "LLM",
+      "text": "Esse é o arroba Valid: lixo para na porta."
+    }
+  ]
+}

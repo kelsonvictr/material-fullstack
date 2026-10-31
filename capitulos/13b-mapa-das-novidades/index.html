@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Guia de telão do Cap 13: tudo o que o Produto e o Cliente têm de novo em relação ao Fornecedor do Cap 12, peça por peça, com vídeos e fluxos animados."><title>Cap 13b · Do Fornecedor ao Produto, peça por peça | Programa AI</title><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;family=JetBrains+Mono:wght@400;600;700;800&amp;family=Nunito:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="../../shared/styles.css"><link rel="stylesheet" href="../../shared/components.css"><link rel="stylesheet" href="../../shared/animations.css"><link rel="stylesheet" href="./cap13b.css"><noscript><style>.step-section{opacity:1;transform:none}</style></noscript></head>
+<body class="guia"><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><div class="bg-grid" aria-hidden="true"></div><div class="progress-track" aria-hidden="true"><div class="progress-bar"></div></div><button type="button" class="menu-toggle" aria-label="Abrir navegação" aria-expanded="false" aria-controls="chapter-menu">☰</button><div class="sidebar-overlay"></div>
+<nav class="sidebar-nav" id="chapter-menu" aria-label="Navegação do guia" inert><button type="button" class="sidebar-close" aria-label="Fechar navegação">✕</button><div class="sidebar-header"><h3>🧩 Cap 13b · peça por peça</h3><a class="sidebar-back" href="../../index.html">← Mapa do curso</a><a class="sidebar-back" href="../13-spring-dto-validacao/">→ Cap 13 completo</a></div><div class="sidebar-group">
+<span class="sidebar-group-title">O MAPA</span>
+<a class="sidebar-link" href="#mapa">00 · Do Fornecedor ao Produto</a>
+<span class="sidebar-group-title">AS 7 PEÇAS</span>
+<a class="sidebar-link" href="#dto">01 · 📝 DTO: formulário e comprovante</a>
+<a class="sidebar-link" href="#bigdecimal">02 · 💰 BigDecimal: dinheiro exato</a>
+<a class="sidebar-link" href="#esteira">03 · 🏭 A esteira: stream e lambda</a>
+<a class="sidebar-link" href="#f404">04 · 🎁 404: orElseThrow(() -&gt; …)</a>
+<a class="sidebar-link" href="#valid">05 · 🚪 @Valid: a porta (400)</a>
+<a class="sidebar-link" href="#tratador">06 · 🛎️ Tratador: o “não” com o porquê</a>
+<a class="sidebar-link" href="#manytoone">07 · 🔗 @ManyToOne: ficha que aponta</a>
+<span class="sidebar-group-title">FECHAMENTO</span>
+<a class="sidebar-link" href="#cliente">08 · 👤 Cliente: a mesma receita</a>
+<a class="sidebar-link" href="#cola">09 · 🗂️ Cola de bolso</a>
+</div></nav>
+
+<header class="guia-hero"><span class="hero-badge">CAP 13b · GUIA DE TELÃO</span>
+<h1><span class="de">Fornecedor</span> → <span class="para">Produto</span><br>peça por peça</h1>
+<p class="subtitle">Tudo o que o Produto e o Cliente têm de novo em relação ao Fornecedor do Cap 12. Abra antes de explicar cada trecho de código: vídeo, fluxo animado e o código lado a lado.</p>
+<div class="duelo-hero"><article class="a"><span>CAP 12 · FORNECEDOR</span><h3>A entidade conversava com o mundo</h3><p>JSON entrava e saía como a entidade. Sem 404, sem validação, sem dinheiro, sem relacionamento.</p></article><i aria-hidden="true">→</i><article class="d"><span>CAP 13 · PRODUTO E CLIENTE</span><h3>Cada coisa no seu lugar</h3><p>Formulário na entrada, comprovante na saída, porta que barra lixo, 404 de verdade e produto ligado ao fornecedor.</p></article></div>
+<div class="pecas-grade">
+<a class="peca-atalho" href="#dto"><em>PEÇA 1</em><b>📝</b><strong>DTO</strong><small>formulário e comprovante</small></a>
+<a class="peca-atalho" href="#bigdecimal"><em>PEÇA 2</em><b>💰</b><strong>BigDecimal</strong><small>dinheiro não é double</small></a>
+<a class="peca-atalho" href="#esteira"><em>PEÇA 3</em><b>🏭</b><strong>A esteira</strong><small>stream · map · toList</small></a>
+<a class="peca-atalho" href="#f404"><em>PEÇA 4</em><b>🎁</b><strong>404</strong><small>orElseThrow(() -&gt; …)</small></a>
+<a class="peca-atalho" href="#valid"><em>PEÇA 5</em><b>🚪</b><strong>@Valid</strong><small>lixo para na porta</small></a>
+<a class="peca-atalho" href="#tratador"><em>PEÇA 6</em><b>🛎️</b><strong>Tratador</strong><small>o “não” com o porquê</small></a>
+<a class="peca-atalho" href="#manytoone"><em>PEÇA 7</em><b>🔗</b><strong>@ManyToOne</strong><small>produto → fornecedor</small></a>
+</div>
+</header>
+<main class="container" id="conteudo"><noscript><div class="warning">Os vídeos, os códigos e as explicações continuam aqui. Ative JavaScript para os fluxos animados.</div></noscript>
+
+<section class="step-section" id="mapa"><div class="step-header"><div class="step-number">00</div><div><h2 class="step-title">Do Fornecedor ao Produto</h2><p class="step-sub">O mapa da aula: sete peças novas, nas mesmas camadas de sempre.</p></div></div><div class="card">
+<p class="regra">O Cap 13 <b>não joga nada fora</b>: Controller, Service, Repository e banco continuam lá. Cada novidade é uma <b>peça</b> que encaixa numa dessas camadas.</p>
+<figure class="video-pecas" aria-labelledby="vid-principal"><video controls preload="none" playsinline poster="video/api-pecas-capa.jpg" width="1920" height="1080"><source src="video/api-pecas.mp4" type="video/mp4">Seu navegador não reproduz vídeo. Use a transcrição abaixo.</video><figcaption id="vid-principal"><b>🧩 A API peça por peça</b> (2 min 33 s, com som). Aperte play com a turma pronta: é o mapa da aula, com as sete peças em sequência.</figcaption><div class="toggler"><div class="toggler-header" onclick="toggleSection(this)"><span>Transcrição do vídeo</span><span class="toggler-icon">▼</span></div><div class="toggler-body"><ol class="transcricao"><li><strong>Tico:</strong> No Cap 12, a API do GestorPRO funcionou: fornecedor entra, fornecedor sai. Linda.</li><li><strong>Tico:</strong> Mas alguém manda um id no corpo do POST... e o teclado vira mouse.</li><li><strong>Beto:</strong> Eu só cadastrei um produto novo!</li><li><strong>Tico:</strong> Então a API ganha um formulário na entrada e um comprovante na saída.</li><li><strong>Beto:</strong> Mandei o id de novo... e ele nem entrou!</li><li><strong>Tico:</strong> Esse é o DTO. Quem chama não escolhe o id.</li><li><strong>Tico:</strong> Mas o preço vinha em double. Dez centavos mais vinte dá trinta... e uns quebradinhos.</li><li><strong>Lia:</strong> Quem ficou com o troco quebrado?</li><li><strong>Tico:</strong> Então dinheiro vira BigDecimal: conta exata, com duas casas.</li><li><strong>Tico:</strong> Esse é o BigDecimal. Dinheiro não é double.</li><li><strong>Tico:</strong> Mas o banco devolve uma lista de entidades, e a resposta precisa de um comprovante para cada produto.</li><li><strong>Tico:</strong> Então a lista passa pela esteira: entra produto, sai comprovante.</li><li><strong>Tico:</strong> Essa é a esteira: stream, map e toList.</li><li><strong>Tico:</strong> Mas alguém pede o produto 99999... e a API responde 200, com nada dentro.</li><li><strong>Beto:</strong> Deu certo... só que não veio nada?</li><li><strong>Tico:</strong> Então o Service abre a caixa. Veio vazia? O orElseThrow lança o erro: 404.</li><li><strong>Lia:</strong> E repara nos parênteses vazios antes da seta: a receita do erro não recebe nada.</li><li><strong>Tico:</strong> Esse é o 404. Não existe é não existe.</li><li><strong>Tico:</strong> Mas um produto sem nome chega... e vai direto para o banco.</li><li><strong>Tico:</strong> Então a porta ganha um segurança: o @Valid, com as regras escritas no DTO.</li><li><strong>Tico:</strong> Esse é o @Valid. Lixo para na porta.</li><li><strong>Tico:</strong> Mas o 400 chega mudo. Barrou por quê?</li><li><strong>Lia:</strong> O nome? O preço? Os dois?</li><li><strong>Tico:</strong> Então a recepção explica o não, campo por campo.</li><li><strong>Tico:</strong> Esse é o tratador de erros. O não vem com o porquê.</li><li><strong>Tico:</strong> Mas o produto não sabe de quem ele vem.</li><li><strong>Tico:</strong> Então ele aponta para a ficha do fornecedor, e o banco garante a ligação.</li><li><strong>Tico:</strong> Esse é o @ManyToOne. Muitos produtos, um fornecedor.</li><li><strong>Tico:</strong> Parabéns! Sete peças, uma API profissional.</li><li><strong>Lia:</strong> E o Cliente segue a mesma receita! O professor Kelson conferiu.</li><li><strong>Tico:</strong> Na Programa AI, a gente monta peça por peça. Agora abre o IntelliJ!</li></ol></div></div></figure>
+<h3>Onde cada peça mora</h3>
+<p>Comece pela aba <b>Fornecedor · Cap 12</b> e depois troque para <b>Produto · Cap 13</b>. Use “Próximo” ou a seta → do teclado; o botão ⛶ Telão abre o fluxo em tela cheia.</p>
+<div data-fluxo="mapa"></div>
+<h3>As três entidades, lado a lado</h3>
+<div class="table-scroll"><table class="tri"><thead><tr><th>Novidade</th><th>Fornecedor · Cap 12</th><th>Produto · Cap 13</th><th>Cliente · Cap 13</th></tr></thead><tbody>
+<tr><td>📝 DTO de entrada e saída</td><td class="n">não: JSON = entidade</td><td class="s">sim</td><td class="s">sim</td></tr>
+<tr><td>💰 BigDecimal</td><td class="n">não tem dinheiro</td><td class="s">preco</td><td class="n">não tem dinheiro</td></tr>
+<tr><td>🕒 Data do servidor</td><td class="n">não</td><td class="s">criadoEm</td><td class="n">não</td></tr>
+<tr><td>🏭 Esteira no listar</td><td class="n">devolve as entidades</td><td class="s">stream · map · toList</td><td class="s">stream · map · toList</td></tr>
+<tr><td>🎁 404 de verdade</td><td class="n">200 com null</td><td class="s">GET · PUT · DELETE</td><td class="s">GET · PUT · DELETE</td></tr>
+<tr><td>🚪 @Valid</td><td class="n">grava nome vazio</td><td class="s">@NotBlank · @NotNull · @Positive · @PositiveOrZero</td><td class="s">@NotBlank · <b>@Email</b></td></tr>
+<tr><td>🛎️ Tratador de erros</td><td class="n">400 sem motivo</td><td class="s">400 com o motivo</td><td class="s">o mesmo tratador</td></tr>
+<tr><td>🔗 @ManyToOne</td><td class="n">é o “um” do relacionamento</td><td class="s">aponta para o fornecedor</td><td class="n">não tem</td></tr>
+</tbody></table></div>
+<div class="tip"><strong>O Fornecedor continua como está.</strong> Refatorá-lo com DTO, validação e 404 é o desafio para casa do Cap 13. Hoje ele é o “antes” de cada comparação.</div>
+</div></section><div class="section-connector"><div class="line"></div></div>
+
+<section class="step-section" id="dto"><div class="step-header"><div class="step-number">01</div><div><h2 class="step-title">📝 DTO: formulário e comprovante</h2><p class="step-sub">Peça 1 · Quem chama a API não escolhe o id.</p></div></div><div class="card">
+<p class="regra">A API passa a ter <b>um formulário na entrada</b> (<code>ProdutoRequestDTO</code>) e <b>um comprovante na saída</b> (<code>ProdutoResponseDTO</code>). A entidade fica do lado de dentro.</p>
+<figure class="video-pecas vinheta" aria-labelledby="vid-dto"><video controls preload="none" playsinline poster="video/vinheta-dto-capa.jpg" width="1920" height="1080"><source src="video/vinheta-dto.mp4" type="video/mp4">Seu navegador não reproduz vídeo. Use a transcrição abaixo.</video><figcaption id="vid-dto"><b>🎬 Peça 1 · DTO, na clínica</b> (44 s, com som). </figcaption><div class="toggler"><div class="toggler-header" onclick="toggleSection(this)"><span>Transcrição do vídeo</span><span class="toggler-icon">▼</span></div><div class="toggler-body"><ol class="transcricao"><li><strong>Tico:</strong> Peça um: o DTO. No Cap 12, o JSON do POST virava a entidade inteira, com id e tudo.</li><li><strong>Beto:</strong> Mandei um mouse com id um. Ué... cadê o teclado?</li><li><strong>Lia:</strong> Você escreveu por cima dele, Beto!</li><li><strong>Tico:</strong> Então a API ganha um formulário de entrada, sem vaga para id nem para a data do cadastro.</li><li><strong>Tico:</strong> E, na saída, um comprovante. O Service copia os campos, salva e monta a resposta.</li><li><strong>Beto:</strong> Mandei o id de novo... e ele nem entrou!</li><li><strong>Tico:</strong> Esse é o DTO: quem chama não escolhe o id.</li><li><strong>Lia:</strong> Formulário na entrada, comprovante na saída. Anotado, professor Kelson!</li></ol></div></div></figure>
+<div class="duelo"><div class="a"><h4>FORNECEDOR · CAP 12</h4><p>O <code>@RequestBody</code> preenche a <b>entidade inteira</b>. Um <code>id</code> no JSON faz o <code>save</code> sobrescrever um cadastro que já existe.</p></div><div class="d"><h4>PRODUTO · CAP 13</h4><p>O formulário só tem as vagas que existem. <code>id</code> e <code>criadoEm</code> não entram; o Service monta a entidade com <code>new</code> + <code>set</code>.</p></div></div>
+<div data-fluxo="dto"></div>
+<h3>O código, lado a lado</h3>
+<div class="cmp"><div class="lado a"><h5>FORNECEDOR · CAP 12</h5><div class="code-block"><div class="code-header"><span class="filename">controller/FornecedorController.java</span><span class="lang-badge">Java</span><button type="button" class="copy-code" aria-label="Copiar controller/FornecedorController.java">Copiar</button></div><pre><code><span class="attr">@PostMapping</span>
+<span class="attr">@ResponseStatus</span>(<span class="tp">HttpStatus</span>.<span class="tp">CREATED</span>)
+<span class="ln-velho"><span class="kw">public</span> <span class="tp">Fornecedor</span> cadastrar(<span class="attr">@RequestBody</span> <span class="tp">Fornecedor</span> fornecedor) {</span>
+    <span class="kw">return</span> fornecedorService.cadastrar(fornecedor);
+}</code></pre></div></div><div class="lado d"><h5>PRODUTO · CAP 13</h5><div class="code-block"><div class="code-header"><span class="filename">controller/ProdutoController.java</span><span class="lang-badge">Java</span><button type="button" class="copy-code" aria-label="Copiar controller/ProdutoController.java">Copiar</button></div><pre><code><span class="attr">@PostMapping</span>
+<span class="attr">@ResponseStatus</span>(<span class="tp">HttpStatus</span>.<span class="tp">CREATED</span>)
+<span class="ln-novo"><span class="kw">public</span> <span class="tp">ProdutoResponseDTO</span> cadastrar(<span class="attr">@RequestBody</span> <span class="tp">ProdutoRequestDTO</span> dto) {</span>
+    <span class="kw">return</span> produtoService.cadastrar(dto);
+}</code></pre></div></div></div>
+<div class="cmp"><div class="lado a"><h5>FORNECEDOR · CAP 12</h5><div class="code-block"><div class="code-header"><span class="filename">service/FornecedorService.java</span><span class="lang-badge">Java</span><button type="button" class="copy-code" aria-label="Copiar service/FornecedorService.java">Copiar</button></div><pre><code><span class="kw">public</span> <span class="tp">Fornecedor</span> cadastrar(<span class="tp">Fornecedor</span> fornecedor) {
+<span class="ln-velho">    <span class="kw">return</span> fornecedorRepository.save(fornecedor);</span>
+}</code></pre></div></div><div class="lado d"><h5>PRODUTO · CAP 13</h5><div class="code-block"><div class="code-header"><span class="filename">service/ProdutoService.java</span><span class="lang-badge">Java</span><button type="button" class="copy-code" aria-label="Copiar service/ProdutoService.java">Copiar</button></div><pre><code><span class="kw">public</span> <span class="tp">ProdutoResponseDTO</span> cadastrar(<span class="tp">ProdutoRequestDTO</span> dto) {
+<span class="ln-novo">    <span class="tp">Produto</span> produto = <span class="kw">new</span> <span class="tp">Produto</span>();</span>
+<span class="ln-novo">    produto.setNome(dto.nome());</span>
+<span class="ln-novo">    produto.setPreco(dto.preco());</span>
+<span class="ln-novo">    produto.setEstoque(dto.estoque());</span>
+<span class="ln-novo">    produto.setCategoria(dto.categoria());</span>
+<span class="ln-novo">    produto.setCriadoEm(<span class="tp">LocalDateTime</span>.now());</span>
+
+    <span class="tp">Produto</span> salvo = produtoRepository.save(produto);
+<span class="ln-novo">    <span class="kw">return</span> paraResposta(salvo);</span>
+}</code></pre></div></div></div>
+<p>O <code>paraResposta</code> é um método <code>private</code> no fim do Service: recebe a entidade e devolve o comprovante. Ele nasce no listar (peça 3), quando o comprovante começa a se repetir.</p>
+<h3 id="record">O DTO é um <code>record</code></h3>
+<div data-anatomia="record"></div>
+<div class="code-block"><div class="code-header"><span class="filename">dto/ProdutoRequestDTO.java · como a turma digitou</span><span class="lang-badge">Java</span><button type="button" class="copy-code" aria-label="Copiar dto/ProdutoRequestDTO.java · como a turma digitou">Copiar</button></div><pre><code><span class="kw">public</span> <span class="kw">record</span> <span class="tp">ProdutoRequestDTO</span>(
+    <span class="tp">String</span> nome,
+
+    <span class="tp">BigDecimal</span> preco,
+
+    <span class="tp">Integer</span> estoque,
+
+    <span class="tp">String</span> categoria,
+
+    <span class="tp">Long</span> fornecedorId
+) {
+}</code></pre></div>
+<div class="decision" data-explanation="O formulário não tem vaga para id. O campo é ignorado sem erro, e o banco gera um id novo: ninguém é sobrescrito."><h4>🧠 Um POST de produto chega com <code>"id": 1</code>. O que acontece com esse id?</h4><div class="choices"><button type="button" data-choice="false" aria-pressed="false">O produto 1 é atualizado, como no Fornecedor.</button><button type="button" data-choice="true" aria-pressed="false">É ignorado: não há vaga para id no ProdutoRequestDTO.</button><button type="button" data-choice="false" aria-pressed="false">A API responde 400 porque o id não é permitido.</button></div><p class="feedback" role="status" aria-live="polite">Escolha uma resposta.</p></div>
+</div></section><div class="section-connector"><div class="line"></div></div>
+
+<section class="step-section" id="bigdecimal"><div class="step-header"><div class="step-number">02</div><div><h2 class="step-title">💰 BigDecimal: dinheiro exato</h2><p class="step-sub">Peça 2 · Dinheiro não é double.</p></div></div><div class="card">
+<p class="regra">O Fornecedor não tinha dinheiro. O Produto tem <b>preço</b>, e preço usa <code>BigDecimal</code>, guardado numa coluna <code>numeric(10,2)</code>.</p>
+<figure class="video-pecas vinheta" aria-labelledby="vid-bigdecimal"><video controls preload="none" playsinline poster="video/vinheta-bigdecimal-capa.jpg" width="1920" height="1080"><source src="video/vinheta-bigdecimal.mp4" type="video/mp4">Seu navegador não reproduz vídeo. Use a transcrição abaixo.</video><figcaption id="vid-bigdecimal"><b>🎬 Peça 2 · BigDecimal, na cantina</b> (43 s, com som). </figcaption><div class="toggler"><div class="toggler-header" onclick="toggleSection(this)"><span>Transcrição do vídeo</span><span class="toggler-icon">▼</span></div><div class="toggler-body"><ol class="transcricao"><li><strong>Tico:</strong> Peça dois: o BigDecimal. Na cantina, a bala custa dez centavos, e o chiclete, vinte.</li><li><strong>Beto:</strong> Somei em double: 0,3... e mais um monte de quatro no final!</li><li><strong>Lia:</strong> Trinta centavos e uns quebradinhos? Quem leva esse troco?</li><li><strong>Tico:</strong> O double guarda o número em binário, e um décimo não cabe exato lá dentro.</li><li><strong>Tico:</strong> Então dinheiro vira BigDecimal, e a coluna vira numeric(10,2): oito dígitos de reais e dois de centavos.</li><li><strong>Tico:</strong> Esse é o BigDecimal: dinheiro não é double.</li><li><strong>Beto:</strong> Trinta centavos. Redondinho, professor Kelson!</li></ol></div></div></figure>
+<div data-fluxo="big"></div>
+<h3 id="regua">A régua do <code>numeric(10,2)</code></h3>
+<p><code>precision</code> e <code>scale</code> parecem iguais, mas medem coisas diferentes. Passo a passo:</p>
+<div data-fluxo="regua"></div>
+<div class="cmp"><div class="lado a"><h5>FORNECEDOR · CAP 12</h5><div class="code-block"><div class="code-header"><span class="filename">model/Fornecedor.java</span><span class="lang-badge">Java</span><button type="button" class="copy-code" aria-label="Copiar model/Fornecedor.java">Copiar</button></div><pre><code><span class="attr">@Column</span>(name = <span class="st">"nome"</span>, nullable = <span class="kw">false</span>)
+<span class="kw">private</span> <span class="tp">String</span> nome;
+
+<span class="attr">@Column</span>(name = <span class="st">"cnpj"</span>, nullable = <span class="kw">false</span>)
+<span class="kw">private</span> <span class="tp">String</span> cnpj;
+
+<span class="cm">// Fornecedor não tem preço nem data</span></code></pre></div></div><div class="lado d"><h5>PRODUTO · CAP 13</h5><div class="code-block"><div class="code-header"><span class="filename">model/Produto.java</span><span class="lang-badge">Java</span><button type="button" class="copy-code" aria-label="Copiar model/Produto.java">Copiar</button></div><pre><code><span class="attr">@Column</span>(name = <span class="st">"nome"</span>, nullable = <span class="kw">false</span>)
+<span class="kw">private</span> <span class="tp">String</span> nome;
+
+<span class="ln-novo"><span class="attr">@Column</span>(name = <span class="st">"preco"</span>, nullable = <span class="kw">false</span>, precision = <span class="num">10</span>, scale = <span class="num">2</span>)</span>
+<span class="ln-novo"><span class="kw">private</span> <span class="tp">BigDecimal</span> preco;</span>
+
+<span class="ln-novo"><span class="attr">@Column</span>(name = <span class="st">"criado_em"</span>)</span>
+<span class="ln-novo"><span class="kw">private</span> <span class="tp">LocalDateTime</span> criadoEm;</span></code></pre></div></div></div>
+<ul><li><code>BigDecimal</code> e <code>LocalDateTime</code> pedem import: <code>java.math.BigDecimal</code> e <code>java.time.LocalDateTime</code>.</li><li><code>criadoEm</code> em Java vira <code>criado_em</code> no banco, pelo <code>name</code> da coluna. Quem preenche é o servidor, no Service.</li></ul>
+<div class="decision" data-explanation="precision é o total de dígitos (10) e scale é quantos ficam depois da vírgula (2). Sobram 8 para os reais: o máximo é 99.999.999,99."><h4>🧠 Com <code>precision = 10, scale = 2</code>, qual o maior preço que cabe?</h4><div class="choices"><button type="button" data-choice="false" aria-pressed="false">9.999.999.999,99 (10 dígitos antes da vírgula)</button><button type="button" data-choice="true" aria-pressed="false">99.999.999,99 (10 no total, 2 de centavos)</button><button type="button" data-choice="false" aria-pressed="false">Qualquer valor: precision só define as casas decimais</button></div><p class="feedback" role="status" aria-live="polite">Escolha uma resposta.</p></div>
+</div></section><div class="section-connector"><div class="line"></div></div>
+
+<section class="step-section" id="esteira"><div class="step-header"><div class="step-number">03</div><div><h2 class="step-title">🏭 A esteira: stream e lambda</h2><p class="step-sub">Peça 3 · Entra produto, sai comprovante.</p></div></div><div class="card">
+<p class="regra">O <code>findAll()</code> devolve entidades. Com DTO, <b>cada uma vira um comprovante</b>: <code>stream()</code> liga a esteira, <code>map</code> transforma, <code>toList()</code> junta.</p>
+<figure class="video-pecas vinheta" aria-labelledby="vid-esteira"><video controls preload="none" playsinline poster="video/vinheta-esteira-capa.jpg" width="1920" height="1080"><source src="video/vinheta-esteira.mp4" type="video/mp4">Seu navegador não reproduz vídeo. Use a transcrição abaixo.</video><figcaption id="vid-esteira"><b>🎬 Peça 3 · A esteira, na fábrica</b> (47 s, com som). </figcaption><div class="toggler"><div class="toggler-header" onclick="toggleSection(this)"><span>Transcrição do vídeo</span><span class="toggler-icon">▼</span></div><div class="toggler-body"><ol class="transcricao"><li><strong>Tico:</strong> Peça três: a esteira. O findAll devolve uma lista de entidades.</li><li><strong>Lia:</strong> Mas o Controller só fala DTO. E agora, um por um?</li><li><strong>Beto:</strong> Eu faço um for, crio uma lista nova e adiciono um por um...</li><li><strong>Tico:</strong> Funciona. Mas pegar cada item, transformar e juntar é tão comum que tem um jeito curto.</li><li><strong>Tico:</strong> O stream liga a esteira. O map transforma cada produto em comprovante. E o toList junta tudo na caixa.</li><li><strong>Lia:</strong> E a setinha da lambda é hífen e sinal de maior. Não copia aquele símbolo de seta!</li><li><strong>Tico:</strong> Essa é a esteira: entram três produtos, saem três comprovantes.</li></ol></div></div></figure>
+<div data-fluxo="esteira"></div>
+<div class="cmp"><div class="lado a"><h5>FORNECEDOR · CAP 12</h5><div class="code-block"><div class="code-header"><span class="filename">service/FornecedorService.java</span><span class="lang-badge">Java</span><button type="button" class="copy-code" aria-label="Copiar service/FornecedorService.java">Copiar</button></div><pre><code><span class="kw">public</span> <span class="tp">List</span>&lt;<span class="tp">Fornecedor</span>&gt; listar() {
+<span class="ln-velho">    <span class="kw">return</span> fornecedorRepository.findAll();</span>
+}</code></pre></div></div><div class="lado d"><h5>PRODUTO · CAP 13</h5><div class="code-block"><div class="code-header"><span class="filename">service/ProdutoService.java</span><span class="lang-badge">Java</span><button type="button" class="copy-code" aria-label="Copiar service/ProdutoService.java">Copiar</button></div><pre><code><span class="kw">public</span> <span class="tp">List</span>&lt;<span class="tp">ProdutoResponseDTO</span>&gt; listar() {
+    <span class="tp">List</span>&lt;<span class="tp">Produto</span>&gt; produtos = produtoRepository.findAll();
+<span class="ln-novo">    <span class="kw">return</span> produtos.stream()</span>
+<span class="ln-novo">            .map(produto -&gt; paraResposta(produto))</span>
+<span class="ln-novo">            .toList();</span>
+}</code></pre></div></div></div>
+<h3 id="lambda">Como ler a lambda</h3>
+<div data-anatomia="lambda"></div>
+<div class="cuidado"><div class="teclas"><kbd>-</kbd>+<kbd>&gt;</kbd></div><p><strong>A seta do Java são dois caracteres: hífen e sinal de maior.</strong> O IntelliJ costuma desenhar os dois juntos como uma seta só, por causa das ligaduras da fonte. É só desenho. Seta copiada de outro lugar dá <code>illegal character: '→'</code>; a do JavaScript (<code>=&gt;</code>) dá <code>illegal start of expression</code>.</p></div>
+<div class="code-block"><div class="code-header"><span class="filename">O método que a esteira chama (no fim do Service)</span><span class="lang-badge">Java</span><button type="button" class="copy-code" aria-label="Copiar O método que a esteira chama (no fim do Service)">Copiar</button></div><pre><code><span class="kw">private</span> <span class="tp">ProdutoResponseDTO</span> paraResposta(<span class="tp">Produto</span> produto) {
+    <span class="kw">return</span> <span class="kw">new</span> <span class="tp">ProdutoResponseDTO</span>(
+            produto.getId(),
+            produto.getNome(),
+            produto.getPreco(),
+            produto.getEstoque(),
+            produto.getCategoria(),
+            produto.getCriadoEm(),
+            produto.getFornecedor().getId(),
+            produto.getFornecedor().getNome()
+    );
+}</code></pre></div>
+<div class="decision" data-explanation="map transforma cada item, um por um, e toList junta numa lista nova. Entram 3 produtos, saem 3 comprovantes, na mesma ordem."><h4>🧠 O banco tem 3 produtos. O que <code>.map(produto -&gt; paraResposta(produto)).toList()</code> devolve?</h4><div class="choices"><button type="button" data-choice="false" aria-pressed="false">Só o primeiro produto, convertido.</button><button type="button" data-choice="true" aria-pressed="false">Uma lista nova com 3 comprovantes.</button><button type="button" data-choice="false" aria-pressed="false">A mesma lista de entidades, alterada.</button></div><p class="feedback" role="status" aria-live="polite">Escolha uma resposta.</p></div>
+</div></section><div class="section-connector"><div class="line"></div></div>
+
+<section class="step-section" id="f404"><div class="step-header"><div class="step-number">04</div><div><h2 class="step-title">🎁 404: orElseThrow(() -&gt; …)</h2><p class="step-sub">Peça 4 · Não existe é não existe.</p></div></div><div class="card">
+<p class="regra">O <code>findById</code> devolve uma caixa, o <code>Optional</code>. O Fornecedor devolvia a caixa fechada (<b>200 com null</b>). O Produto <b>abre a caixa</b>: vazia, responde <b>404</b>.</p>
+<figure class="video-pecas vinheta" aria-labelledby="vid-404"><video controls preload="none" playsinline poster="video/vinheta-404-capa.jpg" width="1920" height="1080"><source src="video/vinheta-404.mp4" type="video/mp4">Seu navegador não reproduz vídeo. Use a transcrição abaixo.</video><figcaption id="vid-404"><b>🎬 Peça 4 · 404, nos achados e perdidos</b> (49 s, com som). </figcaption><div class="toggler"><div class="toggler-header" onclick="toggleSection(this)"><span>Transcrição do vídeo</span><span class="toggler-icon">▼</span></div><div class="toggler-body"><ol class="transcricao"><li><strong>Tico:</strong> Peça quatro: o 404. Alguém pede o produto 99999.</li><li><strong>Beto:</strong> E no Cap 12 a API respondeu 200, com nada dentro.</li><li><strong>Lia:</strong> Deu certo, mas não veio nada? Que resposta é essa?</li><li><strong>Tico:</strong> O findById devolve uma caixa, o Optional. Ela pode vir com o produto ou vazia.</li><li><strong>Tico:</strong> Então o Service abre a caixa. Vazia? O orElseThrow lança o erro, e a resposta é 404.</li><li><strong>Lia:</strong> E aqueles parênteses vazios com a seta?</li><li><strong>Tico:</strong> É uma lambda sem parâmetro: a receita do erro. Ela não recebe nada, e só roda se a caixa vier vazia.</li><li><strong>Tico:</strong> Esse é o 404: não existe é não existe.</li></ol></div></div></figure>
+<div data-fluxo="f404"></div>
+<div class="cmp"><div class="lado a"><h5>FORNECEDOR · CAP 12</h5><div class="code-block"><div class="code-header"><span class="filename">service/FornecedorService.java</span><span class="lang-badge">Java</span><button type="button" class="copy-code" aria-label="Copiar service/FornecedorService.java">Copiar</button></div><pre><code><span class="kw">public</span> <span class="tp">Optional</span>&lt;<span class="tp">Fornecedor</span>&gt; buscar(<span class="tp">Long</span> id) {
+<span class="ln-velho">    <span class="kw">return</span> fornecedorRepository.findById(id);</span>
+}</code></pre></div></div><div class="lado d"><h5>PRODUTO · CAP 13</h5><div class="code-block"><div class="code-header"><span class="filename">service/ProdutoService.java</span><span class="lang-badge">Java</span><button type="button" class="copy-code" aria-label="Copiar service/ProdutoService.java">Copiar</button></div><pre><code><span class="kw">public</span> <span class="tp">ProdutoResponseDTO</span> buscar(<span class="tp">Long</span> id) {
+<span class="ln-novo">    <span class="tp">Produto</span> produto = buscarOuFalhar(id);</span>
+    <span class="kw">return</span> paraResposta(produto);
+}
+
+<span class="kw">private</span> <span class="tp">Produto</span> buscarOuFalhar(<span class="tp">Long</span> id) {
+    <span class="kw">return</span> produtoRepository.findById(id)
+<span class="ln-novo">            .orElseThrow(() -&gt; <span class="kw">new</span> <span class="tp">ResponseStatusException</span>(</span>
+<span class="ln-novo">                    <span class="tp">HttpStatus</span>.<span class="tp">NOT_FOUND</span>, <span class="st">"Produto não encontrado"</span>));</span>
+}</code></pre></div></div></div>
+<h3 id="seta">Desmontando o <code>() -&gt;</code></h3>
+<p>É a linha que mais confunde. Ela tem <b>uma lambda sem parâmetro</b>: uma receita que só roda se a caixa vier vazia.</p>
+<div data-anatomia="seta"></div>
+<div class="table-scroll"><table class="tri"><thead><tr><th>Lambda</th><th>Recebe</th><th>Onde aparece</th></tr></thead><tbody><tr><td><code>produto -&gt; paraResposta(produto)</code></td><td>um item: o produto da esteira</td><td>listar, no <code>map</code></td></tr><tr><td><code>() -&gt; new ResponseStatusException(...)</code></td><td><b>nada</b>: parênteses vazios</td><td>buscarOuFalhar, no <code>orElseThrow</code></td></tr></tbody></table></div>
+<div class="cuidado"><div class="teclas"><kbd>(</kbd><kbd>)</kbd> <kbd>-</kbd>+<kbd>&gt;</kbd></div><p><strong>Digite abre e fecha parênteses, espaço, hífen e maior.</strong> Esquecer os parênteses (<code>.orElseThrow(-&gt; …)</code>) é erro de compilação; trocar a seta por <code>=&gt;</code> também.</p></div>
+<h3 id="putdel">PUT e DELETE também conferem antes</h3>
+<div data-fluxo="putdel"></div>
+<div class="cmp"><div class="lado a"><h5>FORNECEDOR · CAP 12</h5><div class="code-block"><div class="code-header"><span class="filename">service/FornecedorService.java · atualizar</span><span class="lang-badge">Java</span><button type="button" class="copy-code" aria-label="Copiar service/FornecedorService.java · atualizar">Copiar</button></div><pre><code><span class="kw">public</span> <span class="tp">Fornecedor</span> atualizar(<span class="tp">Long</span> id, <span class="tp">Fornecedor</span> fornecedor) {
+<span class="ln-velho">    fornecedor.setId(id);</span>
+<span class="ln-velho">    <span class="kw">return</span> fornecedorRepository.save(fornecedor);</span>
+}</code></pre></div></div><div class="lado d"><h5>PRODUTO · CAP 13</h5><div class="code-block"><div class="code-header"><span class="filename">service/ProdutoService.java · atualizar</span><span class="lang-badge">Java</span><button type="button" class="copy-code" aria-label="Copiar service/ProdutoService.java · atualizar">Copiar</button></div><pre><code><span class="kw">public</span> <span class="tp">ProdutoResponseDTO</span> atualizar(<span class="tp">Long</span> id, <span class="tp">ProdutoRequestDTO</span> dto) {
+<span class="ln-novo">    <span class="tp">Produto</span> produto = buscarOuFalhar(id);</span>
+    produto.setNome(dto.nome());
+    produto.setPreco(dto.preco());
+    produto.setEstoque(dto.estoque());
+    produto.setCategoria(dto.categoria());
+    produto.setFornecedor(buscarFornecedorOuFalhar(dto.fornecedorId()));
+
+    <span class="tp">Produto</span> salvo = produtoRepository.save(produto);
+    <span class="kw">return</span> paraResposta(salvo);
+}</code></pre></div></div></div>
+<div class="cmp"><div class="lado a"><h5>FORNECEDOR · CAP 12</h5><div class="code-block"><div class="code-header"><span class="filename">Fornecedor · ainda sem DELETE na turma</span><span class="lang-badge">Java</span><button type="button" class="copy-code" aria-label="Copiar Fornecedor · ainda sem DELETE na turma">Copiar</button></div><pre><code><span class="cm">// O Fornecedor da turma 06 ainda não tem DELETE.</span>
+<span class="cm">// No roteiro do Cap 12 ele era só:</span>
+<span class="kw">public</span> <span class="kw">void</span> excluir(<span class="tp">Long</span> id) {
+<span class="ln-velho">    fornecedorRepository.deleteById(id);</span>
+}</code></pre></div></div><div class="lado d"><h5>PRODUTO · CAP 13</h5><div class="code-block"><div class="code-header"><span class="filename">service/ProdutoService.java · excluir</span><span class="lang-badge">Java</span><button type="button" class="copy-code" aria-label="Copiar service/ProdutoService.java · excluir">Copiar</button></div><pre><code><span class="kw">public</span> <span class="kw">void</span> excluir(<span class="tp">Long</span> id) {
+<span class="ln-novo">    <span class="kw">if</span> (!produtoRepository.existsById(id)) {</span>
+<span class="ln-novo">        <span class="kw">throw</span> <span class="kw">new</span> <span class="tp">ResponseStatusException</span>(<span class="tp">HttpStatus</span>.<span class="tp">NOT_FOUND</span>, <span class="st">"Produto não encontrado"</span>);</span>
+<span class="ln-novo">    }</span>
+    produtoRepository.deleteById(id);
+}</code></pre></div></div></div>
+<div class="decision" data-explanation="Caixa cheia: orElseThrow entrega o produto e a receita () -> ... nunca é executada. Ela só roda quando o Optional vem vazio."><h4>🧠 Pedimos o produto 1, que existe. A lambda <code>() -&gt; new ResponseStatusException(...)</code> roda?</h4><div class="choices"><button type="button" data-choice="false" aria-pressed="false">Sim, sempre roda, mas só lança se precisar.</button><button type="button" data-choice="true" aria-pressed="false">Não. Ela só roda se a caixa vier vazia.</button><button type="button" data-choice="false" aria-pressed="false">Roda e devolve 404 de qualquer jeito.</button></div><p class="feedback" role="status" aria-live="polite">Escolha uma resposta.</p></div>
+</div></section><div class="section-connector"><div class="line"></div></div>
+
+<section class="step-section" id="valid"><div class="step-header"><div class="step-number">05</div><div><h2 class="step-title">🚪 @Valid: a porta</h2><p class="step-sub">Peça 5 · Lixo para na porta, com 400.</p></div></div><div class="card">
+<p class="regra">As regras ficam <b>no DTO</b> (<code>@NotBlank</code>, <code>@Positive</code>…). O <code>@Valid</code> no Controller confere tudo <b>antes</b> de o método começar.</p>
+<figure class="video-pecas vinheta" aria-labelledby="vid-valid"><video controls preload="none" playsinline poster="video/vinheta-valid-capa.jpg" width="1920" height="1080"><source src="video/vinheta-valid.mp4" type="video/mp4">Seu navegador não reproduz vídeo. Use a transcrição abaixo.</video><figcaption id="vid-valid"><b>🎬 Peça 5 · @Valid, na portaria</b> (41 s, com som). </figcaption><div class="toggler"><div class="toggler-header" onclick="toggleSection(this)"><span>Transcrição do vídeo</span><span class="toggler-icon">▼</span></div><div class="toggler-body"><ol class="transcricao"><li><strong>Tico:</strong> Peça cinco: a porta. Chega um produto sem nome e com preço negativo.</li><li><strong>Beto:</strong> E o Cap 12 gravou assim mesmo!</li><li><strong>Lia:</strong> Um produto chamado nada, por menos cinco reais?</li><li><strong>Tico:</strong> Então as regras vão para o próprio DTO: @NotBlank no nome, @Positive no preço.</li><li><strong>Tico:</strong> E o @Valid no Controller confere tudo antes de o método começar.</li><li><strong>Beto:</strong> Barrado na porta: 400, Bad Request!</li><li><strong>Lia:</strong> E no Cliente, o @Email confere o formato do e-mail.</li><li><strong>Tico:</strong> Esse é o @Valid: lixo para na porta.</li></ol></div></div></figure>
+<div data-fluxo="valid"></div>
+<div class="cmp"><div class="lado a"><h5>FORNECEDOR · CAP 12</h5><div class="code-block"><div class="code-header"><span class="filename">O Fornecedor não confere nada</span><span class="lang-badge">Java</span><button type="button" class="copy-code" aria-label="Copiar O Fornecedor não confere nada">Copiar</button></div><pre><code><span class="cm">// Cap 12: nenhuma regra.</span>
+<span class="cm">// "nome": "" é gravado no banco;</span>
+<span class="cm">// sem "nome", o banco recusa e a API responde 500.</span></code></pre></div></div><div class="lado d"><h5>PRODUTO · CAP 13</h5><div class="code-block"><div class="code-header"><span class="filename">dto/ProdutoRequestDTO.java</span><span class="lang-badge">Java</span><button type="button" class="copy-code" aria-label="Copiar dto/ProdutoRequestDTO.java">Copiar</button></div><pre><code><span class="kw">public</span> <span class="kw">record</span> <span class="tp">ProdutoRequestDTO</span>(
+<span class="ln-novo">        <span class="attr">@NotBlank</span>(message = <span class="st">"O nome é obrigatório"</span>)</span>
+        <span class="tp">String</span> nome,
+
+<span class="ln-novo">        <span class="attr">@NotNull</span>(message = <span class="st">"O preço é obrigatório"</span>)</span>
+<span class="ln-novo">        <span class="attr">@Positive</span>(message = <span class="st">"O preço deve ser maior que zero"</span>)</span>
+        <span class="tp">BigDecimal</span> preco,
+
+<span class="ln-novo">        <span class="attr">@NotNull</span>(message = <span class="st">"O estoque é obrigatório"</span>)</span>
+<span class="ln-novo">        <span class="attr">@PositiveOrZero</span>(message = <span class="st">"O estoque não pode ser negativo"</span>)</span>
+        <span class="tp">Integer</span> estoque,
+
+        <span class="tp">String</span> categoria,
+
+<span class="ln-novo">        <span class="attr">@NotNull</span>(message = <span class="st">"O fornecedor é obrigatório"</span>)</span>
+        <span class="tp">Long</span> fornecedorId
+) {
+}</code></pre></div></div></div>
+<div data-anatomia="valida"></div>
+<div class="cmp"><div class="lado a"><h5>FORNECEDOR · CAP 12</h5><div class="code-block"><div class="code-header"><span class="filename">controller/FornecedorController.java</span><span class="lang-badge">Java</span><button type="button" class="copy-code" aria-label="Copiar controller/FornecedorController.java">Copiar</button></div><pre><code><span class="kw">public</span> <span class="tp">Fornecedor</span> cadastrar(<span class="attr">@RequestBody</span> <span class="tp">Fornecedor</span> fornecedor) {</code></pre></div></div><div class="lado d"><h5>PRODUTO · CAP 13</h5><div class="code-block"><div class="code-header"><span class="filename">controller/ProdutoController.java</span><span class="lang-badge">Java</span><button type="button" class="copy-code" aria-label="Copiar controller/ProdutoController.java">Copiar</button></div><pre><code><span class="ln-novo"><span class="kw">public</span> <span class="tp">ProdutoResponseDTO</span> cadastrar(<span class="attr">@RequestBody</span> <span class="attr">@Valid</span> <span class="tp">ProdutoRequestDTO</span> dto) {</span></code></pre></div></div></div>
+<p>O <code>@Valid</code> vai no POST <b>e no PUT</b>. As anotações vêm de uma dependência nova no <code>pom.xml</code> (recarregue o Maven depois de colar):</p>
+<!--CODE xml|pom.xml · dentro de <dependencies>-->
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-validation</artifactId>
+</dependency>
+<!--/CODE-->
+<div class="code-block"><div class="code-header"><span class="filename">dto/ClienteRequestDTO.java · a anotação nova do Cliente</span><span class="lang-badge">Java</span><button type="button" class="copy-code" aria-label="Copiar dto/ClienteRequestDTO.java · a anotação nova do Cliente">Copiar</button></div><pre><code><span class="attr">@NotBlank</span>(message = <span class="st">"O e-mail é obrigatório"</span>)
+<span class="attr">@Email</span>(message = <span class="st">"Informe um e-mail válido"</span>)
+<span class="tp">String</span> email,</code></pre></div>
+<div class="decision" data-explanation="Formato dá para conferir olhando só o JSON: é trabalho da porta. O Controller, o Service e o banco nem são chamados."><h4>🧠 Chega um produto com <code>"preco": -5</code>. Quem barra?</h4><div class="choices"><button type="button" data-choice="true" aria-pressed="false">🚪 A porta: @Positive no DTO, conferido pelo @Valid.</button><button type="button" data-choice="false" aria-pressed="false">⚙️ O Service, depois de salvar.</button><button type="button" data-choice="false" aria-pressed="false">🐘 O banco, porque a coluna é NOT NULL.</button></div><p class="feedback" role="status" aria-live="polite">Escolha uma resposta.</p></div>
+</div></section><div class="section-connector"><div class="line"></div></div>
+
+<section class="step-section" id="tratador"><div class="step-header"><div class="step-number">06</div><div><h2 class="step-title">🛎️ Tratador: o “não” com o porquê</h2><p class="step-sub">Peça 6 · Um atendente para todos os Controllers.</p></div></div><div class="card">
+<p class="regra">Sem tratador, o 400 chega <b>mudo</b>. Com o <code>TratadorDeErros</code>, ele devolve <b>a mensagem de cada campo</b> que você escreveu no DTO.</p>
+<figure class="video-pecas vinheta" aria-labelledby="vid-tratador"><video controls preload="none" playsinline poster="video/vinheta-tratador-capa.jpg" width="1920" height="1080"><source src="video/vinheta-tratador.mp4" type="video/mp4">Seu navegador não reproduz vídeo. Use a transcrição abaixo.</video><figcaption id="vid-tratador"><b>🎬 Peça 6 · Tratador, na recepção do hotel</b> (43 s, com som). </figcaption><div class="toggler"><div class="toggler-header" onclick="toggleSection(this)"><span>Transcrição do vídeo</span><span class="toggler-icon">▼</span></div><div class="toggler-body"><ol class="transcricao"><li><strong>Tico:</strong> Peça seis: o tratador de erros. A porta barrou o produto, mas o 400 chegou mudo.</li><li><strong>Lia:</strong> Barrou por quê? O nome? O preço? Os dois?</li><li><strong>Tico:</strong> Então a recepção explica o não. Uma classe com @RestControllerAdvice atende todos os Controllers.</li><li><strong>Tico:</strong> Ela pega cada campo recusado e devolve a mensagem que você escreveu no DTO.</li><li><strong>Beto:</strong> Nome: o nome é obrigatório. Agora sim!</li><li><strong>Tico:</strong> E uma linha no application.properties faz o 400 e quatro mostrar a mensagem também.</li><li><strong>Tico:</strong> Esse é o tratador de erros: o não vem com o porquê.</li></ol></div></div></figure>
+<div data-fluxo="trat"></div>
+<div class="cmp"><div class="lado a"><h5>FORNECEDOR · CAP 12</h5><div class="code-block"><div class="code-header"><span class="filename">O Fornecedor não tem tratador</span><span class="lang-badge">Java</span><button type="button" class="copy-code" aria-label="Copiar O Fornecedor não tem tratador">Copiar</button></div><pre><code><span class="cm">// Cap 12: nenhuma classe atende as exceções.</span>
+<span class="cm">// O Spring responde o 400 padrão:</span>
+<span class="cm">// { "timestamp": "...", "status": 400,</span>
+<span class="cm">//   "error": "Bad Request", "path": "/produtos" }</span></code></pre></div></div><div class="lado d"><h5>PRODUTO · CAP 13</h5><div class="code-block"><div class="code-header"><span class="filename">exception/TratadorDeErros.java · arquivo novo</span><span class="lang-badge">Java</span><button type="button" class="copy-code" aria-label="Copiar exception/TratadorDeErros.java · arquivo novo">Copiar</button></div><pre><code><span class="ln-novo"><span class="attr">@RestControllerAdvice</span></span>
+<span class="kw">public</span> <span class="kw">class</span> <span class="tp">TratadorDeErros</span> {
+
+<span class="ln-novo">    <span class="attr">@ExceptionHandler</span>(<span class="tp">MethodArgumentNotValidException</span>.<span class="kw">class</span>)</span>
+    <span class="attr">@ResponseStatus</span>(<span class="tp">HttpStatus</span>.<span class="tp">BAD_REQUEST</span>)
+    <span class="kw">public</span> <span class="tp">Map</span>&lt;<span class="tp">String</span>, <span class="tp">String</span>&gt; tratarValidacao(<span class="tp">MethodArgumentNotValidException</span> erro) {
+        <span class="tp">Map</span>&lt;<span class="tp">String</span>, <span class="tp">String</span>&gt; erros = <span class="kw">new</span> <span class="tp">HashMap</span>&lt;&gt;();
+<span class="ln-novo">        <span class="kw">for</span> (<span class="tp">FieldError</span> campo : erro.getBindingResult().getFieldErrors()) {</span>
+<span class="ln-novo">            erros.put(campo.getField(), campo.getDefaultMessage());</span>
+        }
+        <span class="kw">return</span> erros;
+    }
+}</code></pre></div></div></div>
+<p>E para o 404 mostrar a mensagem do <code>orElseThrow</code>, uma linha no fim do <code>application.properties</code>:</p>
+<div class="code-block"><div class="code-header"><span class="filename">src/main/resources/application.properties · linha nova</span><span class="lang-badge">Properties</span><button type="button" class="copy-code" aria-label="Copiar src/main/resources/application.properties · linha nova">Copiar</button></div><pre><code><span class="attr">spring.web.error.include-message</span>=always</code></pre></div>
+<div class="warning"><strong>Spring Boot 4:</strong> o nome é <code>spring.web.error.include-message</code>. O antigo <code>server.error.include-message</code>, que aparece em muitos tutoriais, é ignorado sem aviso.</div>
+<div class="decision" data-explanation="@RestControllerAdvice registra a classe como atendente de exceções de todos os Controllers. O Cliente usa o mesmo tratador sem mudar nada."><h4>🧠 Você criou o ClienteController. Precisa de outro tratador para o Cliente?</h4><div class="choices"><button type="button" data-choice="false" aria-pressed="false">Sim, um tratador por Controller.</button><button type="button" data-choice="true" aria-pressed="false">Não: @RestControllerAdvice atende todos os Controllers.</button><button type="button" data-choice="false" aria-pressed="false">Não, porque Cliente não tem validação.</button></div><p class="feedback" role="status" aria-live="polite">Escolha uma resposta.</p></div>
+</div></section><div class="section-connector"><div class="line"></div></div>
+
+<section class="step-section" id="manytoone"><div class="step-header"><div class="step-number">07</div><div><h2 class="step-title">🔗 @ManyToOne: ficha que aponta</h2><p class="step-sub">Peça 7 · Muitos produtos, um fornecedor.</p></div></div><div class="card">
+<p class="regra">O Produto guarda <b>o objeto</b> <code>Fornecedor</code>. No banco isso vira a coluna <code>fornecedor_id</code>, a <b>chave estrangeira</b>. O Fornecedor não muda nada.</p>
+<figure class="video-pecas vinheta" aria-labelledby="vid-manytoone"><video controls preload="none" playsinline poster="video/vinheta-manytoone-capa.jpg" width="1920" height="1080"><source src="video/vinheta-manytoone.mp4" type="video/mp4">Seu navegador não reproduz vídeo. Use a transcrição abaixo.</video><figcaption id="vid-manytoone"><b>🎬 Peça 7 · @ManyToOne, no arquivo de fichas</b> (51 s, com som). </figcaption><div class="toggler"><div class="toggler-header" onclick="toggleSection(this)"><span>Transcrição do vídeo</span><span class="toggler-icon">▼</span></div><div class="toggler-body"><ol class="transcricao"><li><strong>Tico:</strong> Peça sete: o @ManyToOne. O teclado, o mouse e o monitor vêm da mesma TechDistrib.</li><li><strong>Beto:</strong> Copio o CNPJ, o telefone e o endereço em cada produto?</li><li><strong>Lia:</strong> E quando o telefone mudar, você troca em três lugares?</li><li><strong>Tico:</strong> Então cada produto aponta para a ficha do fornecedor. No banco, a coluna fornecedor_id é a chave estrangeira.</li><li><strong>Tico:</strong> O Service busca o fornecedor antes de salvar. Não existe? 404.</li><li><strong>Beto:</strong> E apagar a TechDistrib com produtos ligados... o banco não deixa!</li><li><strong>Tico:</strong> Esse é o @ManyToOne: muitos produtos, um fornecedor.</li><li><strong>Lia:</strong> Sete peças, uma API. O professor Kelson conferiu!</li><li><strong>Tico:</strong> Na Programa AI, até a próxima!</li></ol></div></div></figure>
+<div data-fluxo="many"></div>
+<div data-anatomia="many"></div>
+<div class="cmp"><div class="lado a"><h5>FORNECEDOR · CAP 12</h5><div class="code-block"><div class="code-header"><span class="filename">model/Fornecedor.java · não muda</span><span class="lang-badge">Java</span><button type="button" class="copy-code" aria-label="Copiar model/Fornecedor.java · não muda">Copiar</button></div><pre><code><span class="attr">@Table</span>(name = <span class="st">"fornecedores"</span>)
+<span class="attr">@Entity</span>
+<span class="kw">public</span> <span class="kw">class</span> <span class="tp">Fornecedor</span> {
+    <span class="cm">// id, nome, cnpj, categoria, telefone</span>
+    <span class="cm">// Nenhuma lista de produtos aqui:</span>
+    <span class="cm">// só o Produto conhece o fornecedor.</span>
+}</code></pre></div></div><div class="lado d"><h5>PRODUTO · CAP 13</h5><div class="code-block"><div class="code-header"><span class="filename">model/Produto.java · como a turma digitou</span><span class="lang-badge">Java</span><button type="button" class="copy-code" aria-label="Copiar model/Produto.java · como a turma digitou">Copiar</button></div><pre><code><span class="attr">@Table</span>(name = <span class="st">"produtos"</span>)
+<span class="attr">@Entity</span>
+<span class="kw">public</span> <span class="kw">class</span> <span class="tp">Produto</span> {
+    <span class="cm">// id, nome, preco, estoque, categoria, criadoEm</span>
+
+<span class="ln-novo">    <span class="attr">@ManyToOne</span></span>
+<span class="ln-novo">    <span class="attr">@JoinColumn</span>(name = <span class="st">"fornecedor_id"</span>)</span>
+<span class="ln-novo">    <span class="kw">private</span> <span class="tp">Fornecedor</span> fornecedor;</span>
+}</code></pre></div></div></div>
+<div class="cmp"><div class="lado a"><h5>FORNECEDOR · CAP 12</h5><div class="code-block"><div class="code-header"><span class="filename">O JSON só traz o número</span><span class="lang-badge">Java</span><button type="button" class="copy-code" aria-label="Copiar O JSON só traz o número">Copiar</button></div><pre><code><span class="cm">// No ProdutoRequestDTO:</span>
+<span class="tp">Long</span> fornecedorId</code></pre></div></div><div class="lado d"><h5>PRODUTO · CAP 13</h5><div class="code-block"><div class="code-header"><span class="filename">service/ProdutoService.java · ligar o fornecedor</span><span class="lang-badge">Java</span><button type="button" class="copy-code" aria-label="Copiar service/ProdutoService.java · ligar o fornecedor">Copiar</button></div><pre><code><span class="cm">// no cadastrar e no atualizar:</span>
+<span class="ln-novo">produto.setFornecedor(buscarFornecedorOuFalhar(dto.fornecedorId()));</span>
+
+<span class="kw">private</span> <span class="tp">Fornecedor</span> buscarFornecedorOuFalhar(<span class="tp">Long</span> id) {
+    <span class="kw">return</span> fornecedorRepository.findById(id)
+            .orElseThrow(() -&gt; <span class="kw">new</span> <span class="tp">ResponseStatusException</span>(
+                    <span class="tp">HttpStatus</span>.<span class="tp">NOT_FOUND</span>, <span class="st">"Fornecedor não encontrado"</span>));
+}</code></pre></div></div></div>
+<ul><li>O <code>ProdutoService</code> ganha uma segunda dependência: <code>private final FornecedorRepository fornecedorRepository;</code>.</li><li>O comprovante mostra o id e o <b>nome</b> do fornecedor (<code>fornecedorId</code>, <code>fornecedorNome</code>), não a ficha inteira.</li><li>Apagar um fornecedor que ainda tem produtos ligados dá <b>500</b>: o banco recusa (<code>violates foreign key constraint</code>) para nenhum produto apontar para uma ficha que não existe.</li></ul>
+<div class="decision" data-explanation="A porta só vê o JSON: o número 99999 está lá, então @NotNull passa. Só consultando o banco dá para saber que ele não existe, e isso é trabalho do Service."><h4>🧠 POST de produto com <code>"fornecedorId": 99999</code>, que não existe. Quem descobre?</h4><div class="choices"><button type="button" data-choice="false" aria-pressed="false">🚪 A porta (@NotNull), com 400.</button><button type="button" data-choice="true" aria-pressed="false">⚙️ O Service, ao buscar o fornecedor: 404.</button><button type="button" data-choice="false" aria-pressed="false">🐘 Ninguém: o produto é gravado sem fornecedor.</button></div><p class="feedback" role="status" aria-live="polite">Escolha uma resposta.</p></div>
+</div></section><div class="section-connector"><div class="line"></div></div>
+
+<section class="step-section" id="cliente"><div class="step-header"><div class="step-number">08</div><div><h2 class="step-title">👤 Cliente: a mesma receita</h2><p class="step-sub">Seis arquivos. Só uma anotação é nova.</p></div></div><div class="card">
+<p class="regra">O Cliente usa <b>as mesmas peças</b> do Produto, menos dinheiro, data e fornecedor. A única novidade é o <code>@Email</code>.</p>
+<div class="cliente-grade">
+<article><code>model/Cliente.java</code><p>Entidade com Lombok, tabela <code>clientes</code>: id, nome, email, telefone, cidade.</p><div class="tags"><span>igual ao Cap 12</span></div></article>
+<article><code>repository/ClienteRepository.java</code><p>Igual ao do Fornecedor, trocando o tipo.</p><div class="tags"><span>igual ao Cap 12</span></div></article>
+<article><code>dto/ClienteRequestDTO.java</code><p>Record com <code>@NotBlank</code> no nome e no e-mail, e <code>@Email</code>.</p><div class="tags"><span>📝 DTO</span><span>🚪 @Valid</span><span class="nova">@Email</span></div></article>
+<article><code>dto/ClienteResponseDTO.java</code><p>Record com o id e os quatro campos.</p><div class="tags"><span>📝 DTO</span></div></article>
+<article><code>service/ClienteService.java</code><p>Os cinco métodos, <code>new</code> + <code>set</code>, <code>buscarOuFalhar</code> e <code>paraResposta</code>.</p><div class="tags"><span>🏭 esteira</span><span>🎁 404</span></div></article>
+<article><code>controller/ClienteController.java</code><p><code>/clientes</code>, com <code>@Valid</code> no POST e no PUT.</p><div class="tags"><span>📝 DTO</span><span>🚪 @Valid</span></div></article>
+</div>
+<p>O <code>TratadorDeErros</code> não muda: ele já atende o Controller novo.</p>
+<div class="tip"><strong>Dica para a turma:</strong> abra o arquivo do Produto ao lado do Cliente e pergunte, linha por linha, “isto é do Produto ou é da receita?”. <code>BigDecimal</code>, <code>criadoEm</code> e fornecedor são do Produto. <code>buscarOuFalhar</code>, <code>paraResposta</code>, <code>@Valid</code> e <code>existsById</code> são da receita.</div>
+</div></section><div class="section-connector"><div class="line"></div></div>
+
+<section class="step-section" id="cola"><div class="step-header"><div class="step-number">09</div><div><h2 class="step-title">🗂️ Cola de bolso</h2><p class="step-sub">As sete peças em uma tela.</p></div></div><div class="card">
+<div class="cola">
+<article><h4><b>📝</b>DTO</h4><dl><dt class="a">ANTES</dt><dd>JSON = entidade; id sobrescreve</dd><dt class="d">AGORA</dt><dd>RequestDTO entra, ResponseDTO sai</dd><dt class="r">REGRA</dt><dd>Quem chama não escolhe o id.</dd></dl></article>
+<article><h4><b>💰</b>BigDecimal</h4><dl><dt class="a">ANTES</dt><dd>sem dinheiro (e double erraria)</dd><dt class="d">AGORA</dt><dd>BigDecimal + numeric(10,2)</dd><dt class="r">REGRA</dt><dd>10 no total, 2 de centavos.</dd></dl></article>
+<article><h4><b>🏭</b>Esteira</h4><dl><dt class="a">ANTES</dt><dd>devolve as entidades</dd><dt class="d">AGORA</dt><dd>stream · map · toList</dd><dt class="r">REGRA</dt><dd>Entram N produtos, saem N comprovantes.</dd></dl></article>
+<article><h4><b>🎁</b>404</h4><dl><dt class="a">ANTES</dt><dd>200 com null</dd><dt class="d">AGORA</dt><dd>orElseThrow(() -&gt; …) e existsById</dd><dt class="r">REGRA</dt><dd>() -&gt; só roda com a caixa vazia.</dd></dl></article>
+<article><h4><b>🚪</b>@Valid</h4><dl><dt class="a">ANTES</dt><dd>nome vazio gravado</dd><dt class="d">AGORA</dt><dd>regras no DTO + @Valid</dd><dt class="r">REGRA</dt><dd>Formato errado: 400 na porta.</dd></dl></article>
+<article><h4><b>🛎️</b>Tratador</h4><dl><dt class="a">ANTES</dt><dd>400 mudo</dd><dt class="d">AGORA</dt><dd>@RestControllerAdvice</dd><dt class="r">REGRA</dt><dd>O “não” vem com o porquê.</dd></dl></article>
+<article><h4><b>🔗</b>@ManyToOne</h4><dl><dt class="a">ANTES</dt><dd>cadastros soltos</dd><dt class="d">AGORA</dt><dd>fornecedor_id (FK)</dd><dt class="r">REGRA</dt><dd>Dado que consulta o banco: Service.</dd></dl></article>
+</div>
+<p class="checkpoint">✓ Sete peças, as mesmas camadas. Agora abre o IntelliJ: <a href="../13-spring-dto-validacao/">o Cap 13 tem o passo a passo completo</a>.</p>
+</div></section>
+</main>
+<footer class="footer"><p>Cap 13b · Programa AI · Prof. Kelson</p></footer>
+<script src="../../shared/scripts.js"></script>
+<script src="./cap13b.js"></script>
+</body></html>

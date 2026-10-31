@@ -1,0 +1,56 @@
+{
+  "C01": [
+    {
+      "role": "LLM",
+      "text": "Peça sete: o Many To One. O teclado, o mouse e o monitor vêm da mesma Tech Distrib."
+    }
+  ],
+  "C02": [
+    {
+      "role": "BETO",
+      "text": "Copio o CNPJ, o telefone e o endereço em cada produto?"
+    }
+  ],
+  "C03": [
+    {
+      "role": "LIA",
+      "text": "E quando o telefone mudar, você troca em três lugares?"
+    }
+  ],
+  "C04": [
+    {
+      "role": "LLM",
+      "text": "Então cada produto aponta para a ficha do fornecedor. No banco, a coluna fornecedor id é a chave estrangeira."
+    }
+  ],
+  "C05": [
+    {
+      "role": "LLM",
+      "text": "O Service busca o fornecedor antes de salvar. Não existe? Quatro zero quatro."
+    }
+  ],
+  "C06": [
+    {
+      "role": "BETO",
+      "text": "E apagar a Tech Distrib com produtos ligados... o banco não deixa!"
+    }
+  ],
+  "C07": [
+    {
+      "role": "LLM",
+      "text": "Esse é o Many To One: muitos produtos, um fornecedor."
+    }
+  ],
+  "C08": [
+    {
+      "role": "LIA",
+      "text": "Sete peças, uma API. O professor Kelson conferiu!"
+    }
+  ],
+  "C09": [
+    {
+      "role": "LLM",
+      "text": "Na Programa Aí, até a próxima!"
+    }
+  ]
+}

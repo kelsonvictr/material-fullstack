@@ -1,0 +1,50 @@
+{
+  "C01": [
+    {
+      "role": "LLM",
+      "text": "Peça quatro: o quatro zero quatro. Alguém pede o produto noventa e nove mil."
+    }
+  ],
+  "C02": [
+    {
+      "role": "BETO",
+      "text": "E no Cap 12 a API respondeu duzentos, com nada dentro."
+    }
+  ],
+  "C03": [
+    {
+      "role": "LIA",
+      "text": "Deu certo, mas não veio nada? Que resposta é essa?"
+    }
+  ],
+  "C04": [
+    {
+      "role": "LLM",
+      "text": "O find By Id devolve uma caixa, o Optional. Ela pode vir com o produto ou vazia."
+    }
+  ],
+  "C05": [
+    {
+      "role": "LLM",
+      "text": "Então o Service abre a caixa. Vazia? O or Else Throw lança o erro, e a resposta é quatro zero quatro."
+    }
+  ],
+  "C06": [
+    {
+      "role": "LIA",
+      "text": "E aqueles parênteses vazios com a seta?"
+    }
+  ],
+  "C07": [
+    {
+      "role": "LLM",
+      "text": "É uma lambda sem parâmetro: a receita do erro. Ela não recebe nada, e só roda se a caixa vier vazia."
+    }
+  ],
+  "C08": [
+    {
+      "role": "LLM",
+      "text": "Esse é o quatro zero quatro: não existe é não existe."
+    }
+  ]
+}

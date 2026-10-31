@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>Peça 7 · @ManyToOne · Cap 13b · Programa AI</title>
+<link rel="stylesheet" href="assets/hud.css" />
+<script type="importmap">{"imports": {"three": "./assets/vendor/three.module.js", "three/addons/": "./assets/vendor/addons/"}}</script>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/timings.js"></script>
+<script src="assets/digita.js"></script>
+</head>
+<body class="h" style="width:1920px;height:1080px">
+<div id="root" data-composition-id="main" data-start="0" data-duration="50.71" data-width="1920" data-height="1080" data-fps="30">
+  <canvas id="cena" width="1920" height="1080"></canvas>
+  <div id="rotulos"></div>
+  <div id="editor"><div class="barra"><i></i><i></i><i></i><span id="editor-titulo" data-layout-ignore>IntelliJ</span></div><div id="editor-texto"></div></div>
+  <div id="pecas">PEÇAS <b id="pecas-n">0/7</b></div>
+  <div id="titulo-peca"><span id="titulo-letra"></span><span id="titulo-nome"></span></div>
+  <div id="legenda"><span id="palavra"></span></div>
+  <div id="carimbo">CONFERIDO<small>PROF. KELSON · PROGRAMA AI</small></div>
+  <div id="fim"><img src="assets/logo-full.svg" alt="Programa AI" /><h1>A API <em>peça por peça</em></h1><p>Cap 13 · Prof. Kelson · Programa AI</p></div>
+<audio id="trilha" src="assets/trilha.mp3" data-start="0" data-duration="50.71" data-track-index="9" data-volume="0.28"></audio>
+<audio id="voz-C01" src="assets/voz/llm-908a18db71ff3c4d8b6a.mp3" data-start="0.8" data-duration="7.198" data-track-index="8"></audio>
+<audio id="voz-C02" src="assets/voz/beto-bfdb3dd3508cb64e5d0f.mp3" data-start="8.398" data-duration="3.622" data-track-index="8"></audio>
+<audio id="voz-C03" src="assets/voz/lia-68775055d46b984aad53.mp3" data-start="12.42" data-duration="2.879" data-track-index="8"></audio>
+<audio id="voz-C04" src="assets/voz/llm-1509087efcec137167fc.mp3" data-start="15.7" data-duration="8.22" data-track-index="8"></audio>
+<audio id="voz-C05" src="assets/voz/llm-4d26638b4484660e13be.mp3" data-start="24.32" data-duration="6.502" data-track-index="8"></audio>
+<audio id="voz-C06" src="assets/voz/beto-149c56f215133017c26e.mp3" data-start="31.221" data-duration="3.576" data-track-index="8"></audio>
+<audio id="voz-C07" src="assets/voz/llm-a6bdc317ddd0d999c1fc.mp3" data-start="35.197" data-duration="4.226" data-track-index="8"></audio>
+<audio id="voz-C08" src="assets/voz/lia-a9f95e3c11133544dc59.mp3" data-start="40.523" data-duration="3.529" data-track-index="8"></audio>
+<audio id="voz-C09" src="assets/voz/llm-24fac8128212cdffcf33.mp3" data-start="44.453" data-duration="2.461" data-track-index="8"></audio>
+<audio id="sfx-000" src="assets/sfx/erro.mp3" data-start="3.36" data-duration="0.62" data-track-index="7" data-volume="0.7"></audio>
+<audio id="sfx-001" src="assets/sfx/digita.mp3" data-start="15.85" data-duration="2.2" data-track-index="7" data-volume="0.35"></audio>
+<audio id="sfx-002" src="assets/sfx/whoosh.mp3" data-start="16.74" data-duration="0.45" data-track-index="6" data-volume="0.7"></audio>
+<audio id="sfx-003" src="assets/sfx/pop.mp3" data-start="22.28" data-duration="0.18" data-track-index="7" data-volume="0.7"></audio>
+<audio id="sfx-004" src="assets/sfx/ding.mp3" data-start="35.697" data-duration="0.9" data-track-index="7" data-volume="0.7"></audio>
+<audio id="sfx-005" src="assets/sfx/tada.mp3" data-start="40.523" data-duration="1.6" data-track-index="7" data-volume="0.7"></audio>
+<audio id="sfx-006" src="assets/sfx/pop.mp3" data-start="43.163" data-duration="0.18" data-track-index="7" data-volume="0.7"></audio>
+<audio id="sfx-007" src="assets/sfx/whoosh.mp3" data-start="47.514" data-duration="0.45" data-track-index="7" data-volume="0.7"></audio>
+</div>
+<script>
+  // A cena 3D é desenhada pelo hf-seek (scene.js); a linha do tempo GSAP só registra a composição.
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = gsap.timeline({ paused: true });
+</script>
+<script type="module" src="assets/scene.js"></script>
+</body>
+</html>

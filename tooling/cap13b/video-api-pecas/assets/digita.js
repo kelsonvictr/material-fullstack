@@ -1,0 +1,2 @@
+window.DIGITA = {"cap12": "@RequestBody Fornecedor fornecedor", "typeDTO": "public record ProdutoRequestDTO(", "typeBig": "private BigDecimal preco;", "typeStream": ".map(produto -> paraResposta(produto))", "typeFalha": ".orElseThrow(() -> new ResponseStatusException(", "typeValid": "@Valid ProdutoRequestDTO dto", "typeTrat": "@RestControllerAdvice", "typeMany": "@ManyToOne"};
+window.SEGURA = {"typeFalha": 6.0, "typeStream": 3.6};

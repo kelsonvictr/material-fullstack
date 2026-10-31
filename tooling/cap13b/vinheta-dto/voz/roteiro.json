@@ -1,0 +1,50 @@
+{
+  "C01": [
+    {
+      "role": "LLM",
+      "text": "Peça um: o DTO. No Cap 12, o JSON do POST virava a entidade inteira, com id e tudo."
+    }
+  ],
+  "C02": [
+    {
+      "role": "BETO",
+      "text": "Mandei um mouse com id um. Ué... cadê o teclado?"
+    }
+  ],
+  "C03": [
+    {
+      "role": "LIA",
+      "text": "Você escreveu por cima dele, Beto!"
+    }
+  ],
+  "C04": [
+    {
+      "role": "LLM",
+      "text": "Então a API ganha um formulário de entrada, sem vaga para id nem para a data do cadastro."
+    }
+  ],
+  "C05": [
+    {
+      "role": "LLM",
+      "text": "E, na saída, um comprovante. O Service copia os campos, salva e monta a resposta."
+    }
+  ],
+  "C06": [
+    {
+      "role": "BETO",
+      "text": "Mandei o id de novo... e ele nem entrou!"
+    }
+  ],
+  "C07": [
+    {
+      "role": "LLM",
+      "text": "Esse é o DTO: quem chama não escolhe o id."
+    }
+  ],
+  "C08": [
+    {
+      "role": "LIA",
+      "text": "Formulário na entrada, comprovante na saída. Anotado, professor Kelson!"
+    }
+  ]
+}
