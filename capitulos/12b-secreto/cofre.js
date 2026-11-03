@@ -2,8 +2,11 @@
    Nada sai do navegador; a senha só fica guardada aqui se o aluno marcar "Lembrar". */
 (() => {
   'use strict';
+  // Todos os capítulos secretos usam este arquivo e a mesma senha (guardada numa chave só);
+  // o checklist de aceite é de cada capítulo (data-cofre no body; sem ele, é o 12b).
+  const CAP = document.body.dataset.cofre || '12b';
   const LEMBRAR = 'secreto-12b:senha';
-  const CHECK = 'secreto-12b:aceite';
+  const CHECK = `secreto-${CAP}:aceite`;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const cofre = JSON.parse($('#cofre-dados').textContent);

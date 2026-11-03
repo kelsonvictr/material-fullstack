@@ -986,3 +986,15 @@ Comparações contra o Fornecedor real da turma 06 (sem DELETE). Detalhes em `13
 - Sem busca full-text / sem progresso salvo (localStorage) — futuro, se necessário.
 - Avaliar quando o Remotion realmente compensa (custo de pipeline vs. ganho didático).
 </content>
+
+## 2026-11-03 — Cap 13c secreto (segundo capítulo com senha)
+
+- `capitulos/13c-secreto/`, card "Secreto" no hub depois do 13b. Continua o desafio do 12b; o tema
+  fica em `tooling/secreto/NOTAS.md` (local), como combinado para o repo público.
+- `tooling/build-secreto.mjs` ganhou `--cap <id>` (mapa `CAPS` no topo; padrão `12b`). Todos os
+  capítulos secretos usam a **mesma senha** e o `cofre.js`/`secreto.css` da pasta do 12b.
+  `cofre.js` lê `data-cofre` do `<body>` para o checklist de aceite de cada capítulo
+  (`secreto-<id>:aceite`); sem o atributo, vale `12b` (a página do 12b não precisou ser regerada).
+  A senha lembrada continua numa chave só, então quem abriu um capítulo abre os outros.
+- Novo capítulo secreto: acrescentar a entrada em `CAPS`, escrever a fonte em `tooling/secreto/`,
+  rodar o build com `--cap` e pôr o card no hub.

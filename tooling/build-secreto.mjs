@@ -1,7 +1,8 @@
 #!/usr/bin/env node
-/* Gera o capítulo secreto (capitulos/12b-secreto/index.html) com o conteúdo CRIPTOGRAFADO.
+/* Gera um capítulo secreto (capitulos/<pasta>/index.html) com o conteúdo CRIPTOGRAFADO.
 
-   Fonte em claro: tooling/secreto/fonte.html (ignorada pelo git; o repositório é público).
+   Fonte em claro: tooling/secreto/fonte*.html (ignorada pelo git; o repositório é público).
+   Capítulos em CAPS, abaixo. Todos usam a mesma senha e o cofre.js/secreto.css do 12b.
    Saída: uma página com o cadeado + o conteúdo cifrado (AES-256-GCM, chave PBKDF2-SHA256).
    O navegador do aluno decifra com a senha; sem ela, nem o código-fonte da página revela nada.
 
@@ -9,8 +10,9 @@
    → pergunta no terminal. A senha é comparada sem diferenciar maiúsculas e sem espaços nas pontas.
 
    Uso (na raiz novo-material-fullstack):
-     node tooling/build-secreto.mjs              # cifra a fonte e gera a página
-     node tooling/build-secreto.mjs --extrair    # recria a fonte a partir da página publicada
+     node tooling/build-secreto.mjs              # cifra a fonte do 12b e gera a página
+     node tooling/build-secreto.mjs --cap 13c    # idem para outro capítulo secreto
+     node tooling/build-secreto.mjs --extrair [--cap 13c]   # recria a fonte a partir da página publicada
      node tooling/build-secreto.mjs --salvar-senha   # guarda a senha no Keychain
 */
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
@@ -21,8 +23,16 @@ import { createInterface } from 'node:readline/promises';
 import crypto from 'node:crypto';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const FONTE = join(ROOT, 'tooling/secreto/fonte.html');
-const SAIDA = join(ROOT, 'capitulos/12b-secreto/index.html');
+const CAPS = {
+  '12b': { fonte: 'fonte.html', pasta: '12b-secreto' },
+  '13c': { fonte: 'fonte-13c.html', pasta: '13c-secreto' },
+};
+const args = process.argv.slice(2);
+const CAP = args.includes('--cap') ? args[args.indexOf('--cap') + 1] : '12b';
+if (!CAPS[CAP]) throw new Error(`Capítulo secreto desconhecido: ${CAP}. Opções: ${Object.keys(CAPS).join(', ')}`);
+const FONTE = join(ROOT, 'tooling/secreto', CAPS[CAP].fonte);
+const SAIDA = join(ROOT, 'capitulos', CAPS[CAP].pasta, 'index.html');
+const BASE = CAP === '12b' ? './' : '../12b-secreto/';
 const KEYCHAIN = 'material-fullstack-secreto';
 const ITERACOES = 310000;
 
@@ -64,16 +74,15 @@ function decifrar(cofre, senha) {
 }
 
 const pagina = cofre => `<!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex"><meta name="description" content="Capítulo secreto: só com a senha do professor."><title>Cap 12b · Secreto | Programa AI</title><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;family=JetBrains+Mono:wght@400;600;700&amp;family=Nunito:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="../../shared/styles.css"><link rel="stylesheet" href="../../shared/components.css"><link rel="stylesheet" href="../12-spring-primeira-api/cap12.css"><link rel="stylesheet" href="../12-spring-primeira-api/parte0.css"><link rel="stylesheet" href="./secreto.css"></head>
-<body class="spring-chapter cofre-fechado"><div class="bg-grid" aria-hidden="true"></div>
-<main class="cofre" id="cofre"><form class="cofre-card" id="cofre-form" autocomplete="off"><div class="cofre-ic" aria-hidden="true">🔒</div><span class="hero-badge">CAPÍTULO 12b · SECRETO</span><h1>Este capítulo é <em>secreto</em>.</h1><p>Ele abre só com a senha que o professor passou em sala. Sem a senha, o conteúdo continua embaralhado, até no código da página.</p><label for="cofre-senha">Senha</label><div class="cofre-linha"><input id="cofre-senha" name="senha" type="password" required autocapitalize="off" spellcheck="false"><button type="submit">Abrir 🔓</button></div><label class="cofre-lembrar"><input type="checkbox" id="cofre-lembrar" checked> Lembrar neste navegador</label><p class="cofre-msg" id="cofre-msg" role="status" aria-live="polite"></p><a class="cofre-voltar" href="../../index.html">← Voltar ao mapa do curso</a></form></main>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex"><meta name="description" content="Capítulo secreto: só com a senha do professor."><title>Cap ${CAP} · Secreto | Programa AI</title><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;family=JetBrains+Mono:wght@400;600;700&amp;family=Nunito:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="../../shared/styles.css"><link rel="stylesheet" href="../../shared/components.css"><link rel="stylesheet" href="../12-spring-primeira-api/cap12.css"><link rel="stylesheet" href="../12-spring-primeira-api/parte0.css"><link rel="stylesheet" href="${BASE}secreto.css"></head>
+<body class="spring-chapter cofre-fechado" data-cofre="${CAP}"><div class="bg-grid" aria-hidden="true"></div>
+<main class="cofre" id="cofre"><form class="cofre-card" id="cofre-form" autocomplete="off"><div class="cofre-ic" aria-hidden="true">🔒</div><span class="hero-badge">CAPÍTULO ${CAP} · SECRETO</span><h1>Este capítulo é <em>secreto</em>.</h1><p>Ele abre só com a senha que o professor passou em sala. Sem a senha, o conteúdo continua embaralhado, até no código da página.</p><label for="cofre-senha">Senha</label><div class="cofre-linha"><input id="cofre-senha" name="senha" type="password" required autocapitalize="off" spellcheck="false"><button type="submit">Abrir 🔓</button></div><label class="cofre-lembrar"><input type="checkbox" id="cofre-lembrar" checked> Lembrar neste navegador</label><p class="cofre-msg" id="cofre-msg" role="status" aria-live="polite"></p><a class="cofre-voltar" href="../../index.html">← Voltar ao mapa do curso</a></form></main>
 <noscript><p class="cofre-noscript">Ative o JavaScript para abrir o capítulo.</p></noscript>
 <script type="application/json" id="cofre-dados">${JSON.stringify(cofre)}</script>
-<script src="./cofre.js"></script>
+<script src="${BASE}cofre.js"></script>
 </body></html>
 `;
 
-const args = process.argv.slice(2);
 if (args.includes('--salvar-senha')) {
   const senha = normalizar(await perguntar('Senha para guardar no Keychain: '));
   execFileSync('security', ['add-generic-password', '-U', '-s', KEYCHAIN, '-a', process.env.USER || 'prof', '-w', senha]);
