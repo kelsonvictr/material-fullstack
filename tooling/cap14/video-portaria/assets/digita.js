@@ -1,0 +1,3 @@
+window.DIGITA = {"typeRecep": "@PostMapping(\"/login\")", "typeHash": "passwordEncoder.encode(dto.senha())", "typeJwt": ".claim(\"role\", usuario.getRole().name())", "typeFiltro": "Authorization: Bearer eyJhbGciOiJIUzI1NiJ9...", "typeRegras": ".requestMatchers(HttpMethod.DELETE, \"/produtos/**\")\n        .hasRole(\"ADMIN\")"};
+window.TITULO_EDITOR = {"typeRecep": "AuthController · o agente escreveu", "typeHash": "AuthService · o agente escreveu", "typeJwt": "JwtService · o agente escreveu", "typeFiltro": "Insomnia · cabeçalho da requisição", "typeRegras": "SecurityConfig · o agente escreveu"};
+window.SEGURA = {"typeRegras": 3.6};

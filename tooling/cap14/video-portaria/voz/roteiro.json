@@ -1,0 +1,140 @@
+{
+  "C01": [
+    {
+      "role": "LLM",
+      "text": "No Cap treze, a API do Gestor Pro aprendeu a recusar formulário errado."
+    }
+  ],
+  "C02": [
+    {
+      "role": "LLM",
+      "text": "Mas chega um pedido para apagar o teclado, sem ninguém se identificar... e ele some."
+    }
+  ],
+  "C03": [
+    {
+      "role": "BETO",
+      "text": "Quem apagou? Ninguém sabe!"
+    }
+  ],
+  "C04": [
+    {
+      "role": "LLM",
+      "text": "Então a API ganha uma recepção. Quem chega se cadastra e, depois, faz login."
+    }
+  ],
+  "C05": [
+    {
+      "role": "LLM",
+      "text": "Essa é a recepção: autenticação. Quem é você?"
+    }
+  ],
+  "C06": [
+    {
+      "role": "LLM",
+      "text": "Mas a senha não pode ficar escrita no banco do jeito que a pessoa digitou."
+    }
+  ],
+  "C07": [
+    {
+      "role": "LIA",
+      "text": "Quem vazar o banco leva a senha de todo mundo!"
+    }
+  ],
+  "C08": [
+    {
+      "role": "LLM",
+      "text": "Então a senha passa pelo moedor. Sai um hash, e não tem caminho de volta."
+    }
+  ],
+  "C09": [
+    {
+      "role": "LLM",
+      "text": "Esse é o bê cripte: a API confere a senha sem nunca saber qual é."
+    }
+  ],
+  "C10": [
+    {
+      "role": "LLM",
+      "text": "Se a senha confere, a máquina imprime um crachá: quem é, qual o cargo e até quando vale."
+    }
+  ],
+  "C11": [
+    {
+      "role": "LIA",
+      "text": "E esse selo no canto? É ele que denuncia qualquer rasura."
+    }
+  ],
+  "C12": [
+    {
+      "role": "LLM",
+      "text": "Esse é o jota dábliu tê: qualquer um lê, ninguém altera sem o segredo."
+    }
+  ],
+  "C13": [
+    {
+      "role": "LLM",
+      "text": "Agora toda requisição mostra o crachá, e a catraca confere o selo e a validade."
+    }
+  ],
+  "C14": [
+    {
+      "role": "BETO",
+      "text": "Rabisquei o meu crachá, escrevi admin... e fui barrado!"
+    }
+  ],
+  "C15": [
+    {
+      "role": "LLM",
+      "text": "Crachá inválido: quatro zero um. A API não sabe quem é."
+    }
+  ],
+  "C16": [
+    {
+      "role": "LLM",
+      "text": "Essa é a catraca: quem é você, em toda requisição."
+    }
+  ],
+  "C17": [
+    {
+      "role": "LLM",
+      "text": "Mas o Caio, vendedor, passa pela catraca com o crachá verdadeiro e tenta apagar um produto."
+    }
+  ],
+  "C18": [
+    {
+      "role": "LLM",
+      "text": "Então o quadro de regras lê o cargo. Excluir é só para administrador."
+    }
+  ],
+  "C19": [
+    {
+      "role": "BETO",
+      "text": "Crachá verdadeiro... e mesmo assim, quatro zero três!"
+    }
+  ],
+  "C20": [
+    {
+      "role": "LLM",
+      "text": "Esse é o quadro de regras: autorização. O que você pode?"
+    }
+  ],
+  "C21": [
+    {
+      "role": "LLM",
+      "text": "Parabéns! Cinco peças: a API sabe quem é cada um e o que cada um pode."
+    }
+  ],
+  "C22": [
+    {
+      "role": "LIA",
+      "text": "E quem escreveu o código foi o agente. A gente entendeu, pediu e provou. O professor Kelson conferiu!"
+    }
+  ],
+  "C23": [
+    {
+      "role": "LLM",
+      "text": "Na Programa Aí, a gente monta peça por peça."
+    }
+  ]
+}

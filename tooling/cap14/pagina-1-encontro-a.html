@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Autenticação, autorização, roles e JWT na API do GestorPRO, com Spring Security escrito por um agente de IA e conferido por você."><title>Cap 14 · A API ganha portaria: autenticação, roles e JWT | Programa AI</title><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;family=JetBrains+Mono:wght@400;600;700&amp;family=Nunito:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="../../shared/styles.css"><link rel="stylesheet" href="../../shared/components.css"><link rel="stylesheet" href="../../shared/animations.css"><link rel="stylesheet" href="./cap14.css"><noscript><style>.step-section{opacity:1;transform:none}.lab{display:none}</style></noscript></head>
+<body class="spring-chapter"><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><div class="bg-grid" aria-hidden="true"></div><div class="progress-track" aria-hidden="true"><div class="progress-bar"></div></div><button type="button" class="menu-toggle" aria-label="Abrir navegação" aria-expanded="false" aria-controls="chapter-menu">☰</button><div class="sidebar-overlay"></div>
+<nav class="sidebar-nav" id="chapter-menu" aria-label="Navegação do capítulo" inert><button type="button" class="sidebar-close" aria-label="Fechar navegação">✕</button><div class="sidebar-header"><h3>🪪 Cap 14 · Segurança e JWT</h3><a class="sidebar-back" href="../../index.html">← Mapa do curso</a></div><div class="sidebar-group"><span class="sidebar-group-title">ENCONTRO A · QUEM É VOCÊ?</span><a class="sidebar-link" href="#porta-aberta">00 · A porta está aberta</a><a class="sidebar-link" href="#perguntas">01 · Duas perguntas diferentes</a><a class="sidebar-link" href="#senha">02 · Senha não se guarda</a><a class="sidebar-link" href="#cracha">03 · JWT: o crachá por dentro</a><a class="sidebar-link" href="#viagem">04 · A viagem com crachá</a><a class="sidebar-link" href="#cadeado">05 · Na mão: o cadeado padrão</a><a class="sidebar-link" href="#agente">06 · Preparar o agente</a><a class="sidebar-link" href="#prompt1">07 · Prompt 1: usuários</a><a class="sidebar-link" href="#prompt2">08 · Prompt 2: login</a><a class="sidebar-link" href="#prompt3">09 · Prompt 3: trancar a API</a><span class="sidebar-group-title">ENCONTRO B · O QUE VOCÊ PODE?</span><a class="sidebar-link" href="#roles">10 · Roles: os cargos</a><a class="sidebar-link" href="#prompt4">11 · Prompt 4: a matriz vira regra</a><a class="sidebar-link" href="#tour">12 · Tour: o que o agente construiu</a><a class="sidebar-link" href="#limites">13 · O crachá antigo e outros limites</a><a class="sidebar-link" href="#estoquista">14 · Sua vez: o cargo novo</a><a class="sidebar-link" href="#bugzilla">15 · BugZilla de segurança</a><a class="sidebar-link" href="#aceite">16 · Termo de aceite</a><a class="sidebar-link" href="#fechamento">17 · O que a API garante agora</a><a class="sidebar-link" href="./caderno.html" target="_blank" rel="noopener">📓 Meu caderno ↗</a></div></nav>
+<header class="hero spring-hero"><span class="hero-badge">CAPÍTULO 14 · BACKEND DO GESTORPRO</span><div class="hero-icons"><img src="../../assets/svg/spring.svg" alt="Spring" width="58" height="58"><span aria-hidden="true">＋</span><span class="hero-emoji" aria-hidden="true">🪪</span></div><h1>A mesma API.<br><em>Agora com crachá.</em></h1><p class="subtitle">Quem é você? O que você pode? A API aprende a fazer as duas perguntas. O agente de IA escreve a segurança; você entende, confere e assina.</p><div class="hero-stack"><span class="stack-chip">autenticação × autorização</span><span class="stack-chip">JWT</span><span class="stack-chip">roles</span><span class="stack-chip">Spring Security com IA</span></div><div class="hero-note"><span>ANTES</span><b>Qualquer um apagava um produto</b><i aria-hidden="true">→</i><span>AGORA</span><b>Só quem tem o cargo certo</b></div><a class="action" href="#porta-aberta">Bora trancar a porta ↓</a></header>
+<main class="container" id="conteudo"><noscript><div class="warning">O roteiro, os prompts e os códigos continuam disponíveis. Ative JavaScript para usar as simulações e os quizzes.</div></noscript>
+
+<section class="step-section" id="porta-aberta"><div class="step-header"><div class="step-number sn-green">00</div><div><h2 class="step-title">A porta está aberta</h2><p class="step-sub">A API recusa formulário errado, mas não pergunta quem está pedindo.</p></div></div><div class="card">
+<div class="chapter-route"><article><span>ENCONTRO A</span><h3>Quem é você?</h3><p>Autenticação → senha em hash → JWT → três prompts.</p><b>Saída: login funcionando e a API exigindo crachá.</b></article><article><span>ENCONTRO B</span><h3>O que você pode?</h3><p>Roles → a matriz de permissões → tour do código → um cargo criado por você.</p><b>Saída: cada cargo com as suas portas.</b></article></div>
+<p>No Cap 13 a API aprendeu a recusar um produto sem nome e a responder 404 quando algo não existe. Falta uma pergunta que ela ainda não faz: <strong>quem está pedindo?</strong></p>
+<div class="exercise guided"><h3>👨‍🏫 Com o professor · apagar sem se identificar</h3><p>Com a API rodando, cadastre no Insomnia um produto só para este teste, com o nome <code>Produto de Teste</code>, e anote o ID que voltou. Depois envie:</p>
+<!--CODE http|Insomnia · sem nenhum tipo de identificação-->
+DELETE http://localhost:8080/produtos/ID_DO_PRODUTO_DE_TESTE
+<!--/CODE-->
+<p><strong>O que esperar:</strong> <code>204 No Content</code>. O produto sumiu. Agora responda: quem apagou? A API não sabe. Ela nunca perguntou.</p></div>
+<p>Você já viu as duas metades deste problema. No Cap 12, o <kbd>F12</kbd> mostrou que qualquer pessoa manda uma requisição direto para a API, sem passar pela tela. No Cap 10, o login do GestorPRO guardava a senha em texto puro no <code>db.json</code>, com um aviso de que aquilo era provisório. Hoje a parte de verdade entra no backend.</p>
+<p>Uma única requisição vai nos acompanhar pelo capítulo inteiro. Guarde esta tabela: no final, você vai ter visto as quatro linhas acontecerem.</p>
+<div class="table-scroll"><table><caption>A mesma requisição: DELETE /produtos/1</caption><thead><tr><th>Momento</th><th>Quem envia</th><th>Resposta</th></tr></thead><tbody><tr><td>Hoje</td><td>Qualquer pessoa</td><td><code>204</code>: o produto some</td></tr><tr><td>Fim do Encontro A</td><td>Alguém sem se identificar</td><td><code>401</code></td></tr><tr><td>Encontro B</td><td>Caio, vendedor</td><td><code>403</code></td></tr><tr><td>Encontro B</td><td>Marina, administradora</td><td><code>204</code></td></tr></tbody></table></div>
+<p><strong>Caio</strong> e <strong>Marina</strong> são os dois funcionários do GestorPRO neste capítulo. Marina é a dona da empresa. Caio é vendedor.</p>
+<div class="concept"><h3>🎯 A regra central do capítulo</h3><p><strong>Toda requisição mostra o crachá. A API confere o selo, lê o cargo e só então decide.</strong> Sem crachá válido: 401. Crachá válido sem permissão: 403. Cada seção explica um pedaço dessa frase.</p></div>
+<h3>Como este capítulo funciona</h3>
+<p>Nos Caps 12 e 13 você digitou cada linha. Aqui o trabalho muda. A configuração do Spring Security é longa, muda a cada versão, e nem quem trabalha com isso há anos escreve de memória. Quem vai escrever é o <strong>agente de IA</strong> que você conheceu no Cap 9. O seu trabalho passa a ser o de quem responde pelo sistema:</p>
+<div class="three-cards"><article><h4>1 · Entender</h4><p>Cada conceito vem antes do prompt que o implementa. Você só pede o que sabe explicar.</p></article><article><h4>2 · Pedir</h4><p>Os prompts estão prontos para copiar. São pedidos de engenheiro, com regras e critério de aceite.</p></article><article><h4>3 · Provar</h4><p>Depois de cada prompt, você mesmo faz as requisições e confere as respostas. Só então segue.</p></article></div>
+<div class="warning"><strong>Segurança é onde aceitar sem conferir custa mais caro.</strong> O agente pode entregar um código que compila, parece certo e deixa uma porta aberta. Aparência não é prova. Requisição é.</div>
+<h3>Antes de começar</h3>
+<ol class="steps"><li>Sua API precisa ter <strong>Fornecedor, Produto e Cliente</strong> com DTO, validação e 404, além do <code>TratadorDeErros</code>.</li><li>Banco no ar e API respondendo, como no Cap 13:</li></ol>
+<!--CODE terminal|Terminal · iniciar o banco-->
+docker start gestorpro-postgres
+docker exec gestorpro-postgres pg_isready -U gestorpro -d gestorpro
+<!--/CODE-->
+<ol class="steps" start="3"><li>Um agente de programação instalado e funcionando, como no Cap 9 (Claude Code, Codex ou outro).</li></ol>
+<details class="answer"><summary>🧳 Seu CRUD não está completo?</summary><div><p>Baixe <a href="apoio/api-inicio-cap14.zip">api-inicio-cap14.zip</a>: é a API com os três cadastros prontos e o tratador de erros. Extraia, abra no IntelliJ a pasta que contém <code>pom.xml</code>, selecione o JDK 21 e recarregue o Maven.</p></div></details>
+<div class="checkpoint">✓ Antes de continuar: a API responde 200 em GET /produtos, e você viu o DELETE apagar um produto sem que ninguém se identificasse.</div>
+</div></section><div class="section-connector"><div class="line"></div></div>
+
+<section class="step-section" id="perguntas"><div class="step-header"><div class="step-number sn-green">01</div><div><h2 class="step-title">Duas perguntas diferentes</h2><p class="step-sub">Quem é você? O que você pode? Uma não substitui a outra.</p></div></div><div class="card">
+<div class="analogy"><h3>🪪 O crachá da empresa</h3><p>Imagine o prédio do GestorPRO. Na <strong>recepção</strong>, você mostra um documento e recebe um <strong>crachá</strong> com seu nome e seu cargo. Dali em diante, ninguém pede seu documento de novo: cada <strong>catraca</strong> lê o crachá. E o cargo impresso decide quais portas abrem. O crachá do vendedor abre a sala de vendas. O da dona abre também o cofre.</p></div>
+<p>Repare que aconteceram duas coisas separadas. Primeiro, a recepção descobriu <strong>quem você é</strong>. Depois, cada porta decidiu <strong>se você pode entrar</strong>. Um visitante sem crachá não passa da catraca. Um vendedor com crachá passa da catraca, mas não abre o cofre.</p>
+<h3>Os nomes técnicos</h3>
+<div class="table-scroll"><table><caption>As duas perguntas de qualquer sistema com login</caption><thead><tr><th>Pergunta</th><th>Nome</th><th>Quando a resposta é “não”</th></tr></thead><tbody><tr><td>Quem é você?</td><td><strong>Autenticação</strong></td><td><code>401 Unauthorized</code>: não sei quem você é.</td></tr><tr><td>O que você pode?</td><td><strong>Autorização</strong></td><td><code>403 Forbidden</code>: sei quem você é, e a resposta é não.</td></tr></tbody></table></div>
+<p>A segunda pergunta depende da primeira. Não dá para decidir o que alguém pode sem antes saber quem é. Por isso a ordem é sempre esta: primeiro autenticar, depois autorizar.</p>
+<div class="tip"><strong>O nome do 401 engana.</strong> <em>Unauthorized</em> parece “não autorizado”, mas o significado é “não autenticado”. Para não confundir, decore pelas frases: <strong>401 = quem é você?</strong> · <strong>403 = você, não.</strong></div>
+<p>Onde a analogia para: um crachá de plástico pode ser emprestado a um colega, e a catraca não percebe. Com o crachá digital acontece o mesmo. Quem copia o seu passa como se fosse você. Vamos voltar a esse limite quando falarmos de validade.</p>
+<p>Antes do lab, a mesma ideia em menos de um minuto, com o Beto tentando entrar sem provar quem é:</p>
+<!--VIDEO perguntas-->
+<div class="lab" id="lab-status"><div class="lab-heading"><span>LAB 01 · PRÁTICA</span><h3>🚦 Passa, 401 ou 403?</h3><p>Leia o caso e decida o que a API deve responder. Errar faz parte: a explicação aparece na hora.</p></div>
+<p class="scenario" id="st-cenario"></p>
+<div class="status-choices"><button type="button" data-st="200">✓ Passa</button><button type="button" data-st="401">401 · quem é você?</button><button type="button" data-st="403">403 · você, não</button></div>
+<p class="lab-caption" id="st-feedback" role="status" aria-live="polite"></p>
+<div class="lab-controls"><span id="st-placar"></span><button type="button" id="st-next">Próximo caso →</button><button type="button" id="st-reset">Recomeçar</button></div></div>
+<div class="decision" data-explanation="A API sabe quem é o Caio: o crachá dele é válido. O problema é o cargo. Saber quem é e recusar é 403. O 401 seria para quem não mostrou crachá nenhum, ou mostrou um que não vale."><h4>🧠 Caio, vendedor, fez login e tentou abrir a lista de funcionários, que só a administradora pode ver. Qual é a resposta?</h4><div class="choices"><button type="button" data-choice="false" aria-pressed="false">401, porque ele não está autorizado.</button><button type="button" data-choice="true" aria-pressed="false">403, porque a API sabe quem ele é e o cargo não permite.</button><button type="button" data-choice="false" aria-pressed="false">404, para ele achar que a lista não existe.</button></div><p class="feedback" role="status" aria-live="polite">Escolha uma resposta. Você pode tentar novamente.</p></div>
+<p class="transfer">Para a recepção descobrir quem você é, ela precisa conferir uma senha. E isso levanta a primeira decisão séria: como a API guarda a senha de alguém?</p>
+</div></section><div class="section-connector"><div class="line"></div></div>
+
+<section class="step-section" id="senha"><div class="step-header"><div class="step-number sn-green">02</div><div><h2 class="step-title">Senha não se guarda</h2><p class="step-sub">A API precisa conferir a senha sem nunca saber qual é.</p></div></div><div class="card">
+<p>No Cap 10, o usuário ficava assim no <code>db.json</code>:</p>
+<!--CODE json|Cap 10 · como NÃO guardar (era provisório)-->
+{
+  "nome": "Caio",
+  "email": "caio@gestorpro.com",
+  "senha": "caio123"
+}
+<!--/CODE-->
+<p>O problema é quem mais consegue ler essa linha: quem administra o banco, quem recebe uma cópia de segurança, quem invade o servidor. E como muita gente repete a mesma senha em vários lugares, vazar esse arquivo entrega também o e-mail e o banco da pessoa.</p>
+<div class="analogy"><h3>🥩 O moedor</h3><p>Carne entra no moedor e sai moída. Não existe botão para “desmoer”. Se você quiser saber se dois pedaços eram iguais, mói os dois e compara o resultado. A API faz isso com a senha: guarda só a senha <strong>moída</strong>. No login, ela mói o que a pessoa digitou e compara com o que está guardado.</p></div>
+<h3>O nome técnico: hash</h3>
+<p><strong>Hash</strong> é o resultado de uma conta de mão única. A mesma entrada dá sempre para refazer a conta, mas a partir do resultado não se chega de volta à entrada. A API nunca guarda a senha: guarda o hash.</p>
+<p>O moedor que vamos usar se chama <strong>BCrypt</strong>. Ele faz duas coisas além de moer:</p>
+<ul><li><strong>Sal:</strong> antes de moer, mistura na senha um pedaço de texto sorteado. Por isso, duas pessoas com a mesma senha ficam com hashes diferentes.</li><li><strong>Lentidão de propósito:</strong> repete a conta milhares de vezes. Para um login, a demora nem se percebe. Para quem quer testar bilhões de senhas, vira um muro.</li></ul>
+<p>Estes são dois hashes reais da senha <code>caio123</code>, gerados pelo mesmo moedor BCrypt que a API deste capítulo usa:</p>
+<!--CODE texto|A mesma senha, moída duas vezes-->
+$2a$10$1T9Z2BWRozoLtVAEWJ9.w.qX42F3ZvOLP8N7qs2bKWeWhUIo8brlK
+$2a$10$9PQHkIB2g62rSWd6PThhk.PB1yuCNhV.uezw7B2F57gTO1OdchY4W
+<!--/CODE-->
+<div class="table-scroll"><table><caption>Como ler um hash BCrypt</caption><thead><tr><th>Trecho</th><th>O que é</th></tr></thead><tbody><tr><td><code>$2a$</code></td><td>A versão do BCrypt.</td></tr><tr><td><code>10$</code></td><td>O custo: a conta é repetida 2<sup>10</sup> = 1.024 vezes.</td></tr><tr><td>Os 22 caracteres seguintes</td><td>O sal sorteado. É diferente em cada hash.</td></tr><tr><td>Os 31 caracteres finais</td><td>O resultado da conta.</td></tr></tbody></table></div>
+<p>Se cada hash sai diferente, como a API confere a senha no login? O sal fica guardado <strong>dentro do próprio hash</strong>. Na conferência, ela lê o sal, mói a senha digitada com esse mesmo sal e compara o resultado. Bateu, a senha está certa.</p>
+<p>O moedor em ação, com a Lia e o Beto:</p>
+<!--VIDEO senha-->
+<div class="lab" id="lab-moedor"><div class="lab-heading"><span>LAB 02 · SIMULAÇÃO</span><h3>🔐 Moedor de senhas</h3><p>A conta roda no seu navegador. Este moedor usa uma versão simplificada (SHA-256 com sal, repetido mil vezes); a API usa BCrypt, que segue a mesma ideia.</p></div>
+<div class="field-row"><label>Senha para moer<input type="text" id="mo-senha" value="caio123" autocomplete="off" spellcheck="false"></label><div class="lab-controls field-end"><button type="button" id="mo-moer">Moer →</button><button type="button" id="mo-limpar">Limpar</button></div></div>
+<ol class="mo-lista" id="mo-lista" aria-label="Hashes gerados"></ol>
+<div class="field-row"><label>Conferir uma senha contra o último hash<input type="text" id="mo-tentativa" placeholder="digite uma tentativa" autocomplete="off" spellcheck="false"></label><div class="lab-controls field-end"><button type="button" id="mo-conferir">Conferir</button></div></div>
+<p class="lab-caption" id="mo-feedback" role="status" aria-live="polite">Clique em “Moer” duas vezes com a mesma senha e compare os dois resultados.</p></div>
+<h3>Dois limites</h3>
+<ul><li><strong>Hash não é criptografia.</strong> Criptografar é trancar com uma chave: quem tem a chave destranca e lê. O hash não tem chave nem volta. Ninguém “descriptografa” uma senha moída, nem a própria API.</li><li><strong>Senha fraca continua fraca.</strong> O hash impede a leitura, não a adivinhação. Quem rouba o banco pode moer <code>123456</code> e comparar. Por isso sistemas exigem um tamanho mínimo.</li></ul>
+<div class="decision" data-explanation="A API guarda só o hash, e o hash não tem volta. O invasor vê um texto que começa com $2a$10$. Para descobrir a senha, ele teria de adivinhar, moer e comparar, uma tentativa de cada vez, e o BCrypt é lento de propósito."><h4>🧠 O banco vazou. O que o invasor encontra na coluna de senhas?</h4><div class="choices"><button type="button" data-choice="false" aria-pressed="false">As senhas criptografadas, que ele abre se achar a chave.</button><button type="button" data-choice="true" aria-pressed="false">Hashes. Não existe chave nem caminho de volta: só tentativa e comparação.</button><button type="button" data-choice="false" aria-pressed="false">As senhas, porque a API precisa delas para conferir o login.</button></div><p class="feedback" role="status" aria-live="polite">Escolha uma resposta. Você pode tentar novamente.</p></div>
+<p class="transfer">A recepção já sabe conferir a senha sem guardá-la. Depois da conferência, ela entrega o crachá. É hora de abrir um e ver do que ele é feito.</p>
+</div></section><div class="section-connector"><div class="line"></div></div>
+
+<section class="step-section" id="cracha"><div class="step-header"><div class="step-number sn-green">03</div><div><h2 class="step-title">JWT: o crachá por dentro</h2><p class="step-sub">Três partes, um selo, uma validade. E nada escondido.</p></div></div><div class="card">
+<h3>Primeiro: por que um crachá?</h3>
+<p>Depois do login, a API precisa reconhecer você nas próximas requisições. Existem dois jeitos:</p>
+<div class="arrow-compare"><div><small>SESSÃO</small><code>caderno da recepção</code><span>O servidor anota quem entrou e entrega um número. A cada requisição, ele procura o número no caderno.</span></div><div><small>TOKEN</small><code>crachá</code><span>O servidor entrega um crachá com os seus dados e um selo. Não anota nada: a cada requisição, só confere o selo.</span></div></div>
+<p>APIs como a nossa costumam usar token. Combina com o que você viu no Cap 12: cada requisição carrega tudo o que o servidor precisa para respondê-la, sem depender de uma memória do lado de lá.</p>
+<h3>O formato: JWT</h3>
+<p><strong>JWT</strong> significa <em>JSON Web Token</em>. Fala-se “jota-dábliu-tê”. É um texto comprido com <strong>três partes separadas por ponto</strong>. Este é um crachá do Caio, exatamente no formato que a API deste capítulo emite:</p>
+<p class="jwt-sample" aria-label="Exemplo de JWT em três partes"><span class="jwt-h">eyJhbGciOiJIUzI1NiJ9</span><b>.</b><span class="jwt-p">eyJzdWIiOiJjYWlvQGdlc3RvcnByby5jb20iLCJyb2xlIjoiVkVOREVET1IiLCJpYXQiOjE3OTUyNjI0MDAsImV4cCI6MTc5NTI2OTYwMH0</span><b>.</b><span class="jwt-s">h0jdutbu4CLHC-rCznrYVkh7X7dCsWZ2mJFYh6AaZ_c</span></p>
+<div class="three-cards jwt-cards"><article class="jwt-card-h"><h4>1 · Cabeçalho</h4><p>Diz qual conta foi usada para fazer o selo.</p></article><article class="jwt-card-p"><h4>2 · Dados (payload)</h4><p>O que está impresso no crachá: quem é, qual o cargo, até quando vale.</p></article><article class="jwt-card-s"><h4>3 · Assinatura</h4><p>O selo. Denuncia qualquer alteração nas duas primeiras partes.</p></article></div>
+<h3>As duas primeiras partes não são segredo</h3>
+<p>Parece código secreto, mas não é. As duas primeiras partes são JSON escrito em <strong>Base64URL</strong>, um jeito de representar texto usando só letras, números, <code>-</code> e <code>_</code>, para viajar em URL e cabeçalho sem dar problema. Qualquer pessoa desfaz. Abra o console do navegador com <kbd>F12</kbd> e digite:</p>
+<!--CODE js|Console do navegador · a primeira parte-->
+atob("eyJhbGciOiJIUzI1NiJ9")
+<!--/CODE-->
+<!--CODE texto|O que aparece-->
+{"alg":"HS256"}
+<!--/CODE-->
+<p><code>HS256</code> é o nome da conta do selo. Agora a segunda parte:</p>
+<!--CODE js|Console do navegador · a segunda parte-->
+atob("eyJzdWIiOiJjYWlvQGdlc3RvcnByby5jb20iLCJyb2xlIjoiVkVOREVET1IiLCJpYXQiOjE3OTUyNjI0MDAsImV4cCI6MTc5NTI2OTYwMH0")
+<!--/CODE-->
+<!--CODE texto|O que aparece-->
+{"sub":"caio@gestorpro.com","role":"VENDEDOR","iat":1795262400,"exp":1795269600}
+<!--/CODE-->
+<div class="table-scroll"><table><caption>O que está impresso no crachá do Caio</caption><thead><tr><th>Campo</th><th>Significa</th><th>Aqui</th></tr></thead><tbody><tr><td><code>sub</code></td><td><em>Subject</em>: de quem é o crachá.</td><td>O e-mail do Caio.</td></tr><tr><td><code>role</code></td><td>O cargo.</td><td><code>VENDEDOR</code></td></tr><tr><td><code>iat</code></td><td><em>Issued at</em>: quando foi emitido.</td><td>21/11/2026, 09:00 (horário de Brasília)</td></tr><tr><td><code>exp</code></td><td><em>Expiration</em>: até quando vale.</td><td>21/11/2026, 11:00: duas horas depois</td></tr></tbody></table></div>
+<p>Os números de <code>iat</code> e <code>exp</code> são segundos contados desde 1º de janeiro de 1970, o jeito padrão de computadores escreverem datas.</p>
+<div class="warning"><strong>O payload é público.</strong> Quem pega o crachá lê tudo o que está nele, sem precisar de senha nenhuma. Por isso, <strong>nunca</strong> se coloca senha, hash de senha ou dado sensível dentro de um JWT.</div>
+<h3>A terceira parte: o selo</h3>
+<p>Se qualquer um lê o crachá, o que impede o Caio de trocar <code>VENDEDOR</code> por <code>ADMIN</code>? A assinatura.</p>
+<div class="flow-diagram" aria-label="Como a assinatura é calculada"><div class="flow-row"><span class="flow-box json">cabeçalho . dados</span><i aria-hidden="true">＋</i><span class="flow-box entity">segredo<small>só a API conhece</small></span><i aria-hidden="true">→</i><span class="flow-box service">conta HS256</span><i aria-hidden="true">→</i><span class="flow-box dto">assinatura<small>o selo</small></span></div></div>
+<p>A API calcula o selo usando as duas primeiras partes <strong>e um segredo que só ela conhece</strong>. Quando o crachá volta numa requisição, ela refaz a conta e compara com o selo que veio. Isso garante duas coisas:</p>
+<ul><li><strong>Ninguém altera:</strong> mudar uma letra do cargo muda o selo esperado, e o selo antigo deixa de bater.</li><li><strong>Ninguém fabrica:</strong> sem o segredo, não dá para calcular um selo válido para um crachá inventado.</li></ul>
+<p>É a mesma família de conta do hash da seção anterior, com uma diferença: aqui entra um segredo. Com o hash da senha, qualquer um pode refazer a conta. Com a assinatura, só quem tem o segredo.</p>
+<p>Antes de mexer no crachá você mesmo, veja o Beto tentar:</p>
+<!--VIDEO cracha-->
+<div class="lab" id="raiox"><div class="lab-heading"><span>LAB 03 · SIMULAÇÃO</span><h3>🪪 Raio-X do crachá</h3><p>Tudo roda no seu navegador: nenhum token sai daqui. Mais adiante, você vai colar neste mesmo lugar o token da sua API.</p></div>
+<label class="case-label" for="rx-token">Token</label><textarea id="rx-token" rows="4" spellcheck="false" autocomplete="off" aria-describedby="rx-feedback"></textarea>
+<div class="lab-controls"><button type="button" id="rx-exemplo">Emitir crachá do Caio</button><button type="button" id="rx-adulterar">Trocar o cargo para ADMIN</button><button type="button" id="rx-reassinar">Assinar de novo com o segredo</button></div>
+<div class="rx-partes"><article class="rx-h"><small>1 · CABEÇALHO</small><pre id="rx-cab"></pre></article><article class="rx-p"><small>2 · DADOS</small><pre id="rx-pay"></pre><ul id="rx-leitura"></ul></article><article class="rx-s"><small>3 · ASSINATURA</small><p id="rx-selo" class="rx-selo"></p><label>Segredo usado na conferência<input type="text" id="rx-segredo" value="gestorpro-segredo-de-desenvolvimento-troque-em-producao" spellcheck="false" autocomplete="off"></label></article></div>
+<p class="lab-caption" id="rx-feedback" role="status" aria-live="polite"></p></div>
+<p>Faça nesta ordem: emita o crachá, troque o cargo e veja o selo quebrar. Depois clique em “Assinar de novo”: com o segredo em mãos, o crachá falso ganha um selo válido. É por isso que <strong>o segredo é a peça mais sensível da API</strong>. Quem o descobre fabrica crachá de administrador.</p>
+<h3>A validade</h3>
+<p>Lembra do limite da analogia? Um crachá copiado funciona na mão de qualquer pessoa. A API não tem como saber que quem está apresentando não é o dono. A defesa é o campo <code>exp</code>: o crachá vale por pouco tempo. Passou do horário, a API recusa, mesmo com o selo perfeito. Em sistemas no ar, a conexão também é protegida com HTTPS, para ninguém copiar o crachá no caminho.</p>
+<div class="decision" data-explanation="O selo foi calculado sobre o payload original. Com VENDEDOR trocado por ADMIN, a conta refeita pela API dá outro resultado, que não bate com o selo que veio. A API não sabe mais quem é: 401."><h4>🧠 Caio abre o crachá, troca <code>VENDEDOR</code> por <code>ADMIN</code>, mantém o selo e envia. O que a API responde?</h4><div class="choices"><button type="button" data-choice="false" aria-pressed="false">200: o crachá agora diz ADMIN, então ele pode.</button><button type="button" data-choice="true" aria-pressed="false">401: o selo não bate com o conteúdo, e o crachá não vale.</button><button type="button" data-choice="false" aria-pressed="false">403: a API percebe que ele é vendedor.</button></div><p class="feedback" role="status" aria-live="polite">Escolha uma resposta. Você pode tentar novamente.</p></div>
+<div class="decision" data-explanation="Assinado não é escondido. A assinatura impede que alguém altere o conteúdo, mas qualquer pessoa que pegue o token lê o payload com um atob. Senha nunca viaja dentro do crachá."><h4>🧠 Um colega sugere: “o JWT é assinado, então posso guardar a senha do usuário no payload”. Ele está certo?</h4><div class="choices"><button type="button" data-choice="false" aria-pressed="false">Sim: a assinatura protege o conteúdo.</button><button type="button" data-choice="false" aria-pressed="false">Sim, desde que a senha esteja em Base64.</button><button type="button" data-choice="true" aria-pressed="false">Não: a assinatura impede alterar, não impede ler.</button></div><p class="feedback" role="status" aria-live="polite">Escolha uma resposta. Você pode tentar novamente.</p></div>
+<p class="transfer">Você já sabe o que é o crachá. Falta ver por onde ele viaja e quem o confere em cada requisição.</p>
+</div></section><div class="section-connector"><div class="line"></div></div>
+
+<section class="step-section" id="viagem"><div class="step-header"><div class="step-number sn-green">04</div><div><h2 class="step-title">A viagem com crachá</h2><p class="step-sub">A catraca fica antes de tudo o que você construiu até aqui.</p></div></div><div class="card">
+<h3>Onde o crachá viaja</h3>
+<p>No Cap 12 você viu que toda requisição tem <strong>cabeçalhos</strong>. O crachá vai num cabeçalho chamado <code>Authorization</code>, depois da palavra <code>Bearer</code> e de um espaço:</p>
+<!--CODE http|Uma requisição com crachá-->
+GET http://localhost:8080/produtos
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjYWlv...
+<!--/CODE-->
+<p><em>Bearer</em> quer dizer “portador”: quem porta este token é quem ele diz ser. A palavra é obrigatória. Sem ela, a API não reconhece o crachá.</p>
+<h3>Quem confere</h3>
+<p>O <strong>Spring Security</strong> é a parte do Spring que cuida disso. Ele funciona com <strong>filtros</strong>: trechos de código que veem toda requisição <em>antes</em> de ela chegar ao Controller. Dois deles importam para nós:</p>
+<div class="layer-knows"><div><b>🛂 A catraca</b><span>Lê o cabeçalho, confere o selo e a validade. Se o crachá vale, anota quem é e qual o cargo.</span></div><div><b>📋 O quadro de regras</b><span>Olha a rota e o verbo e decide: esta porta exige crachá? Exige qual cargo?</span></div><div><b>🚪 A porta do Cap 13</b><span>O <code>@Valid</code>, que confere o formulário. Só é alcançada por quem passou pelas duas anteriores.</span></div></div>
+<div class="tip"><strong>A catraca vem antes da porta.</strong> No Cap 13, chamamos o <code>@Valid</code> de “segurança da porta”: ele pergunta se o formulário está certo. A catraca pergunta outra coisa, e antes: quem é você? Uma requisição sem crachá nem chega a ter o formulário conferido.</div>
+<div class="lab" id="lab-catraca"><div class="lab-heading"><span>LAB 04 · SIMULAÇÃO</span><h3>🛂 A catraca</h3><p>Escolha uma viagem e avance passo a passo. Nada é enviado a servidor nenhum.</p></div>
+<div class="mode-switch" role="radiogroup" aria-label="Qual viagem acompanhar"><button type="button" role="radio" aria-checked="true" data-fluxo="login">1 · Login</button><button type="button" role="radio" aria-checked="false" data-fluxo="com">2 · Com crachá</button><button type="button" role="radio" aria-checked="false" data-fluxo="sem">3 · Sem crachá</button><button type="button" role="radio" aria-checked="false" data-fluxo="falso">4 · Crachá adulterado</button><button type="button" role="radio" aria-checked="false" data-fluxo="cargo">5 · Cargo sem permissão</button></div>
+<p class="ct-pedido" id="ct-pedido"></p>
+<div class="request-track" id="ct-trilha"><div data-st="cliente">🌐 Cliente</div><div data-st="catraca">🛂 Catraca</div><div data-st="regras">📋 Quadro de regras</div><div data-st="porta">🚪 Porta</div><div data-st="controller">🎮 Controller</div><div data-st="service">⚙️ Service</div><div data-st="banco">🐘 Banco</div></div>
+<p class="ct-identidade">Para a API, quem está pedindo: <b id="ct-quem">ninguém ainda</b></p>
+<p class="lab-caption" id="ct-legenda" role="status" aria-live="polite"></p><p class="lab-response" id="ct-resposta"></p>
+<div class="lab-controls"><button type="button" id="ct-prev">← Voltar</button><span id="ct-passo"></span><button type="button" id="ct-next">Próximo →</button><button type="button" id="ct-reset">Reiniciar</button></div></div>
+<div class="decision" data-explanation="A catraca vem antes da porta. Sem crachá, a requisição é barrada no quadro de regras com 401 e nunca chega ao @Valid, que seria quem reclamaria do nome em branco."><h4>🧠 Alguém envia um POST /produtos <strong>sem crachá</strong> e com o nome em branco. Qual erro volta?</h4><div class="choices"><button type="button" data-choice="false" aria-pressed="false">400, porque o nome é obrigatório.</button><button type="button" data-choice="true" aria-pressed="false">401, porque a requisição é barrada antes de o formulário ser conferido.</button><button type="button" data-choice="false" aria-pressed="false">Os dois: 400 e 401 na mesma resposta.</button></div><p class="feedback" role="status" aria-live="polite">Escolha uma resposta. Você pode tentar novamente.</p></div>
+<p class="transfer">Fim da teoria do Encontro A. Agora a API vai mudar de verdade, e a primeira mudança é a única que você faz à mão.</p>
+</div></section><div class="section-connector"><div class="line"></div></div>
+
+<section class="step-section" id="cadeado"><div class="step-header"><div class="step-number sn-green">05</div><div><h2 class="step-title">Na mão: o cadeado padrão</h2><p class="step-sub">Uma dependência, e a API inteira responde 401.</p></div></div><div class="card">
+<p>Esta é a única parte do capítulo em que você digita código. Abra o <code>pom.xml</code> e acrescente esta dependência dentro de <code>&lt;dependencies&gt;</code>, logo depois da dependência de validação:</p>
+<!--POMSEC-->
+<p>Recarregue o Maven (o ícone <strong>M</strong> que aparece no canto do editor do IntelliJ) e reinicie a API. Não mude mais nada.</p>
+<div class="exercise guided"><h3>👨‍🏫 Com o professor · tudo trancado</h3><p>No Insomnia, repita uma requisição que funcionava até um minuto atrás:</p>
+<!--CODE http|Insomnia-->
+GET http://localhost:8080/produtos
+<!--/CODE-->
+<p><strong>O que esperar:</strong> <code>401 Unauthorized</code>. Tente <code>/clientes</code> e <code>/fornecedores</code>: 401 também. Ninguém escreveu regra nenhuma, e a API inteira se fechou.</p></div>
+<p>Agora olhe o console do IntelliJ. Entre as linhas da subida, apareceu algo novo:</p>
+<!--CODE texto|Console do IntelliJ · trecho real-->
+Using generated security password: 27e283ec-d1de-4f5f-aaf1-ccda93fa7ef9
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+<!--/CODE-->
+<p>Sem nenhuma configuração, o Spring Security faz o mais prudente: tranca tudo e cria um usuário provisório chamado <code>user</code>, com uma senha sorteada a cada subida. Não vamos usar esse usuário. Vamos escrever a nossa própria configuração.</p>
+<div class="tip"><strong>Esse aviso vai continuar aparecendo até o fim do capítulo.</strong> Ele não some com a nossa configuração, e não é sinal de erro. A API final só aceita crachá: tentamos entrar com essa senha sorteada e a resposta foi 401.</div>
+<div class="concept"><h3>🔒 Seguro por padrão</h3><p>Repare na direção. A API não começou aberta, para irmos fechando portas. Ela começou <strong>fechada</strong>, e daqui em diante o trabalho é dizer com cuidado o que abre e para quem. Esquecer uma regra deixa algo trancado, não exposto.</p></div>
+<div class="checkpoint">✓ Antes de continuar: GET /produtos responde 401 e você encontrou a senha gerada no console.</div>
+</div></section><div class="section-connector"><div class="line"></div></div>
+
+<section class="step-section" id="agente"><div class="step-header"><div class="step-number sn-green">06</div><div><h2 class="step-title">Preparar o agente</h2><p class="step-sub">Antes do primeiro pedido, as regras da casa.</p></div></div><div class="card">
+<p>No Cap 10 você escreveu um <code>AGENTS.md</code> para o GestorPRO em React: um arquivo com as regras do projeto, que o agente lê antes de trabalhar. O backend precisa do seu. Ele resolve dois problemas.</p>
+<h3>Problema 1 · o agente não conhece o estilo da sala</h3>
+<p>Você passou dois capítulos construindo um padrão: DTO como <code>record</code>, conversão no Service, <code>ResponseStatusException</code>, nomes em português. Um agente sem instrução escreve do jeito mais comum da internet, com Mapper, interfaces e nomes em inglês. Funcionaria, mas você não reconheceria o próprio projeto.</p>
+<h3>Problema 2 · o agente aprendeu com exemplos antigos</h3>
+<p>Um agente aprende lendo código que existia até certa data. O Spring Security mudou bastante nas últimas versões, e a maior parte dos exemplos publicados é de versões anteriores. O nosso projeto usa o <strong>Spring Boot 4.1.1</strong>, que traz o <strong>Spring Security 7</strong>. Código no estilo antigo não compila aqui. Por isso o arquivo diz as versões com todas as letras.</p>
+<p>Crie o arquivo <code>AGENTS.md</code> na raiz do projeto, na mesma pasta do <code>pom.xml</code>, com este conteúdo:</p>
+<!--AGENTS-->
+<p>Se preferir, <a href="apoio/AGENTS.md" download>baixe o arquivo pronto</a> e coloque na pasta do projeto.</p>
+<div class="tip"><strong>Cada ferramenta lê um arquivo de regras com um nome.</strong> Algumas leem <code>AGENTS.md</code> sozinhas; o Claude Code procura <code>CLAUDE.md</code>. Para não depender disso, todos os prompts deste capítulo começam com a frase “Leia o AGENTS.md antes de começar”.</div>
+<h3>O ritual de cada prompt</h3>
+<p>Abra o agente <strong>dentro da pasta do projeto</strong>, como no Cap 9. Para cada um dos prompts a seguir, o caminho é sempre o mesmo:</p>
+<ol class="steps"><li><strong>Guarde uma cópia.</strong> Faça um commit, se o projeto está no Git, ou copie a pasta <code>api</code>. Se algo der errado, você volta.</li><li><strong>Cole o prompt</strong> exatamente como está.</li><li><strong>Leia o que o agente pede.</strong> Ele vai pedir permissão para compilar e para subir a aplicação. Leia cada comando antes de aceitar.</li><li><strong>Revise</strong> com o ritual do Cap 9: ① rodou? ② li o que mudou? ③ segue o padrão da sala? ④ tem algo que eu não pedi? ⑤ consigo explicar em voz alta?</li><li><strong>Prove.</strong> Faça você mesmo as requisições da seção “A prova”. O agente dizer que funcionou não conta.</li></ol>
+<div class="warning"><strong>O código do seu colega vai ser diferente do seu.</strong> O agente não escreve sempre igual: muda o nome de uma variável, a ordem de um método. Tudo bem. O que precisa ser igual na turma inteira é o <strong>comportamento</strong>: as mesmas requisições, com as mesmas respostas.</div>
+<div class="checkpoint">✓ Antes de continuar: o AGENTS.md está ao lado do pom.xml e o agente está aberto na pasta do projeto.</div>
+</div></section><div class="section-connector"><div class="line"></div></div>
+
+<section class="step-section" id="prompt1"><div class="step-header"><div class="step-number sn-green">07</div><div><h2 class="step-title">Prompt 1: usuários</h2><p class="step-sub">O cadastro, com a senha moída. Ainda sem login.</p></div></div><div class="card">
+<div class="endpoint"><span>POST</span><code>http://localhost:8080/auth/registrar</code><b>201 Created</b></div>
+<p>O primeiro pedido cria o usuário e o registro. É a seção 02 virando código: a senha chega, é moída com BCrypt, e só o hash vai para o banco. Para a API voltar a responder enquanto construímos, este prompt pede uma configuração provisória que libera todas as rotas.</p>
+<!--PROMPT 1-->
+<h3>O que deve aparecer no projeto</h3>
+<div class="table-scroll"><table><caption>Oito arquivos novos</caption><thead><tr><th>Arquivo</th><th>Papel</th></tr></thead><tbody><tr><td><code>model/Role.java</code></td><td>Os cargos que existem: <code>ADMIN</code> e <code>VENDEDOR</code>.</td></tr><tr><td><code>model/Usuario.java</code></td><td>A entidade, com a coluna <code>senha</code> que guarda o hash.</td></tr><tr><td><code>repository/UsuarioRepository.java</code></td><td>Busca um usuário pelo e-mail.</td></tr><tr><td><code>dto/RegistroRequestDTO.java</code></td><td>O formulário do registro: nome, e-mail e senha. Sem cargo.</td></tr><tr><td><code>dto/UsuarioResponseDTO.java</code></td><td>O comprovante: id, nome, e-mail e cargo. Sem senha.</td></tr><tr><td><code>service/AuthService.java</code></td><td>Confere o e-mail repetido, mói a senha e salva.</td></tr><tr><td><code>controller/AuthController.java</code></td><td>Recebe o <code>POST /auth/registrar</code>.</td></tr><tr><td><code>security/SecurityConfig.java</code></td><td>Entrega o moedor BCrypt e, por enquanto, libera tudo.</td></tr></tbody></table></div>
+<div class="exercise solo"><h3>👀 Pontos de revisão</h3><p>Abra os arquivos e procure cada item. Se algum faltar, o código não está pronto, mesmo que compile.</p><ul><li>No <code>AuthService</code>, a senha passa por <code>passwordEncoder.encode(...)</code> antes do <code>save</code>.</li><li>O <code>RegistroRequestDTO</code> <strong>não tem</strong> o campo <code>role</code>.</li><li>O <code>UsuarioResponseDTO</code> <strong>não tem</strong> o campo <code>senha</code>.</li><li>O cargo é fixado no Service: <code>Role.VENDEDOR</code>.</li></ul></div>
+<div class="exercise guided"><h3>🧪 A prova</h3><p>Reinicie a API e faça as requisições nesta ordem.</p>
+<p><strong>1 · Registrar o Caio.</strong> <code>POST /auth/registrar</code> com:</p>
+<!--CODE json|Body · registrar o Caio-->
+{
+  "nome": "Caio",
+  "email": "caio@gestorpro.com",
+  "senha": "caio123"
+}
+<!--/CODE-->
+<!--CODE json|Resposta esperada · 201 Created-->
+{
+  "id": 1,
+  "nome": "Caio",
+  "email": "caio@gestorpro.com",
+  "role": "VENDEDOR"
+}
+<!--/CODE-->
+<p><strong>2 · Repetir o mesmo registro.</strong> Esperado: <code>409 Conflict</code>, com <code>"message": "E-mail já cadastrado"</code>.</p>
+<p><strong>3 · Tentar nascer chefe.</strong> Registre outra pessoa mandando um cargo no JSON:</p>
+<!--CODE json|Body · alguém tentando ser ADMIN por conta própria-->
+{
+  "nome": "Ana",
+  "email": "ana@gestorpro.com",
+  "senha": "ana12345",
+  "role": "ADMIN"
+}
+<!--/CODE-->
+<p>Esperado: <code>201</code>, com <code>"role": "VENDEDOR"</code>. O formulário não tem esse campo, então o valor não tem onde entrar. É a mesma defesa do <code>id</code> no Cap 13.</p>
+<p><strong>4 · Senha curta.</strong> Registre alguém com a senha <code>123</code>. Esperado: <code>400</code>, com uma mensagem sobre o tamanho da senha.</p>
+<p><strong>5 · Olhar o banco.</strong> A parte mais importante. No terminal:</p>
+<!--CODE terminal|Terminal · abrir o psql-->
+docker exec -it gestorpro-postgres psql -U gestorpro -d gestorpro
+<!--/CODE-->
+<!--CODE sql|Dentro do psql-->
+SELECT id, email, senha, role FROM usuarios;
+<!--/CODE-->
+<p>Na coluna <code>senha</code> deve haver um texto de 60 caracteres começando com <code>$2a$10$</code>. Se aparecer <code>caio123</code>, <strong>pare</strong>: a senha está em texto puro e o prompt não foi cumprido. Digite <code>\q</code> para sair do psql.</p>
+<p><strong>6 · A API voltou.</strong> <code>GET /produtos</code> responde <code>200</code> de novo.</p></div>
+<div class="checkpoint">✓ Antes de continuar: Caio e Ana cadastrados como VENDEDOR, e você viu o hash no banco com os próprios olhos.</div>
+</div></section><div class="section-connector"><div class="line"></div></div>
+
+<section class="step-section" id="prompt2"><div class="step-header"><div class="step-number sn-green">08</div><div><h2 class="step-title">Prompt 2: login</h2><p class="step-sub">E-mail e senha certos na recepção: sai um crachá.</p></div></div><div class="card">
+<div class="endpoint"><span>POST</span><code>http://localhost:8080/auth/login</code><b>200 OK</b></div>
+<p>Agora a seção 03 vira código. O login confere a senha contra o hash e, se bater, emite um JWT com o e-mail, o cargo e a validade. As rotas continuam liberadas: nesta etapa só queremos ver o crachá nascer.</p>
+<!--PROMPT 2-->
+<h3>O que deve aparecer no projeto</h3>
+<div class="table-scroll"><table><caption>Três arquivos novos e quatro alterados</caption><thead><tr><th>Arquivo</th><th>Papel</th></tr></thead><tbody><tr><td><code>security/JwtService.java</code> (novo)</td><td>A máquina de crachás: monta o token e assina com o segredo.</td></tr><tr><td><code>dto/LoginRequestDTO.java</code> (novo)</td><td>E-mail e senha.</td></tr><tr><td><code>dto/LoginResponseDTO.java</code> (novo)</td><td>Só o token.</td></tr><tr><td><code>pom.xml</code></td><td>Três dependências da biblioteca jjwt, que sabe fazer e conferir JWT.</td></tr><tr><td><code>application.properties</code></td><td>O segredo e o tempo de validade.</td></tr><tr><td><code>AuthService</code> e <code>AuthController</code></td><td>O método <code>login</code> e o <code>POST /auth/login</code>.</td></tr></tbody></table></div>
+<h3>O segredo fora do código</h3>
+<p>Abra o <code>application.properties</code>. A linha do segredo tem um formato novo:</p>
+<!--CODE properties|src/main/resources/application.properties · as duas linhas novas-->
+app.jwt.secret=${JWT_SECRET:gestorpro-segredo-de-desenvolvimento-troque-em-producao}
+app.jwt.expiration-ms=7200000
+<!--/CODE-->
+<p>Leia assim: “use o valor da variável de ambiente <code>JWT_SECRET</code>; se ela não existir, use o texto depois dos dois-pontos”. No seu computador a variável não existe, então vale o texto de desenvolvimento. Num servidor de verdade, a empresa define <code>JWT_SECRET</code> com um valor que não está em arquivo nenhum do projeto. O segundo valor é a validade em milissegundos: 7.200.000 ms são duas horas.</p>
+<div class="exercise solo"><h3>👀 Pontos de revisão</h3><ul><li>No <code>AuthService.login</code>, a conferência usa <code>passwordEncoder.matches(...)</code>. Em nenhum lugar a senha digitada é comparada com <code>equals</code>.</li><li>E-mail inexistente e senha errada lançam a <strong>mesma</strong> mensagem.</li><li>O texto do segredo aparece só no <code>application.properties</code>. Procure por <code>gestorpro-segredo</code> no projeto: nenhuma classe Java pode conter esse texto.</li><li>No <code>JwtService</code>, a assinatura cita <code>HS256</code> explicitamente.</li></ul></div>
+<div class="exercise guided"><h3>🧪 A prova</h3>
+<p><strong>1 · Login do Caio.</strong> <code>POST /auth/login</code> com:</p>
+<!--CODE json|Body · login-->
+{
+  "email": "caio@gestorpro.com",
+  "senha": "caio123"
+}
+<!--/CODE-->
+<p>Esperado: <code>200</code>, com um único campo, <code>token</code>, contendo um texto comprido com dois pontos no meio.</p>
+<p><strong>2 · Abrir o crachá.</strong> Copie o token (só o texto, sem as aspas), volte ao <a href="#raiox">Raio-X do crachá</a> e cole no campo. Confira: <code>sub</code> é o e-mail do Caio, <code>role</code> é <code>VENDEDOR</code>, a validade termina duas horas depois da emissão e o selo aparece como válido.</p>
+<p><strong>3 · Senha errada.</strong> Mesmo e-mail, senha <code>errada123</code>. Esperado: <code>401</code>, com <code>"message": "E-mail ou senha inválidos"</code>.</p>
+<p><strong>4 · E-mail que não existe.</strong> Esperado: <code>401</code> com <strong>exatamente a mesma mensagem</strong>.</p></div>
+<div class="tip"><strong>Por que a mesma mensagem?</strong> Se a API dissesse “e-mail não cadastrado” num caso e “senha incorreta” no outro, qualquer pessoa descobriria quais e-mails têm conta, testando um por um. A recepção diz só que a combinação não confere.</div>
+<div class="checkpoint">✓ Antes de continuar: você colou no Raio-X um token emitido pela sua API e o selo conferiu.</div>
+</div></section><div class="section-connector"><div class="line"></div></div>
+
+<section class="step-section" id="prompt3"><div class="step-header"><div class="step-number sn-green">09</div><div><h2 class="step-title">Prompt 3: trancar a API</h2><p class="step-sub">A catraca entra em serviço. Sem crachá, ninguém passa.</p></div></div><div class="card">
+<p>A seção 04 vira código. Este prompt cria a catraca (o filtro que lê e confere o crachá) e troca a regra provisória “libera tudo” pela regra de verdade: só registro e login ficam abertos.</p>
+<!--PROMPT 3-->
+<h3>O que deve aparecer no projeto</h3>
+<div class="table-scroll"><table><caption>Um arquivo novo e quatro alterados</caption><thead><tr><th>Arquivo</th><th>Papel</th></tr></thead><tbody><tr><td><code>security/JwtAuthFilter.java</code> (novo)</td><td>A catraca: lê o cabeçalho, confere o crachá e anota quem é.</td></tr><tr><td><code>security/JwtService.java</code></td><td>Ganha a parte de conferir: selo e validade.</td></tr><tr><td><code>security/SecurityConfig.java</code></td><td>O quadro de regras deixa de liberar tudo.</td></tr><tr><td><code>AuthService</code> e <code>AuthController</code></td><td><code>GET /auth/eu</code>: “de quem é este crachá?”.</td></tr></tbody></table></div>
+<div class="exercise solo"><h3>👀 Pontos de revisão</h3><ul><li>O <code>JwtAuthFilter</code> <strong>não usa</strong> o <code>UsuarioRepository</code>. E-mail e cargo saem do token. É o que faz do crachá um crachá: a catraca não telefona para a recepção.</li><li>No <code>SecurityConfig</code> existe uma linha liberando <code>"/error"</code>. Parece estranha, e é essencial: a seção 15 mostra o que acontece sem ela.</li><li>A última regra é <code>anyRequest().authenticated()</code>: o que não foi citado exige crachá.</li></ul></div>
+<h3>Como enviar o crachá no Insomnia</h3>
+<p>Faça o login do Caio e copie o token. Na requisição que você quer enviar, abra a aba <strong>Auth</strong>, escolha <strong>Bearer Token</strong> e cole o token no campo <strong>Token</strong>. O Insomnia monta o cabeçalho <code>Authorization: Bearer ...</code> por você.</p>
+<div class="exercise guided"><h3>🧪 A prova</h3>
+<div class="table-scroll"><table><caption>Faça cada linha e confira a resposta</caption><thead><tr><th>Requisição</th><th>Crachá</th><th>Esperado</th></tr></thead><tbody><tr><td><code>GET /produtos</code></td><td>nenhum</td><td><code>401</code>, com o JSON “Não autenticado”</td></tr><tr><td><code>GET /produtos</code></td><td>do Caio</td><td><code>200</code></td></tr><tr><td><code>GET /produtos</code></td><td>do Caio, com uma letra do <strong>meio</strong> trocada</td><td><code>401</code></td></tr><tr><td><code>GET /auth/eu</code></td><td>do Caio</td><td><code>200</code>, com os dados dele, sem senha</td></tr><tr><td><code>GET /produtos/999</code></td><td>do Caio</td><td><code>404</code>, “Produto não encontrado”</td></tr><tr><td><code>POST /produtos</code> com nome em branco</td><td>do Caio</td><td><code>400</code>, com os campos</td></tr><tr><td><code>POST /auth/login</code></td><td>nenhum</td><td><code>200</code>: a recepção continua aberta</td></tr><tr><td><code>DELETE /produtos/ID</code></td><td>nenhum</td><td><code>401</code>: a segunda linha da tabela da seção 00</td></tr></tbody></table></div>
+<p>O corpo do 401 deve ser este:</p>
+<!--CODE json|Resposta · 401 sem crachá-->
+{
+  "status": 401,
+  "erro": "Não autenticado",
+  "mensagem": "Envie um token válido no cabeçalho Authorization"
+}
+<!--/CODE-->
+</div>
+<div class="tip"><strong>Troque uma letra do meio, não a última.</strong> Por um detalhe do Base64URL, o último caractere do token carrega alguns bits que são ignorados na leitura. Trocar justamente ele pode não mudar nada, e a resposta continua 200. Não é falha: a assinatura é a mesma. Para ver o selo quebrar, mexa no meio.</div>
+<div class="tip"><strong>As linhas do 404 e do 400 são a parte que mais gente esquece de testar.</strong> Segurança nova não pode quebrar o que já funcionava. Se o seu 404 virou 401, vá direto ao item 6 da <a href="#bugzilla">BugZilla</a>.</div>
+<div class="finish-banner"><span>✓ FIM DO ENCONTRO A</span><h3>A API sabe quem é cada um.</h3><p>Registro com senha moída, login que emite crachá, catraca conferindo cada requisição. Falta a segunda pergunta: hoje, com um crachá válido, o Caio ainda consegue apagar um produto. É o começo do Encontro B.</p></div>
+</div></section><div class="section-connector"><div class="line"></div></div>

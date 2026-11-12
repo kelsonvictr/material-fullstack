@@ -1,0 +1,44 @@
+{
+  "C01": [
+    {
+      "role": "LLM",
+      "text": "Peça dois: o moedor. No Cap dez, a senha ficava escrita no arquivo: caio um dois três."
+    }
+  ],
+  "C02": [
+    {
+      "role": "LIA",
+      "text": "Quem abrisse o arquivo lia todas as senhas!"
+    }
+  ],
+  "C03": [
+    {
+      "role": "LLM",
+      "text": "Na API, a senha passa pelo moedor antes de ir para o banco. Sai um hash, e não existe botão de desmoer."
+    }
+  ],
+  "C04": [
+    {
+      "role": "BETO",
+      "text": "Moí a mesma senha duas vezes... e saíram dois hashes diferentes!"
+    }
+  ],
+  "C05": [
+    {
+      "role": "LLM",
+      "text": "É o sal: um tempero sorteado a cada vez, guardado dentro do próprio hash."
+    }
+  ],
+  "C06": [
+    {
+      "role": "LLM",
+      "text": "No login, a API mói de novo, com o mesmo sal, e compara. Bateu? Senha certa."
+    }
+  ],
+  "C07": [
+    {
+      "role": "LLM",
+      "text": "Esse é o bê cripte: a API confere a senha sem nunca saber qual é."
+    }
+  ]
+}

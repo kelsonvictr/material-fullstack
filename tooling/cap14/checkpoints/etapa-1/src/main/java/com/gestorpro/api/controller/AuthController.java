@@ -1,0 +1,23 @@
+package com.gestorpro.api.controller;
+
+import com.gestorpro.api.dto.RegistroRequestDTO;
+import com.gestorpro.api.dto.UsuarioResponseDTO;
+import com.gestorpro.api.service.AuthService;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/auth")
+@RequiredArgsConstructor
+public class AuthController {
+
+    private final AuthService authService;
+
+    @PostMapping("/registrar")
+    @ResponseStatus(HttpStatus.CREATED)
+    public UsuarioResponseDTO registrar(@RequestBody @Valid RegistroRequestDTO dto) {
+        return authService.registrar(dto);
+    }
+}

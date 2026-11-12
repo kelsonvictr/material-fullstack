@@ -1,0 +1,50 @@
+{
+  "C01": [
+    {
+      "role": "LLM",
+      "text": "Peça cinco: o quadro de regras. O cargo vai impresso no crachá, e cada porta tem a sua regra."
+    }
+  ],
+  "C02": [
+    {
+      "role": "BETO",
+      "text": "Meu crachá é verdadeiro! Por que não posso apagar o produto?"
+    }
+  ],
+  "C03": [
+    {
+      "role": "LIA",
+      "text": "A API sabe quem você é. Quem não deixa é o cargo: quatro zero três."
+    }
+  ],
+  "C04": [
+    {
+      "role": "LLM",
+      "text": "E se a Marina promover o Beto agora, no banco?"
+    }
+  ],
+  "C05": [
+    {
+      "role": "BETO",
+      "text": "Virei administrador! Tenta de novo... quatro zero três?"
+    }
+  ],
+  "C06": [
+    {
+      "role": "LLM",
+      "text": "O crachá antigo ainda diz vendedor. Novo login, crachá novo."
+    }
+  ],
+  "C07": [
+    {
+      "role": "LLM",
+      "text": "Esse é o quadro de regras: autorização. O que você pode?"
+    }
+  ],
+  "C08": [
+    {
+      "role": "LIA",
+      "text": "Promoveu ou tirou acesso? Só vale no próximo crachá. Anotado, professor Kelson!"
+    }
+  ]
+}

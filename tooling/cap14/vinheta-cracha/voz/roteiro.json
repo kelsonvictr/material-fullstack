@@ -1,0 +1,44 @@
+{
+  "C01": [
+    {
+      "role": "LLM",
+      "text": "Peça três: o crachá. A senha conferiu, e a máquina imprime um jota dábliu tê."
+    }
+  ],
+  "C02": [
+    {
+      "role": "LIA",
+      "text": "Três partes: cabeçalho, dados e assinatura."
+    }
+  ],
+  "C03": [
+    {
+      "role": "LLM",
+      "text": "Os dados não são segredo. Qualquer pessoa lê o e-mail, o cargo e a validade."
+    }
+  ],
+  "C04": [
+    {
+      "role": "BETO",
+      "text": "Então eu troco vendedor por admin, e pronto!"
+    }
+  ],
+  "C05": [
+    {
+      "role": "LLM",
+      "text": "O selo foi feito com um segredo que só a API conhece. Mudou uma letra, o selo não bate."
+    }
+  ],
+  "C06": [
+    {
+      "role": "LIA",
+      "text": "Assinado não é escondido: senha nunca vai dentro do crachá!"
+    }
+  ],
+  "C07": [
+    {
+      "role": "LLM",
+      "text": "Esse é o jota dábliu tê: qualquer um lê, ninguém altera sem o segredo."
+    }
+  ]
+}

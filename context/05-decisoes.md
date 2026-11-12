@@ -923,6 +923,31 @@ evidências em `13-plano-cap-13-dto-validacao.md` (seção “Implementação”
   responde 500 (traduzir para 409); `ddl-auto=update` não lida com coluna obrigatória em tabela
   com dados (motivo futuro para migrations). Fornecedor sem DTO = desafio para casa.
 
+## 2026-10-10 — Vídeos 8-bit nos Caps 12 e 13 (montados; render pendente)
+
+Pedido do prof: vídeos da skill `video-8bit-didatico` em pontos estratégicos do Cap 13 e do Cap 12
+("explora bem as camadas"), engraçados, citando o prof. Kelson e a Programa AI ("AI" = "Aí"), com a
+turma sentada no mesão. Autorizou gerar vozes e fazer direto. Vozes geradas (~6.600 caracteres).
+
+- **Cap 12 = Mundo 1** (`tooling/cap12/video-*`): `restaurante` (seção 09, depois da analogia do
+  restaurante) · `seringa` (seção 09, antes do LAB da seringa) · `rodada` (seção 15, antes do LAB 03;
+  4 rodadas com "3, 2, 1 · VOCÊS DECIDEM!").
+- **Cap 13 = Mundos 2 e 3** (`tooling/cap13/video-*`): `matricula` (seção 01, DTO) · `cantina`
+  (seção 04, BigDecimal) · `demo-day` (seção 10, @Valid, com contagem) · `ficha-fantasma` (seção 12,
+  chefão @ManyToOne + FK). Cenários diferentes dos quizzes das seções.
+- Voz lê `text` ("Programa Aí", "arroba Valid"); legenda/transcrição usam o campo novo `legenda`.
+- Biblioteca da skill ganhou turma no mesão (`turma`/`baloes`/`reage`), `cena_padrao()` e `contagem()`.
+- **Achado grave:** Pixelify Sans tinha ligadura `fi` com glifo errado ("final" → "Anal", "fiscais" →
+  "Ascais"). Corrigido na lib (ligaduras off). Os 5 vídeos de Kafka já publicados no java-avancado têm
+  o defeito e precisam ser re-renderizados (proposto como sessão separada).
+- GSAP arredonda `textContent` numérico ("0.30000000000000004" → "0.3"): na cantina, cada valor é um
+  elemento alternado por opacidade.
+- Os 7 passam no `hyperframes check` e foram revisados em quadros reais. **Render NÃO feito:** o
+  HyperFrames exige ≥ 1 GB livre e o disco estava com ~0,8 GB. Próximo passo, com espaço livre:
+  `publicar.py` de cada projeto (comandos no fim de `13-plano-cap-13-dto-validacao.md`), colar os
+  `<figure>` nos pontos acima (Cap 13: em `tooling/cap13/pagina-*.html` + `build-cap13.py`; Cap 12:
+  direto no `index.html`), CSS `.video-8bit` em `cap12.css`/`cap13.css`, validar e commitar.
+
 ## 2026-10-21 — Caps 12 e 13 seguem o código digitado na turma 06
 
 Referência: `~/Documents/workspace/curso-fullstack/turma06/api` (POST, GET lista e GET por ID feitos em
@@ -998,3 +1023,78 @@ Comparações contra o Fornecedor real da turma 06 (sem DELETE). Detalhes em `13
   A senha lembrada continua numa chave só, então quem abriu um capítulo abre os outros.
 - Novo capítulo secreto: acrescentar a entrada em `CAPS`, escrever a fonte em `tooling/secreto/`,
   rodar o build com `--cap` e pôr o card no hub.
+
+## 2026-11-12 — Cap 14 planejado (Spring Security + JWT, feito com IA) e base nivelada
+
+Pedido do prof: depois do CRUD completo dos três cadastros, autenticação com Spring Security
+**toda feita com IA**; o aluno precisa dominar os conceitos (autenticação, autorização, roles) e
+entender muito bem o JWT. Plano em `14-plano-cap-14-security-jwt.md`. **Nada construído ainda.**
+
+- **Eixo:** "a IA escreve a segurança; quem assina é você, depois de provar com requisições". A
+  **matriz de permissões** é ao mesmo tempo a spec do prompt e o termo de aceite.
+- **Analogia única: crachá da empresa** (recepção = login, selo = assinatura, cargo = role,
+  catraca = filtro). A catraca vem **antes** da "porta" do `@Valid` do Cap 13; dizer isso ao aluno.
+- **Técnico:** Boot 4.1.1 resolve **Spring Security 7.1.1** (conferido). Agentes geram sintaxe
+  antiga que não compila; `AGENTS.md` do backend fixa versões. JWT com **jjwt 0.12.6** e filtro
+  próprio, mesmos nomes do `projetos-fullstack/final/api` (`SecurityConfig`, `JwtService`,
+  `JwtAuthFilter`, `AuthController`). Regras por URL num lugar só.
+- **Único passo na mão:** a dependência do Security, para ver a API inteira responder 401.
+- **Continua fora:** CORS e integração com o React (decisão de 2026-10-09 mantida).
+- **Aguardando o prof:** estilo dos vídeos (assumido o do 13b), autorização das vozes, cargos
+  (`ADMIN`/`VENDEDOR` + `ESTOQUISTA` no solo), registro público criando `VENDEDOR`, dois encontros.
+- **Base `~/Desktop/api` nivelada** (autorizado): Fornecedor ganhou RequestDTO/ResponseDTO,
+  `@Valid`, 404 e conversão no Service, igual ao Cliente. `@NotBlank` em nome, CNPJ e categoria.
+  Testado com H2 em memória (Docker desligado); não testado contra o PostgreSQL. A pasta não é
+  repositório git. O ZIP `api-completa` do Cap 13 **não** mudou: lá o Fornecedor segue como
+  desafio para casa, sem gabarito.
+
+## 2026-11-12 (cont.) — Cap 14: decisões aprovadas e API de referência validada
+
+O prof aprovou as cinco recomendações (vídeos no estilo do 13b, vozes na ordem de 5 mil caracteres,
+`ADMIN`/`VENDEDOR` + `ESTOQUISTA` no solo, registro público criando `VENDEDOR`, dois encontros) e
+pediu a API de referência.
+
+- **Referência montada rodando os prompts**, um agente limpo por prompt. `tooling/cap14/`:
+  `api-inicial/`, `AGENTS.md`, `prompts/prompt-1..4`, `checkpoints/etapa-0..4`, `api-referencia/`.
+- **`tooling/validate-cap14.py --etapa N`**: PostgreSQL descartável no Docker + matriz de permissões +
+  tokens forjados. Etapa 4: **121 de 121**.
+- **Achados que mudaram os prompts:** jjwt escolhe HS384 pelo tamanho do segredo (prompt 2 fixa
+  HS256 e UTF-8); `/auth/eu` exige citar o `AuthService` (prompt 3); rebaixar a única ADMIN impedia
+  a aplicação de subir (prompt 4 ganhou a regra do 409).
+- **Achados que viram conteúdo:** sem liberar `/error`, 404 e 409 viram 401; o aviso de senha gerada
+  continua no log e é inofensivo; trocar o último caractere do token pode dar 200; crachá antigo
+  mantém o cargo antigo até expirar. Detalhe e respostas reais em `14-plano-cap-14-security-jwt.md`.
+- **Não feito:** repetir os prompts no Codex; prompt-modelo do `ESTOQUISTA`; página, máquinas e vídeos.
+- O Fornecedor nivelado agora também está testado contra o PostgreSQL (pelo validador).
+
+## 2026-11-12 (cont. 2) — Cap 14 construído
+
+Página, sete máquinas, caderno, apoio e card no hub. Detalhe em `14-plano-cap-14-security-jwt.md`
+("Implementação").
+
+- **Fonte única:** `tooling/cap14/pagina-*.html` + `prompts/` + `api-referencia/` →
+  `tooling/build-cap14.py`. Os prompts da página são lidos dos mesmos arquivos que foram rodados.
+- **Padrão novo para capítulo feito com IA:** conceito → prompt pronto → "o que deve aparecer" →
+  pontos de revisão → **prova com requisições**. Nenhuma etapa termina no "o agente disse que funcionou".
+- **BugZilla em dois grupos:** erros que aparecem e erros que **não** aparecem (tudo funciona e a porta
+  fica aberta), cada um com a requisição que denuncia.
+- **Desafio do cargo novo:** o aluno escreve o prompt; o prompt-modelo fica no olhinho. O agente
+  confere o banco e para; o `ALTER TABLE` é rodado pelo aluno.
+- **Achado de segurança real:** com `include-message=always`, um 500 de banco devolve a linha que
+  falhou, incluindo o hash da senha. Registrado no capítulo.
+- **Pendente:** vídeos e vozes, Codex, commit.
+
+## 2026-11-12 (cont. 3) — Cap 14: vídeos
+
+Um principal ("A API ganha portaria, peça por peça", 5 peças, 2 min 08 s) e quatro vinhetas (401×403,
+senha/hash, JWT, cargos e crachá antigo), no motor do Cap 13b. Vozes: 3.481 caracteres, dentro dos
+~5 mil autorizados. Detalhe em `14-plano-cap-14-security-jwt.md` ("Vídeos").
+
+- **Modo `--ensaio` no gerador:** monta a cena com durações estimadas, sem gastar voz. Revisar quadros
+  no navegador (`hf-seek` manual) antes de gerar as vozes evitou regerar áudio por causa de câmera.
+- **Conferir a transcrição antes de renderizar:** uma fala com pergunta curta no início ("Senha certa?")
+  saiu engolida. Quando o whisper ouvir outra coisa, reconferir com o modelo `medium`; se ele também
+  errar, reescrever a frase.
+- O principal abre o Encontro B (recapitula o A e apresenta a peça que falta), em vez de abrir o
+  capítulo: abrir com ele despejaria hash e JWT antes da teoria.
+

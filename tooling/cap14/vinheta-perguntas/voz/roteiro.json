@@ -1,0 +1,56 @@
+{
+  "C01": [
+    {
+      "role": "LLM",
+      "text": "Toda API com login faz duas perguntas. A primeira: quem é você?"
+    }
+  ],
+  "C02": [
+    {
+      "role": "BETO",
+      "text": "Sou o Beto, ué! Pode abrir."
+    }
+  ],
+  "C03": [
+    {
+      "role": "LIA",
+      "text": "Prova! Sem crachá válido, a catraca nem gira."
+    }
+  ],
+  "C04": [
+    {
+      "role": "LLM",
+      "text": "Essa é a autenticação. Quando a API não sabe quem é: quatro zero um."
+    }
+  ],
+  "C05": [
+    {
+      "role": "LLM",
+      "text": "A segunda pergunta vem depois: o que você pode?"
+    }
+  ],
+  "C06": [
+    {
+      "role": "BETO",
+      "text": "Tenho crachá de vendedor... e quero apagar um produto."
+    }
+  ],
+  "C07": [
+    {
+      "role": "LIA",
+      "text": "Ela sabe quem você é, Beto. E a resposta é não."
+    }
+  ],
+  "C08": [
+    {
+      "role": "LLM",
+      "text": "Essa é a autorização. Sabe quem é, mas não pode: quatro zero três."
+    }
+  ],
+  "C09": [
+    {
+      "role": "LIA",
+      "text": "Quatro zero um: quem é você? Quatro zero três: você, não. Anotado, professor Kelson!"
+    }
+  ]
+}
