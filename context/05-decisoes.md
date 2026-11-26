@@ -1098,3 +1098,23 @@ senha/hash, JWT, cargos e crachá antigo), no motor do Cap 13b. Vozes: 3.481 car
 - O principal abre o Encontro B (recapitula o A e apresenta a peça que falta), em vez de abrir o
   capítulo: abrir com ele despejaria hash e JWT antes da teoria.
 
+## 2026-11-26 — Novo arco do curso a partir da turma 07 (direção aprovada, não implementada)
+
+Pedido do prof: o React feito à mão (Caps 4–8) ficou cansativo, a turma engaja mais no backend e o
+front construído no começo era esquecido quando a API ficava pronta. Spec completo em
+`15-novo-arco-turma-07.md`.
+
+- **Nova ordem:** front nível 1 curto (HTML/CSS + agente mexendo na página do aluno; IA conceitual +
+  JS mínimo + API pública) → Java + OO **na mão** (IA só como tutora) → Spring (Caps 12–14 como
+  estão) → TS-ponte → front nível 2 (conceitos de React com as máquinas atuais + telas feitas por
+  agente e auditadas sobre a API Spring real) → deploy.
+- **Regra central:** a IA nunca entra num conceito que o aluno ainda não fez à mão uma vez. Front
+  "dirigido e auditado", não vibe coding.
+- **TS só depois do Java.** Sai `json-server` e login mock; `07-sequencia-http-fetch-axios.md` fica
+  revogado para o novo arco.
+- **Vídeos no padrão dos caps de Spring em todo o curso** (motor 13b/14 e 8-bit), front incluído;
+  vídeos antigos do front são refeitos ou nivelados. Vozes continuam exigindo autorização por lote.
+- **Alerta:** o Cap 11 cabe numa manhã porque a turma já viu JS; com JS mínimo, precisa de mais tempo
+  de lógica.
+- Turma 06 não muda. Orçamento de 15 sábados e sete decisões em aberto registrados no spec.
+

@@ -28,6 +28,7 @@ A ideia (Spec-Driven Development) é simples: **nunca perder o contexto** — qu
 | [13-plano-cap-13-dto-validacao.md](13-plano-cap-13-dto-validacao.md) | Plano e implementação do Cap 13: Produto com DTO/record (conversão no Service, sem Mapper desde 24/10), BigDecimal, lambda/stream, 404, Bean Validation (400), tratador de erros, @ManyToOne e Cliente feito pelo aluno; fonte única `tooling/cap13/` + build e validadores |
 | [13b-guia-telao.md](13b-guia-telao.md) | Cap 13b: guia de telão do Cap 13 (7 peças × Fornecedor da turma 06), vídeos 3D "peça por peça", fluxos animados, `() ->` em destaque |
 | [14-plano-cap-14-security-jwt.md](14-plano-cap-14-security-jwt.md) | Plano e implementação do Cap 14: Spring Security + JWT + roles feito com IA; analogia do crachá, matriz de permissões como spec e termo de aceite, prompts rodados de verdade, API de referência, validador `validate-cap14.py`, BugZilla de segurança e máquinas; fonte única `tooling/cap14/` + `build-cap14.py` |
+| [15-novo-arco-turma-07.md](15-novo-arco-turma-07.md) | **Novo arco a partir da turma 07** (direção aprovada em 26/11, não implementado): front nível 1 curto com agente → Java na mão → Spring → TS-ponte → front nível 2 com React feito por agente e auditado sobre a API real; vídeos no padrão do Spring no curso inteiro; orçamento tentativo e decisões em aberto |
 
 ## Regra de ouro
 

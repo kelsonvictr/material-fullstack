@@ -1,5 +1,8 @@
 # 04 — Mapa de conteúdo (Fullstack)
 
+> **A partir da turma 07 o arco muda** (direção aprovada em 2026-11-26, ainda não implementada):
+> ver [15-novo-arco-turma-07.md](15-novo-arco-turma-07.md). Este mapa continua valendo para a turma 06.
+
 Arco modular: frontend do zero até o GestorPRO no Cap 10, Java básico no Cap 11 e início
 do Spring no Cap 12. A turma constrói o backend depois do frontend; a conexão
 com a API real é uma etapa posterior. Os materiais antigos de backend servem de referência.
