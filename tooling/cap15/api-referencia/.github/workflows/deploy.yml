@@ -1,0 +1,75 @@
+name: Deploy na EC2
+
+# Roda a cada push na main e também pelo botão "Run workflow"
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      EC2_HOST: ${{ secrets.EC2_HOST }}
+
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Construir a imagem gestorpro-api
+        run: docker build -t gestorpro-api .
+
+      - name: Preparar o SSH
+        env:
+          EC2_SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          # Grava a chave privada (tirando o \r de quem colou pelo Windows) com permissão 600
+          printf '%s\n' "$EC2_SSH_KEY" | tr -d '\r' > ~/.ssh/gestorpro-deploy
+          chmod 600 ~/.ssh/gestorpro-deploy
+          # Apelido "servidor": na primeira conexão aceita a identidade da máquina sem perguntar
+          cat > ~/.ssh/config <<CONFIG
+          Host servidor
+            HostName $EC2_HOST
+            User ec2-user
+            IdentityFile ~/.ssh/gestorpro-deploy
+            IdentitiesOnly yes
+            StrictHostKeyChecking accept-new
+            ConnectTimeout 20
+          CONFIG
+          chmod 600 ~/.ssh/config
+
+      - name: Montar o .env com os segredos
+        env:
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
+        run: |
+          umask 077
+          printf 'DB_PASSWORD=%s\nJWT_SECRET=%s\n' "$DB_PASSWORD" "$JWT_SECRET" > .env
+
+      - name: Enviar a imagem, o compose.yaml e o .env para o servidor
+        run: |
+          # Espera o primeiro boot do servidor terminar de instalar o Docker (até 3 minutos)
+          ssh servidor 'timeout 180 sh -c "until docker compose version >/dev/null 2>&1; do sleep 5; done"'
+          ssh servidor 'mkdir -p ~/gestorpro'
+          scp compose.yaml .env servidor:gestorpro/
+          docker save gestorpro-api | gzip | ssh servidor 'gunzip | docker load'
+
+      - name: Subir os containers no servidor
+        run: ssh servidor 'cd ~/gestorpro && docker compose up -d --no-build && docker image prune -f'
+
+      - name: Esperar a API responder (401 = no ar)
+        run: |
+          for tentativa in $(seq 1 24); do
+            codigo=$(curl -s -o /dev/null -m 5 -w '%{http_code}' "http://$EC2_HOST:8080/produtos" || true)
+            echo "Tentativa $tentativa: HTTP $codigo"
+            if [ "$codigo" = "401" ]; then
+              echo "API no ar."
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "A API não respondeu em 2 minutos. Log do container:"
+          ssh servidor 'cd ~/gestorpro && docker compose logs --tail 100 api'
+          exit 1

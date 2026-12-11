@@ -1118,3 +1118,94 @@ front construído no começo era esquecido quando a API ficava pronta. Spec comp
   de lógica.
 - Turma 06 não muda. Orçamento de 15 sábados e sete decisões em aberto registrados no spec.
 
+## 2026-11-27 — Turma 07: o novo arco nasce dentro do ClassContent
+
+O material do novo arco (`15-novo-arco-turma-07.md`) não mora neste repositório: nasceu em
+`~/Documents/workspace/classcontent.digital/materiais/fullstack/` (repo `materiais/` do ClassContent,
+Spec 0034), para abrir dentro da turma e salvar o estado de cada aluno. Regras do material no
+`CLAUDE.md` de lá. Primeiro lote para a aula de 28/11/2026: boas-vindas + Aula 01.
+
+- **Boas-vindas atualizada com o mercado de nov/2026:** busca real no LinkedIn ("desenvolvedor fullstack
+  java react", Brasil, 30 dias: 25 vagas na 1ª página, 18 remotas, 0 júnior), raio-X de uma vaga real
+  (Cielo, resumida com nossas palavras) ligando cada exigência a um bloco do curso, salários da pesquisa
+  Código Fonte TV 2026, Brasscom, Exame e LinkedIn Empregos em Alta.
+- **Aula 01 sem terminal:** os três agentes entram pelo editor (extensões Claude Code e Codex no VS Code;
+  editor do Antigravity), em abas, e a escolha fica salva para o curso todo (widget `preferencias`).
+- **Mapa do curso que cresce:** SVG próprio em `shared/fullstack.js` (`MAPA`), uma etapa por aula,
+  pistas que viram ligações, estado único no escopo material. Boas-vindas = restaurante; Aula 01 =
+  editor, index.html e style.css.
+- **CSP do ClassContent:** sem iframe e sem CDN. A prévia `.mini-browser` virou Shadow DOM; Motion e
+  Forja de Tags (CDN) ficaram de fora.
+- **Vídeos no motor do Cap 14:** 5 (boas-vindas + principal da Aula 01 + 3 vinhetas), vozes autorizadas
+  até 5 mil caracteres.
+
+## 2026-11-28 — Aula 01 da turma 07 reforçada (manhã da aula)
+
+Pedido do prof: poucos exercícios práticos para 4h30 de aula e faltava a página de apresentação dele.
+Tudo em `classcontent.digital/materiais/fullstack/` (versão `2026.11.28-1`).
+
+- **Treino 1 (HTML) e Treino 2 (CSS)**, solo, padrão olhinho, encadeados no mesmo `meu-portfolio`:
+  `strong`/`em`, seção do zero, `ol`, contato com `target="_blank"`, 🐛 caça ao bug · `font-size`, `border`,
+  primeira classe (`.destaque`), link-botão, `:hover` e bônus 3D (`transform` + `transition`).
+- **Máquinas 3D sem CDN** (CSS `preserve-3d` + controles, nada começa sozinho): 🧊 raio-X da página em camadas
+  (aninhamento = recuo) e 📦 caixa em camadas (padding/border/margin com a regra CSS ao vivo).
+- **Sobre o professor** virou capítulo (`00a-sobre-o-professor`, id `sobre-professor`), ligado no início e nas
+  boas-vindas. Estatística "5 turmas concluídas" mantida da página antiga: conferir quando a T06 formar.
+- **🏆 Desafio final** no fim da Aula 01 (aula se der tempo, senão casa): site `meu-negocio` em pasta nova, Parte 1
+  na mão (duas páginas + CSS), Parte 2 com o agente (2 de 4 missões, ritual completo, prompts do aluno). Peças novas
+  com teoria: `header`/`nav`/`footer`, link entre páginas do site, `text-align` + `max-width` + `margin: 0 auto`.
+  O aluno cola o código final no material; é por ali que o prof confere a tarefa.
+
+## 2026-12-04 — Aula 02 da turma 07: IA por dentro, JS mínimo e API pública
+
+Plano em `16-plano-aula-02-turma-07.md`; capítulo em `classcontent.digital/materiais/fullstack/capitulos/02-ia-js-api/`
+(`index.html` + `aula02.css` + `aula02.js`; versão `2026.12.05-1`). Decisões do prof:
+
+- **Projeto novo `minha-vitrine`**, do zero: parte da turma não terminou o portfólio da Aula 01, então nenhuma aula
+  depende do projeto da anterior.
+- **Digitação suave.** Todos já têm agente; o que se digita na mão é o mínimo para reconhecer depois: `console.log`,
+  `let`/`const`, `function`, `querySelector`, `addEventListener`, `if` (botão Curtir, ~12 linhas) e **um** `fetch`
+  com `.then(function …)`. Arrow `=>` só aparece no código do agente, com o aviso de ligature na hora.
+- **API explicada agora, por cima** (garçom, endereço, JSON = etiqueta e valor) com a Fake Store API; REST, verbos e
+  status ficam para o Cap 12. O servidor é a "caixa trancada" que a turma abre no Spring.
+- **Quatro máquinas 3D em CSS puro** (`.maq`): 🎰 roleta da próxima palavra (torres + temperatura), 🎡 carrossel do
+  agente (pedido de obra × vago, contando voltas), 🏭 esteira do código (linha a linha, gavetas, desvio do `if`),
+  🚀 viagem do pedido (respostas **gravadas**: a CSP do material é `connect-src 'self'`).
+- **Desafio final `minha-api`** com ViaCEP, PokéAPI, Dog CEO ou IBGE (todas testadas com CORS aberto em 04/12).
+- Widgets novos: `jogo.vago-ou-spec`, `jogo.caca-bug-js`, `jogo.pecas-js`, `quiz.revisor-js`. Mapa: peças `js` e
+  `llm`, etapa `aula02`.
+- Vozes ElevenLabs autorizadas com folga para os 5 vídeos (`aula02-*`).
+
+## 2026-12-04 — Liga Pontos: jogo de arquitetura em todo capítulo
+
+Pedido do prof: forçar o aluno a ligar os pontos do capítulo (o que liga o HTML ao CSS? a tag `<link>`), com
+avatar e pontuação, em 3D, para formar visão de engenharia e não só dependência do agente. Spec em
+`17-liga-pontos.md`. Feito em `shared/liga-pontos.{js,css}`; Aula 01 ganhou o tabuleiro no fim (6 pontes) e a
+Aula 02 três paradas e o tabuleiro completo (8 pontes), com um convite no começo da Aula 02 para jogar o da
+Aula 01. Widgets `liga-pontos` (capítulo) e `liga-pontos.avatar` (material). Sem ranking entre alunos: o SDK não
+oferece. Versão do material `2026.12.05-2`.
+
+## 2026-12-05 · Retorno do professor antes da Aula 02 (manhã da aula)
+
+- **3D das máquinas da Aula 02 reprovado**: as cenas em perspectiva (torres, carrossel, esteira, cartas flutuando)
+  ficaram "estranhas" e abaixo do raio-X do corpo do HTML da Aula 01. **Regra daqui em diante**: máquina 3D nasce
+  como plano legível, em caixas `.m3d-cx` aninhadas, que o aluno inclina (📄 Plana / 🧊 Em 3D, faixas Inclinar e
+  Separar camadas). Helper `iso()` em `aula02.js`. As quatro máquinas foram refeitas nesse idioma.
+- **Liga Pontos v1 reprovado**: difícil de entender e bonecos em emoji. v2: boneco 3D animado, joystick para
+  caminhar, três passos visíveis (pegar o cabo, levar ao ponto, escolher a peça). Ver `17-liga-pontos.md`.
+- **Sábado de manhã pede desafio no meio da aula**: cinco ⚡ desafios relâmpago com cronômetro (4, 4, 7, 5 e 3 min),
+  gabarito escondido num toggler, sempre nível iniciante. Sem exagero: um por bloco, nenhum exige conteúdo novo.
+
+## 2026-12-11 · Cap 15: deploy da turma 06 (última aula)
+
+- Arquitetura: **uma EC2 com docker compose (API + Postgres)**, planta em CloudFormation enviada pelo console,
+  deploy pelo GitHub Actions **por SSH, sem access key da AWS e sem registry**, front na Vercel com rewrite de
+  `/api`. ECS, RDS, Lambda/Serverless Framework e Terraform foram descartados para esta aula (motivos em
+  `18-plano-cap-15-deploy.md`).
+- **Conta AWS paga**, não o plano gratuito (decisão do professor). Custo tratado como cobrança real: região única,
+  budget de 5 dólares e seção obrigatória de apagar a stack.
+- **Liga Pontos chegou a este site** com save em `localStorage` (`shared/liga-pontos-local.js`). Mais de ~8 pontos
+  num tabuleiro sobrepõe as placas: dividir em dois jogos.
+- **Marca-texto** (`<mark>`, e `==...==` nos prompts) virou componente do capítulo.
+- O caminho real (AWS, Actions, Vercel) **não foi ensaiado**; só o que roda local. Registrar o resultado da aula aqui.
+

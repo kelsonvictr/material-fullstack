@@ -1,0 +1,99 @@
+# 18 — Cap 15 · A API sai de casa: deploy na AWS e na Vercel (com IA)
+
+> **Construído em 2026-12-11**, para a última aula da turma 06 (sábado, 12/12). Pedido do professor: levar a API
+> e o banco para a AWS e um front rápido para a Vercel, tudo com agentes; aula **suave**, zero código digitado,
+> prompts leves, marca-texto nas partes importantes, bastante Liga Pontos e vídeos no padrão dos Caps 13b/14.
+>
+> Pasta: `capitulos/15-deploy-aws-vercel/`. Fonte: `tooling/cap15/pagina.html` + `tooling/cap15/prompts/` →
+> `python3 tooling/build-cap15.py`. **Editar sempre a fonte, nunca o `index.html`.**
+
+## Arquitetura escolhida (e o que foi descartado)
+
+| Peça | Escolha | Descartado, e por quê |
+|---|---|---|
+| API + banco | **Uma EC2 `t3.small`** com `docker compose` (API + Postgres 17 no mesmo compose, volume nomeado) | ECS/ALB/RDS: peças demais para uma aula e custo fixo (ALB e RDS cobram parados). Lambda + Serverless Framework: Spring Boot com JPA exige adaptador, cold start e banco externo. |
+| Infra como código | **CloudFormation (`infra.yaml`) enviado pelo console** | Terraform: pede access key e arquivo de state. Fica como menção de mercado. |
+| Deploy | **GitHub Actions por SSH**: build da imagem no runner → `docker save \| docker load` → `docker compose up -d --no-build` | Registry (GHCR/ECR): nome de imagem em minúsculas, permissão de pacote e login no servidor são fontes de erro com 20 alunos. |
+| Credenciais | Segredos do GitHub: `EC2_HOST`, `EC2_SSH_KEY`, `DB_PASSWORD`, `JWT_SECRET`. **Nenhuma access key da AWS em lugar nenhum.** | Access key no GitHub: chave vazada de conta paga vira mineração. A chave SSH abre só uma máquina. |
+| Front | Vite + React feito em um prompt, na **Vercel**, com `vercel.json` repassando `/api/(.*)` para `http://IP:8080/$1` | Chamar o IP direto: mixed content (site HTTPS × API HTTP). CORS: não é necessário, front e API ficam na mesma origem. |
+| Conta AWS | **Conta paga** (decisão do professor: o plano gratuito bloqueia serviços). Região única `us-east-1`. Budget de 5 dólares. | — |
+
+Custo estimado da aula: centavos de dólar por aluno, desde que a stack seja apagada no fim (seção 12 do capítulo).
+
+## Analogia única: a mudança
+
+Notebook = a casa · imagem Docker = a caixa lacrada (Dockerfile = a lista) · EC2 = a sala alugada · security group =
+o porteiro (portas 22 e 8080) · chave SSH = a chave da sala (pública na fechadura, privada com você) ·
+`infra.yaml` = a planta · compose = quem mora junto, volume = o armário · GitHub Actions = a esteira, Secrets = o
+cofre · Vercel = a vitrine na rua, que repassa `/api` ao balcão dos fundos. **O 401 em `/produtos` é a prova de
+que a API está no ar e trancada**, e é a mesma prova do começo ao fim.
+
+## Roteiro (14 seções + 5 seções de Liga Pontos)
+
+Parte 1 Entender: 00 localhost não abre no celular do colega + mapa + vídeo principal · 01 nuvem · 🔗1 · 02 caixa.
+Parte 2 A API vai para a nuvem: 03 região + budget · 04 Prompt 1 (Dockerfile/compose/.env) · 🔗2 · 05 Prompt 2
+(GitHub) · 06 Prompt 3 (planta + chave; stack pelo console; campo do IP) · 07 Prompt 4 (esteira; quatro segredos)
+· 08 Prompt 5 (primeiro deploy; 401 no celular pelo 4G; segundo deploy) · 🔗3.
+Parte 3 A vitrine: 09 Prompt 6 (front lendo controllers e DTOs) · 10 Prompt 7 + importar na Vercel · 🔗4.
+Fechamento: 11 do sintoma à peça · 🔗 tabuleiros completos · 12 entregar a sala (apagar a stack) · 13 o que
+ficou de fora.
+
+## Componentes novos
+
+- **Marca-texto**: `<mark>` no texto; nos prompts, `==trecho==` no `.md` vira `<mark>` no build (não entra na cópia).
+- **Mapa clicável** (`.mapa15`): SVG com dois caminhos (deploy e pedido), um passo por clique, sem autoplay.
+- **Campo do IP** (`#ip-campo`, `localStorage` `cap15:ip`): troca `SEU_IP_AQUI` em comandos, links e prompts.
+  `IP_DO_SERVIDOR` é outro marcador, literal, que fica no `vercel.json` até o Prompt 7.
+- **Lista de saída** (`#saida`, `cap15:saida`).
+- **Liga Pontos neste site**: `shared/liga-pontos.js` e `.css` são cópia do motor da turma 07 (ClassContent);
+  `shared/liga-pontos-local.js` fornece o `cc` com **localStorage** (`LigaPontosLocal.cc('cap15')`; chaves
+  `liga:<capítulo>:<widget>` e `liga:material:liga-pontos.avatar`). Sem envio de nota.
+  Dados em `capitulos/15-deploy-aws-vercel/liga15.js`: **dois jogos** (`liga-mudanca`, 8 pontos e 7 pontes;
+  `liga-esteira`, 7 pontos e 7 pontes), porque 12 pontos num tabuleiro só ficavam sobrepostos. Quatro paradas
+  (2, 2, 3 e 3 pontes) e os dois tabuleiros completos no fim (4 pontes novas).
+
+## Ensaio dos prompts — 2026-12-11
+
+Prompts 1, 3, 4 e 6 executados por um agente limpo sobre a cópia da API da turma (`tooling/cap15/api-inicial/`,
+vinda de `curso-fullstack/turma06/api`); resultado em `tooling/cap15/api-referencia/` e
+`tooling/cap15/web-referencia/` (sem `node_modules`).
+
+**Conferido de verdade (Docker local):** `docker compose up -d --build` → 401 em `/produtos`; registro, login,
+fornecedor e produto; dados sobrevivem a `restart` e a `down`/`up`; `infra.yaml` passa no cfn-lint; user data roda
+em `amazonlinux:2023`; `docker save | gzip | docker load` + `compose up -d --no-build` sobe sem código-fonte;
+`deploy.yml` passa no actionlint; front compila e faz o fluxo inteiro pelo proxy `/api`.
+
+**NÃO conferido (não havia como sem criar recursos reais):** a stack numa conta AWS; a esteira no GitHub Actions
+real (ssh/scp do runner, imagem amd64); **o rewrite da Vercel para `http://IP:8080`**; os prompts 2, 5 e 7
+(git/gh). **O professor precisa ensaiar o caminho completo uma vez antes da aula.**
+
+Ajustes de redação que nasceram do ensaio: imagem `eclipse-temurin:21-jre-alpine` e `DB_URL` explícitos (P1);
+plugin Compose baixado do GitHub, porque não existe como pacote no Amazon Linux 2023, e chave já existente (P3);
+espera por `docker compose version`, `docker image prune -f` e `accept-new` (P4); `git status` e `gh run watch`
+(P5); erros sem mensagem da API, fornecedor sem validação e 401 na tela Entrar (P6); mostrar a linha alterada (P7).
+
+Achados que viraram texto do capítulo: `.env` ausente; porta 8080 ocupada; push de workflow sem escopo
+`workflow` (`gh auth refresh -s workflow`); chave colada pela metade; `DB_PASSWORD` trocado depois do primeiro
+deploy; `JWT_SECRET` curto.
+
+Pontas conhecidas: a API não devolve `message` em `ResponseStatusException` (o front usa frase própria por
+status); `criadoEm` sai em UTC no container; a porta 8080 fica aberta para a internet; o IP muda se a instância
+for parada e ligada; o `AGENTS.md` da turma cita `Cliente`, que essa API não tem.
+
+## Vídeos
+
+Ver a seção "Vídeos" no fim deste arquivo (preenchida quando os vídeos foram publicados).
+
+### Vídeos — 2026-12-11
+
+Estilo do 13b/14 (cena 3D de brinquedo, legenda palavra por palavra, editor com trechos reais da referência,
+vozes Tico, Beto e Lia). Sem autoplay. Publicados em `capitulos/15-deploy-aws-vercel/video/`:
+`mudanca.mp4` (principal, 1 min 59 s, seção 00), `vinheta-nuvem.mp4` (50 s, seção 01), `vinheta-caixa.mp4`
+(49 s, seção 02) e `vinheta-esteira.mp4` (45 s, seção 07).
+
+Fonte única `tooling/cap15/video-mudanca/scripts/gerar.py` (`roteiros` → `vozes` → `montar`; `--ensaio` monta sem
+voz) + `cena-cap15.js`; `python3 tooling/cap15/renderizar-videos.py` renderiza um por vez. Vozes: 3.089
+caracteres (duas falas regeradas: "git push" passou a ser escrito "guit push" para a voz).
+
+**Não conferido:** ninguém assistiu com som do começo ao fim (pronúncia verificada só por transcrição; vale ouvir
+"Lacrou!", "Vercel" e "compouse"). O principal ficou em -23 dB, cerca de 2 dB abaixo das vinhetas.

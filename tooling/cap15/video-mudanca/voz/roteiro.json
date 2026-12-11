@@ -1,0 +1,140 @@
+{
+  "C01": [
+    {
+      "role": "LLM",
+      "text": "A API do Gestor Pro nasceu no seu notebook. Ele é a casa dela."
+    }
+  ],
+  "C02": [
+    {
+      "role": "LLM",
+      "text": "Mas fechou o notebook... e a API some. De fora, ninguém consegue visitar."
+    }
+  ],
+  "C03": [
+    {
+      "role": "BETO",
+      "text": "Então ela precisa sair de casa!"
+    }
+  ],
+  "C04": [
+    {
+      "role": "LLM",
+      "text": "Primeiro, a caixa de mudança. Dentro vão a API e o Java que ela precisa."
+    }
+  ],
+  "C05": [
+    {
+      "role": "LIA",
+      "text": "Lacrou! Agora ela abre igual em qualquer lugar."
+    }
+  ],
+  "C06": [
+    {
+      "role": "LLM",
+      "text": "Essa é a imagem Docker: a caixa de mudança."
+    }
+  ],
+  "C07": [
+    {
+      "role": "LLM",
+      "text": "Agora, o destino. Você entrega a planta, e a á dábliu ésse monta uma sala alugada, ligada vinte e quatro horas."
+    }
+  ],
+  "C08": [
+    {
+      "role": "LLM",
+      "text": "Na entrada fica o porteiro. Só entra quem vem pelas portas da lista."
+    }
+  ],
+  "C09": [
+    {
+      "role": "BETO",
+      "text": "Tentei a porta do banco... e fui barrado!"
+    }
+  ],
+  "C10": [
+    {
+      "role": "LLM",
+      "text": "Essa é a ê cê dois: a sala alugada, com porteiro."
+    }
+  ],
+  "C11": [
+    {
+      "role": "LLM",
+      "text": "A caixa chega na sala. E a API não mora sozinha: o Postgres mora junto."
+    }
+  ],
+  "C12": [
+    {
+      "role": "LIA",
+      "text": "Os dados ficam no armário. Trocou a caixa da API? O armário continua lá."
+    }
+  ],
+  "C13": [
+    {
+      "role": "LLM",
+      "text": "Esse é o compouse: quem mora junto na sala."
+    }
+  ],
+  "C14": [
+    {
+      "role": "LLM",
+      "text": "Mas ninguém carrega caixa na mão: existe a esteira."
+    }
+  ],
+  "C15": [
+    {
+      "role": "LLM",
+      "text": "A cada guit push, ela empacota a caixa nova, leva até a sala e liga."
+    }
+  ],
+  "C16": [
+    {
+      "role": "LIA",
+      "text": "E a chave da sala fica guardada no cofre da esteira."
+    }
+  ],
+  "C17": [
+    {
+      "role": "LLM",
+      "text": "Essa é a esteira: o GitHub Actions."
+    }
+  ],
+  "C18": [
+    {
+      "role": "LLM",
+      "text": "Falta o front. Ele mora na vitrine, na rua, com cadeado."
+    }
+  ],
+  "C19": [
+    {
+      "role": "LLM",
+      "text": "Pedido que começa com barra api, a vitrine repassa para a sala."
+    }
+  ],
+  "C20": [
+    {
+      "role": "LLM",
+      "text": "Essa é a Vercel: a vitrine."
+    }
+  ],
+  "C21": [
+    {
+      "role": "LLM",
+      "text": "Parabéns! Cinco peças, e o sistema abre no celular, de qualquer lugar."
+    }
+  ],
+  "C22": [
+    {
+      "role": "LIA",
+      "text": "E quem carregou as caixas foi o agente. A gente entendeu, pediu e conferiu. O professor Kelson aprovou!"
+    }
+  ],
+  "C23": [
+    {
+      "role": "LLM",
+      "text": "Na Programa Aí, a API sai de casa, peça por peça."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "C01": [
+    {
+      "role": "LLM",
+      "text": "O que é a nuvem? Hoje, a sua API mora em casa: no notebook."
+    }
+  ],
+  "C02": [
+    {
+      "role": "BETO",
+      "text": "Fechei o notebook para ir embora... e a API sumiu!"
+    }
+  ],
+  "C03": [
+    {
+      "role": "LLM",
+      "text": "A nuvem é uma sala alugada num prédio da á dábliu ésse, ligada vinte e quatro horas."
+    }
+  ],
+  "C04": [
+    {
+      "role": "LIA",
+      "text": "E paga por hora de uso. A aula inteira custa centavos!"
+    }
+  ],
+  "C05": [
+    {
+      "role": "LLM",
+      "text": "Na entrada, o porteiro só deixa passar pelas portas da lista: a vinte e dois, da manutenção, e a oitenta oitenta, da API."
+    }
+  ],
+  "C06": [
+    {
+      "role": "BETO",
+      "text": "E a porta do banco?"
+    }
+  ],
+  "C07": [
+    {
+      "role": "LIA",
+      "text": "Não está na lista. Barrado!"
+    }
+  ],
+  "C08": [
+    {
+      "role": "LLM",
+      "text": "Essa é a ê cê dois: a sala alugada na nuvem."
+    }
+  ],
+  "C09": [
+    {
+      "role": "LIA",
+      "text": "Acabou a aula? Apagou a planta, a á dábliu ésse desmonta tudo e você para de pagar. Anotado, professor Kelson!"
+    }
+  ]
+}

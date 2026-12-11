@@ -1,0 +1,50 @@
+{
+  "C01": [
+    {
+      "role": "LLM",
+      "text": "Peça quatro: a esteira. Tudo começa com um guit push."
+    }
+  ],
+  "C02": [
+    {
+      "role": "LLM",
+      "text": "O GitHub Actions pega o código e empacota uma caixa nova."
+    }
+  ],
+  "C03": [
+    {
+      "role": "BETO",
+      "text": "E como a caixa entra na sala? Tem porteiro!"
+    }
+  ],
+  "C04": [
+    {
+      "role": "LIA",
+      "text": "No cofre da esteira fica a chave da sala. Ela entra pela porta vinte e dois: é o ésse ésse agá."
+    }
+  ],
+  "C05": [
+    {
+      "role": "LLM",
+      "text": "A esteira leva a caixa, troca a antiga e liga a API."
+    }
+  ],
+  "C06": [
+    {
+      "role": "LLM",
+      "text": "No fim, ela bate na porta oitenta oitenta. Respondeu quatro zero um?"
+    }
+  ],
+  "C07": [
+    {
+      "role": "LIA",
+      "text": "Então a API está no ar, e trancada! É o crachá do Cap catorze."
+    }
+  ],
+  "C08": [
+    {
+      "role": "LLM",
+      "text": "Essa é a esteira: do guit push ao ar, sem ninguém carregar caixa."
+    }
+  ]
+}

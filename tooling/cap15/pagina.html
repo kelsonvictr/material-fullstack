@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="O GestorPRO sai do notebook e vai para a internet: API e banco em um servidor da AWS, deploy automático pelo GitHub Actions e front na Vercel, tudo construído pelo agente de IA."><title>Cap 15 · A API sai de casa: deploy na AWS e na Vercel | Programa AI</title><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;family=JetBrains+Mono:wght@400;600;700&amp;family=Nunito:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="../../shared/styles.css"><link rel="stylesheet" href="../../shared/components.css"><link rel="stylesheet" href="../../shared/animations.css"><link rel="stylesheet" href="../../shared/liga-pontos.css"><link rel="stylesheet" href="./cap15.css"><noscript><style>.step-section{opacity:1;transform:none}.lab,.lp-area{display:none}</style></noscript></head>
+<body class="spring-chapter cap15"><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><div class="bg-grid" aria-hidden="true"></div><div class="progress-track" aria-hidden="true"><div class="progress-bar"></div></div><button type="button" class="menu-toggle" aria-label="Abrir navegação" aria-expanded="false" aria-controls="chapter-menu">☰</button><div class="sidebar-overlay"></div>
+<nav class="sidebar-nav" id="chapter-menu" aria-label="Navegação do capítulo" inert><button type="button" class="sidebar-close" aria-label="Fechar navegação">✕</button><div class="sidebar-header"><h3>🚀 Cap 15 · Deploy</h3><a class="sidebar-back" href="../../index.html">← Mapa do curso</a></div><div class="sidebar-group"><span class="sidebar-group-title">PARTE 1 · ENTENDER</span><a class="sidebar-link" href="#casa">00 · A API mora no seu notebook</a><a class="sidebar-link" href="#nuvem">01 · A nuvem é uma sala alugada</a><a class="sidebar-link" href="#liga-1">🔗 Liga Pontos · parada 1</a><a class="sidebar-link" href="#caixa">02 · A caixa de mudança</a><span class="sidebar-group-title">PARTE 2 · A API VAI PARA A NUVEM</span><a class="sidebar-link" href="#conta">03 · A conta AWS com cinto de segurança</a><a class="sidebar-link" href="#prompt1">04 · Prompt 1: a API entra na caixa</a><a class="sidebar-link" href="#liga-2">🔗 Liga Pontos · parada 2</a><a class="sidebar-link" href="#prompt2">05 · Prompt 2: o código no GitHub</a><a class="sidebar-link" href="#planta">06 · Prompt 3: a planta da sala</a><a class="sidebar-link" href="#esteira">07 · Prompt 4: a esteira</a><a class="sidebar-link" href="#noar">08 · Prompt 5: no ar!</a><a class="sidebar-link" href="#liga-3">🔗 Liga Pontos · parada 3</a><span class="sidebar-group-title">PARTE 3 · A VITRINE</span><a class="sidebar-link" href="#front">09 · Prompt 6: o front em um pedido</a><a class="sidebar-link" href="#vitrine">10 · Prompt 7: a vitrine na Vercel</a><a class="sidebar-link" href="#liga-4">🔗 Liga Pontos · parada 4</a><span class="sidebar-group-title">FECHAMENTO</span><a class="sidebar-link" href="#socorro">11 · Deu erro? Leia aqui</a><a class="sidebar-link" href="#liga-final">🔗 Liga Pontos · tabuleiros completos</a><a class="sidebar-link" href="#desmontar">12 · Entregar a sala</a><a class="sidebar-link" href="#formatura">13 · O que você fez hoje</a></div></nav>
+<header class="hero spring-hero"><span class="hero-badge">CAPÍTULO 15 · O GESTORPRO VAI PARA A INTERNET</span><div class="hero-icons"><img src="../../assets/svg/spring.svg" alt="Spring" width="58" height="58"><span aria-hidden="true">→</span><span class="hero-emoji" aria-hidden="true">🚀</span></div><h1>A API sai de casa.<br><em>E qualquer pessoa consegue visitar.</em></h1><p class="subtitle">Hoje o seu sistema deixa de morar no notebook. A API e o banco vão para um servidor da AWS, o front vai para a Vercel e cada <code>git push</code> publica sozinho. Quem digita é o agente. Você entende, pede e confere.</p><div class="hero-stack"><span class="stack-chip">Docker</span><span class="stack-chip">AWS EC2</span><span class="stack-chip">GitHub Actions</span><span class="stack-chip">Vercel</span><span class="stack-chip">zero código digitado</span></div><div class="hero-note"><span>ANTES</span><b>localhost:8080, só na sua máquina</b><i aria-hidden="true">→</i><span>AGORA</span><b>Um link que abre no celular de qualquer pessoa</b></div><a class="action" href="#casa">Bora fazer a mudança ↓</a></header>
+<main class="container" id="conteudo"><noscript><div class="warning">O roteiro e os prompts continuam disponíveis. Ative JavaScript para usar o mapa e o jogo Liga Pontos.</div></noscript>
+
+<section class="step-section" id="casa"><div class="step-header"><div class="step-number sn-green">00</div><div><h2 class="step-title">A API mora no seu notebook</h2><p class="step-sub">Ela funciona. Só que ninguém além de você consegue chegar nela.</p></div></div><div class="card">
+<div class="chapter-route rota-3"><article><span>PARTE 1</span><h3>Entender</h3><p>O que é nuvem, o que é a caixa do Docker e como as peças se ligam.</p><b>Sem abrir o terminal.</b></article><article><span>PARTE 2</span><h3>A API vai para a nuvem</h3><p>Cinco pedidos ao agente: caixa, GitHub, servidor, esteira e o primeiro deploy.</p><b>Saída: a API respondendo na internet.</b></article><article><span>PARTE 3</span><h3>A vitrine</h3><p>Um front feito em um pedido e publicado na Vercel.</p><b>Saída: o sistema abrindo no seu celular.</b></article></div>
+<p>Nos últimos capítulos você construiu uma API de verdade: cadastros, validação, login com crachá. Só que ela tem um endereço curioso: <code>localhost:8080</code>. <strong>Localhost quer dizer “esta máquina aqui”.</strong></p>
+<div class="exercise guided"><h3>👨‍🏫 Com o professor · tente visitar a API do colega</h3><p>Com a sua API rodando, peça para o colega ao lado abrir no celular dele o endereço <code>http://localhost:8080/produtos</code>.</p><p><strong>O que esperar:</strong> não abre. O celular procurou a API <em>dentro dele mesmo</em>, porque localhost é sempre a própria máquina de quem pede.</p></div>
+<p>E tem mais dois problemas. Quando você fecha a tampa do notebook, <mark>a API sai do ar</mark>. E um sistema de gestão precisa estar disponível quando o cliente quiser, não quando o seu notebook estiver ligado.</p>
+<div class="concept"><h3>🎯 A ideia do capítulo em uma frase</h3><p><strong>Fazer deploy é fazer a mudança do sistema: ele sai da sua máquina e vai morar em computadores que ficam ligados o tempo todo e que qualquer pessoa alcança pela internet.</strong></p></div>
+<h3>Para onde vai cada parte</h3>
+<p>Este é o mapa de hoje. Não precisa decorar: cada caixa vai ganhar uma seção. Clique nos botões para ver os dois caminhos acontecerem, um passo de cada vez.</p>
+<div class="lab mapa15" id="mapa"><div class="lab-heading"><span>MAPA · CLIQUE PARA PERCORRER</span><h3>🗺️ Dois caminhos no mesmo desenho</h3><p>O <b class="cor-deploy">caminho do deploy</b> é por onde o código viaja. O <b class="cor-pedido">caminho do pedido</b> é por onde o cliente usa o sistema.</p></div>
+<svg viewBox="0 0 680 400" role="img" aria-labelledby="mapa-t mapa-d"><title id="mapa-t">Arquitetura do capítulo</title><desc id="mapa-d">Em cima: você e o agente, GitHub e GitHub Actions. Embaixo: celular, Vercel e o servidor EC2, que contém a API e o Postgres.</desc>
+<defs><marker id="seta15" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect class="m-sala" x="400" y="150" width="250" height="230" rx="12"/><text class="m-rot" x="525" y="173" text-anchor="middle">Servidor EC2 na AWS (a sala alugada)</text>
+<g class="m-no" data-no="voce"><rect x="30" y="46" width="140" height="60" rx="10"/><text x="100" y="70" text-anchor="middle">Você + agente</text><text class="m-sub" x="100" y="90" text-anchor="middle">git push</text></g>
+<g class="m-no" data-no="github"><rect x="200" y="46" width="120" height="60" rx="10"/><text x="260" y="70" text-anchor="middle">GitHub</text><text class="m-sub" x="260" y="90" text-anchor="middle">o código guardado</text></g>
+<g class="m-no" data-no="esteira"><rect x="350" y="46" width="150" height="60" rx="10"/><text x="425" y="70" text-anchor="middle">GitHub Actions</text><text class="m-sub" x="425" y="90" text-anchor="middle">a esteira</text></g>
+<g class="m-no" data-no="cel"><rect x="30" y="192" width="120" height="60" rx="10"/><text x="90" y="216" text-anchor="middle">Celular</text><text class="m-sub" x="90" y="236" text-anchor="middle">o cliente</text></g>
+<g class="m-no" data-no="vitrine"><rect x="185" y="192" width="170" height="60" rx="10"/><text x="270" y="216" text-anchor="middle">Vercel</text><text class="m-sub" x="270" y="236" text-anchor="middle">o front, com cadeado</text></g>
+<g class="m-no" data-no="api"><rect x="420" y="192" width="210" height="60" rx="10"/><text x="525" y="216" text-anchor="middle">API Spring Boot</text><text class="m-sub" x="525" y="236" text-anchor="middle">porta 8080</text></g>
+<g class="m-no" data-no="banco"><rect x="420" y="300" width="210" height="60" rx="10"/><text x="525" y="324" text-anchor="middle">Postgres</text><text class="m-sub" x="525" y="344" text-anchor="middle">sem porta para a rua</text></g>
+<line class="m-fio" data-fio="voce-github" x1="170" y1="76" x2="196" y2="76" marker-end="url(#seta15)"/>
+<line class="m-fio" data-fio="github-esteira" x1="320" y1="76" x2="346" y2="76" marker-end="url(#seta15)"/>
+<line class="m-fio" data-fio="esteira-api" x1="425" y1="106" x2="425" y2="146" marker-end="url(#seta15)"/>
+<line class="m-fio" data-fio="github-vitrine" x1="260" y1="106" x2="260" y2="188" marker-end="url(#seta15)"/>
+<line class="m-fio" data-fio="cel-vitrine" x1="150" y1="222" x2="181" y2="222" marker-end="url(#seta15)"/>
+<line class="m-fio" data-fio="vitrine-api" x1="355" y1="222" x2="416" y2="222" marker-end="url(#seta15)"/>
+<line class="m-fio" data-fio="api-banco" x1="525" y1="252" x2="525" y2="296" marker-end="url(#seta15)"/>
+</svg>
+<p class="lab-caption" id="mapa-fala" role="status" aria-live="polite">Escolha um caminho para começar.</p>
+<div class="lab-controls"><button type="button" id="mapa-deploy">▶ Caminho do deploy</button><button type="button" id="mapa-pedido">▶ Caminho do pedido</button><button type="button" id="mapa-prox" disabled>Próximo passo →</button></div></div>
+<p>Agora o mesmo plano, contado em dois minutos pela Lia, pelo Beto e pelo Tico:</p>
+<!--VIDEO principal-->
+<h3>Como esta aula funciona</h3>
+<p>Hoje você <mark>não digita nenhuma linha de código</mark>. Os arquivos de deploy são cheios de detalhes que mudam o tempo todo, e é exatamente o tipo de trabalho que o agente de IA faz bem. O seu papel é o de quem responde pelo sistema:</p>
+<div class="three-cards"><article><h4>1 · Entender</h4><p>Saber o que é cada peça e com quem ela conversa. É para isso que serve a Parte 1.</p></article><article><h4>2 · Pedir</h4><p>Os prompts estão prontos para copiar. As partes mais importantes estão com <mark>marca-texto</mark>.</p></article><article><h4>3 · Conferir</h4><p>Cada pedido termina com uma prova que você mesmo vê: um container rodando, um 401, uma tela no celular.</p></article></div>
+<h3>💸 E o custo?</h3>
+<p>A AWS cobra <strong>por hora de máquina ligada</strong>. O servidor de hoje custa cerca de 2 centavos de dólar por hora. A aula inteira fica em <mark>alguns centavos de dólar</mark>, algo como um ou dois reais, <strong>desde que você apague tudo no final</strong>. A última seção faz isso junto com você. GitHub e Vercel ficam no plano gratuito.</p>
+<h3>Antes de começar</h3>
+<ol class="steps"><li><strong>Conta na AWS</strong> criada pelo link que o professor mandou, no plano pago (ele só cobra o que você usar).</li><li><strong>Conta no GitHub e na Vercel</strong>, as mesmas do Cap 10.</li><li><strong>Docker Desktop aberto</strong>, com a baleia parada na barra do sistema.</li><li><strong>Seu agente de IA</strong> funcionando (Claude Code, Codex ou outro), como nas últimas aulas.</li><li><strong>A API do GestorPRO</strong> como ficou na última aula: produtos, fornecedores e login com JWT.</li></ol>
+<details class="answer"><summary>🪪 Ainda não tenho conta na AWS, ou não quero cadastrar cartão</summary><div><p>Sem problema: sente com um colega e acompanhe pela conta dele. Toda a parte de entender, pedir e conferir vale igual, e a Parte 3 (o front na Vercel) você consegue fazer apontando para o servidor da dupla.</p><p>Se for criar a conta agora: use o link do professor, e não o site comum da AWS. Se aparecer uma tela pedindo e-mail logo de cara, clique em <strong>Continue with advanced features</strong>, lá embaixo. Na tela de planos, escolha <strong>plano pago</strong>: ele não tem mensalidade, só cobra o que for usado.</p></div></details>
+<div class="checkpoint">✓ Antes de continuar: você viu que localhost não abre no celular do colega, e percorreu os dois caminhos do mapa.</div>
+</div></section><div class="section-connector"><div class="line"></div></div>
+
+<section class="step-section" id="nuvem"><div class="step-header"><div class="step-number sn-green">01</div><div><h2 class="step-title">A nuvem é uma sala alugada</h2><p class="step-sub">Um computador de outra empresa, ligado o dia todo, que você aluga por hora.</p></div></div><div class="card">
+<p>“Nuvem” parece coisa mágica, mas é bem concreto: são <strong>galpões cheios de computadores</strong>, de empresas como a Amazon (AWS). Você aluga um pedaço de um deles pela internet, usa e devolve.</p>
+<div class="analogy"><h3>🏢 A sala alugada</h3><p>Seu notebook é a <strong>casa</strong> onde a API nasceu. A AWS é um <strong>prédio comercial</strong> enorme. Hoje você aluga <strong>uma sala</strong> nesse prédio, ligada 24 horas, e faz a mudança da API para lá. Na portaria fica um <strong>porteiro</strong> com uma lista: só entra quem vem por uma porta que está na lista. E a sala tem uma <strong>chave</strong>, que só você e quem você autorizar possuem.</p></div>
+<h3>Os nomes técnicos</h3>
+<div class="table-scroll"><table><caption>A analogia e o nome que aparece no console da AWS</caption><thead><tr><th>Na analogia</th><th>Nome técnico</th><th>O que é</th></tr></thead><tbody>
+<tr><td>A sala alugada</td><td><strong>Instância EC2</strong></td><td>Um computador virtual na AWS. Fala-se “ê-cê-dois”.</td></tr>
+<tr><td>O bairro do prédio</td><td><strong>Região</strong></td><td>Onde ficam os galpões. Vamos todos usar a mesma: <code>us-east-1</code> (Norte da Virgínia).</td></tr>
+<tr><td>O endereço da sala</td><td><strong>IP público</strong></td><td>Quatro números, como <code>54.210.33.17</code>. É por ele que a internet acha o seu servidor.</td></tr>
+<tr><td>O porteiro e a lista</td><td><strong>Security group</strong></td><td>A lista de portas por onde se pode entrar. Porta fora da lista é barrada.</td></tr>
+<tr><td>A chave da sala</td><td><strong>Par de chaves SSH</strong></td><td>Duas metades: a pública fica na fechadura (AWS), a privada fica com você.</td></tr>
+<tr><td>A planta da sala</td><td><strong>CloudFormation</strong></td><td>Um arquivo que descreve tudo. A AWS lê e monta. O conjunto montado se chama <strong>stack</strong>.</td></tr>
+</tbody></table></div>
+<h3>O porteiro só conhece duas portas</h3>
+<p>Um computador tem milhares de “portas” numeradas, e cada programa atende em uma. Você já conhece duas: a API atende na <code>8080</code> e o Postgres na <code>5432</code>. No nosso servidor, o porteiro vai liberar só estas:</p>
+<div class="arrow-compare"><div><small>PORTA 22</small><code>SSH</code><span>A porta da manutenção. É por ela que se entra na sala com a chave, para instalar e ligar as coisas.</span></div><div><small>PORTA 8080</small><code>API</code><span>A porta de atendimento. É por ela que chegam os pedidos para o GestorPRO.</span></div></div>
+<p>Repare no que <mark>ficou de fora: a porta do banco</mark>. O Postgres vai morar na mesma sala da API e os dois conversam lá dentro. Da rua, ninguém chega nele.</p>
+<h3>A planta: infraestrutura escrita em arquivo</h3>
+<p>Dá para montar tudo isso clicando no console da AWS. Só que clique não fica registrado, e ninguém lembra de tudo o que clicou. O jeito profissional é escrever uma <strong>planta</strong>: um arquivo dizendo “quero uma sala deste tamanho, com este porteiro e esta fechadura”. A AWS lê e monta.</p>
+<p>A melhor parte vem no final da aula: <mark>apagou a stack, a AWS desmonta tudo o que a planta criou</mark>. Nada fica esquecido cobrando.</p>
+<p>A sala, o porteiro e a planta em menos de um minuto:</p>
+<!--VIDEO nuvem-->
+<div class="decision" data-explanation="O security group só libera as portas 22 e 8080. O pedido para a 5432 é barrado na portaria, antes de chegar ao servidor. O banco continua funcionando para a API, que está na mesma sala."><h4>🧠 Alguém na internet tenta se conectar direto ao Postgres do seu servidor, pela porta 5432. O que acontece?</h4><div class="choices"><button type="button" data-choice="false" aria-pressed="false">O banco pede a senha e, se acertar, a pessoa entra.</button><button type="button" data-choice="true" aria-pressed="false">O porteiro barra: a 5432 não está na lista do security group.</button><button type="button" data-choice="false" aria-pressed="false">A API responde 401.</button></div><p class="feedback" role="status" aria-live="polite">Escolha uma resposta. Você pode tentar novamente.</p></div>
+<p class="transfer">Você já sabe onde a API vai morar. Antes de ver como ela viaja até lá, hora de ligar os primeiros pontos.</p>
+</div></section><div class="section-connector"><div class="line"></div></div>
+
+<section class="step-section lp-secao" id="liga-1"><div class="step-header"><div class="step-number sn-green">🔗</div><div><h2 class="step-title">Liga Pontos · parada 1</h2><p class="step-sub">A planta, o porteiro e a sala.</p></div></div><div class="card">
+<div class="lp-porque"><strong>Por que este jogo existe.</strong> O agente escreve os arquivos em segundos. O que ele não entrega é a visão de como as peças se ligam: quem conversa com quem, e por meio de quê. Essa é a visão de quem faz <strong>engenharia e arquitetura de software</strong>, e é ela que permite pedir bem, conferir o que voltou e achar o defeito. No Liga Pontos você não digita nada: você prova que enxerga as ligações.</div>
+<ol class="steps"><li>Leia a <strong>missão</strong>, ande com o boneco até um ponto e <strong>pegue o cabo</strong>.</li><li><strong>Leve o cabo</strong> até o ponto que conversa com o primeiro.</li><li>Escolha <strong>a peça</strong> que faz essa ligação. A ponte nasce e você pontua.</li></ol>
+<p>Para andar: joystick na tela, setas do teclado ou toque direto no ponto. O jogo volta mais três vezes hoje, e o progresso fica salvo neste navegador.</p>
+<div class="lp-area" id="lp-1"></div>
+</div></section><div class="section-connector"><div class="line"></div></div>
+
+<section class="step-section" id="caixa"><div class="step-header"><div class="step-number sn-green">02</div><div><h2 class="step-title">A caixa de mudança</h2><p class="step-sub">Como a API viaja sem deixar nada para trás.</p></div></div><div class="card">
+<p>A sala alugada chega vazia. Lá não tem Java, não tem IntelliJ, não tem o seu projeto. Instalar tudo na mão, igualzinho ao seu notebook, é a receita para ouvir a frase mais famosa da programação: <em>“mas na minha máquina funciona”</em>.</p>
+<div class="analogy"><h3>📦 A caixa lacrada</h3><p>Em vez de levar os móveis soltos, você coloca tudo de que a API precisa em <strong>uma caixa lacrada</strong>: o programa compilado e o Java certo para rodá-lo. Essa caixa abre do mesmo jeito em qualquer lugar: no seu notebook, na esteira do GitHub ou na sala da AWS.</p></div>
+<p>Você já usa isso desde o Cap 12: o Postgres da sua máquina nunca foi “instalado”. Ele roda dentro de uma caixa dessas, pelo <strong>Docker</strong>. Hoje a API ganha a dela.</p>
+<h3>Os nomes técnicos</h3>
+<div class="table-scroll"><table><caption>As quatro palavras do Docker que aparecem hoje</caption><thead><tr><th>Na analogia</th><th>Nome técnico</th><th>O que é</th></tr></thead><tbody>
+<tr><td>A lista do que vai na caixa</td><td><strong>Dockerfile</strong></td><td>Um arquivo de texto com o passo a passo para montar a caixa.</td></tr>
+<tr><td>A caixa lacrada</td><td><strong>Imagem</strong></td><td>O pacote pronto: a API e o Java, juntos. Não muda depois de fechada.</td></tr>
+<tr><td>A caixa aberta e funcionando</td><td><strong>Container</strong></td><td>Uma imagem em execução. Dá para ligar, desligar e trocar por outra.</td></tr>
+<tr><td>Quem mora junto na sala</td><td><strong>Compose</strong></td><td>Um arquivo (<code>compose.yaml</code>) que liga vários containers de uma vez: a API e o banco.</td></tr>
+</tbody></table></div>
+<h3>Quem mora junto: a API e o banco</h3>
+<p>Na sala vão morar dois containers. O <code>compose.yaml</code> apresenta um ao outro: a API encontra o banco pelo <strong>nome</strong> (<code>db</code>), sem precisar de IP, numa rede que só os dois enxergam.</p>
+<div class="flow-diagram" aria-label="Os dois containers do compose"><div class="flow-row"><span class="flow-box service">api<small>porta 8080 aberta</small></span><i aria-hidden="true">→</i><span class="flow-box entity">db<small>Postgres, sem porta para fora</small></span><i aria-hidden="true">→</i><span class="flow-box json">volume<small>o armário dos dados</small></span></div></div>
+<p>E o <strong>volume</strong>? A cada deploy, a caixa da API é jogada fora e entra uma nova. Se os dados do banco morassem dentro de uma caixa, sumiriam junto. O volume é um <mark>armário que fica na sala</mark>: troca a caixa, os dados continuam lá.</p>
+<p>A caixa, a lista e o armário, com o Beto e a Lia:</p>
+<!--VIDEO caixa-->
+<div class="decision" data-explanation="O volume guarda os dados fora do container. O deploy troca só a caixa da API; o container do banco continua usando o mesmo armário."><h4>🧠 Você cadastrou 30 produtos na nuvem. Depois fez um deploy novo, que trocou a caixa da API. O que acontece com os produtos?</h4><div class="choices"><button type="button" data-choice="true" aria-pressed="false">Continuam lá: os dados ficam no volume, não na caixa da API.</button><button type="button" data-choice="false" aria-pressed="false">Somem: cada caixa nova começa com o banco vazio.</button><button type="button" data-choice="false" aria-pressed="false">Voltam para o notebook.</button></div><p class="feedback" role="status" aria-live="polite">Escolha uma resposta. Você pode tentar novamente.</p></div>
+<p class="transfer">Fim da teoria. Daqui em diante é mão na massa: primeiro um cinto de segurança na conta, depois os pedidos ao agente.</p>
+</div></section><div class="section-connector"><div class="line"></div></div>
+
+<section class="step-section" id="conta"><div class="step-header"><div class="step-number sn-green">03</div><div><h2 class="step-title">A conta AWS com cinto de segurança</h2><p class="step-sub">Três minutos agora evitam susto na fatura depois.</p></div></div><div class="card">
+<p>Entre em <a href="https://console.aws.amazon.com/" target="_blank" rel="noopener">console.aws.amazon.com</a> com o e-mail da sua conta. Antes de criar qualquer coisa, dois ajustes.</p>
+<div class="exercise guided"><h3>👨‍🏫 Com o professor · 1. A região certa</h3><p>No canto superior direito do console, ao lado do seu nome, existe um seletor de região. Escolha <mark><strong>Leste dos EUA (Norte da Virgínia) · us-east-1</strong></mark>.</p><p><strong>Por que todo mundo na mesma:</strong> cada região é um mundo separado. Um servidor criado em uma não aparece na lista da outra. Recurso esquecido em outra região é o campeão de cobrança surpresa.</p></div>
+<div class="exercise guided"><h3>👨‍🏫 Com o professor · 2. O alarme de gastos</h3><ol class="steps"><li>Na busca do console, digite <strong>Budgets</strong> e abra <strong>Budgets</strong> (em Billing and Cost Management).</li><li>Clique em <strong>Create budget</strong> e mantenha <strong>Use a template</strong>.</li><li>Escolha <strong>Monthly cost budget</strong>.</li><li>Em <strong>Enter your budgeted amount</strong>, coloque <code>5</code> (dólares).</li><li>Em <strong>Email recipients</strong>, coloque o seu e-mail e clique em <strong>Create budget</strong>.</li></ol><p><strong>O que esperar:</strong> o orçamento aparece na lista. Se os gastos do mês passarem perto de 5 dólares, a AWS manda e-mail.</p></div>
+<div class="warning"><strong>O alarme avisa, mas não desliga nada.</strong> Quem para a cobrança é você, apagando o servidor. Por isso a última seção do capítulo existe, e por isso ninguém sai da sala sem fazê-la.</div>
+<div class="tip"><strong>Para fazer em casa, hoje ainda:</strong> ligue a verificação em duas etapas (MFA) na conta. No menu do seu nome, <em>Security credentials</em> → <em>Assign MFA device</em>. Conta com cartão cadastrado merece essa tranca.</div>
+<div class="checkpoint">✓ Antes de continuar: o console mostra “Norte da Virgínia” no canto e existe um orçamento de 5 dólares criado.</div>
+</div></section><div class="section-connector"><div class="line"></div></div>
+
+<section class="step-section" id="prompt1"><div class="step-header"><div class="step-number sn-green">04</div><div><h2 class="step-title">Prompt 1 · A API entra na caixa</h2><p class="step-sub">Dockerfile, compose e as senhas fora do código.</p></div></div><div class="card">
+<p>Primeiro pedido. O agente vai escrever a lista da caixa (<code>Dockerfile</code>), o arquivo de quem mora junto (<code>compose.yaml</code>) e tirar as senhas de dentro do projeto.</p>
+<h3>Prepare o terreno</h3>
+<ol class="steps"><li><mark>Pare a API no IntelliJ</mark> (o quadrado vermelho). A porta 8080 precisa estar livre para a caixa usar.</li><li>Confira que o <strong>Docker Desktop</strong> está aberto.</li><li>Abra o agente <strong>na pasta da API</strong>, aquela que tem o <code>pom.xml</code>.</li></ol>
+<h3>O pedido</h3>
+<!--PROMPT 1-->
+<p>O primeiro build demora de dois a cinco minutos, porque o Docker baixa o Java e as dependências do projeto. Enquanto o agente trabalha, leia o que ele está escrevendo.</p>
+<h3>O que o agente escreveu</h3>
+<p>Seu arquivo pode ter pequenas diferenças. O importante é reconhecer as peças.</p>
+<!--REF Dockerfile-->
+<p>São duas etapas. A primeira é a <strong>oficina</strong>: tem o Maven e compila o projeto. A segunda é a <strong>caixa que viaja</strong>: leva só o <code>.jar</code> pronto e um Java enxuto. A oficina fica para trás, e a caixa sai leve.</p>
+<!--REF compose.yaml-->
+<p>Procure neste arquivo as três coisas da seção anterior: o serviço <code>db</code> <mark>sem nenhuma porta publicada</mark>, o serviço <code>api</code> com a <code>8080</code>, e o volume <code>dados-postgres</code>.</p>
+<h3>Senha não mora no código</h3>
+<p>Repare no <code>${DB_PASSWORD}</code>. O compose não sabe a senha: ele lê de um arquivo chamado <code>.env</code>, que fica <strong>só na máquina</strong> e nunca vai para o GitHub. É a mesma regra do segredo do JWT no Cap 14.</p>
+<div class="table-scroll"><table><caption>Dois arquivos parecidos, com destinos opostos</caption><thead><tr><th>Arquivo</th><th>O que tem</th><th>Vai para o GitHub?</th></tr></thead><tbody><tr><td><code>.env.example</code></td><td>Só os nomes: <code>DB_PASSWORD=</code></td><td>Sim. É o modelo.</td></tr><tr><td><code>.env</code></td><td>Os valores de verdade</td><td><mark><strong>Nunca.</strong></mark> Está no <code>.gitignore</code>.</td></tr></tbody></table></div>
+<h3>A prova</h3>
+<p>Peça ao agente, ou rode você mesmo no terminal da pasta da API:</p>
+<!--CODE terminal|Terminal · os dois containers estão de pé?-->
+docker compose ps
+<!--/CODE-->
+<!--CODE texto|O que esperar (o seu terá outros tempos)-->
+NAME        IMAGE           SERVICE   STATUS                    PORTS
+api-api-1   gestorpro-api   api       Up 7 seconds              0.0.0.0:8080->8080/tcp
+api-db-1    postgres:17     db        Up 13 seconds (healthy)   5432/tcp
+<!--/CODE-->
+<p>O começo do nome (<code>api-</code>) é o nome da sua pasta, então pode ser diferente. O que importa: <mark>duas linhas, as duas com <code>Up</code></mark>, e só a <code>api</code> com porta publicada.</p>
+<p>Agora abra no navegador: <a href="http://localhost:8080/produtos" target="_blank" rel="noopener"><code>http://localhost:8080/produtos</code></a></p>
+<!--CODE json|O que esperar no navegador-->
+{"status":401,"erro":"Não autenticado","mensagem":"Envie um token válido no cabeçalho Authorization"}
+<!--/CODE-->
+<div class="concept"><h3>🎯 Hoje o 401 é boa notícia</h3><p>Essa resposta prova duas coisas de uma vez: <strong>a API está no ar</strong> (alguém respondeu) e <strong>continua trancada</strong> (pediu o crachá). Vamos usar esse mesmo 401 como prova até o fim da aula.</p></div>
+<details class="answer"><summary>🧯 Não deu certo?</summary><div><ul><li><strong>“port is already allocated” ou “address already in use”:</strong> a API ainda está rodando no IntelliJ. Pare e peça ao agente para subir de novo.</li><li><strong>“The DB_PASSWORD variable is not set” e o banco fica reiniciando:</strong> falta o arquivo <code>.env</code> na pasta. Peça ao agente para criá-lo a partir do <code>.env.example</code>.</li><li><strong>“Cannot connect to the Docker daemon”:</strong> o Docker Desktop está fechado. Abra e espere a baleia parar de se mexer.</li><li><strong>O navegador não abre nada:</strong> a API leva uns 20 segundos para ligar depois que o container sobe. Espere e atualize.</li><li><strong>Qualquer outra coisa:</strong> copie a mensagem de erro inteira e cole para o agente. Mensagem de erro é o melhor contexto que existe.</li></ul></div></details>
+<div class="checkpoint">✓ Antes de continuar: <code>docker compose ps</code> mostra dois containers e o navegador mostra o 401 em localhost:8080/produtos.</div>
+</div></section><div class="section-connector"><div class="line"></div></div>
+
+<section class="step-section lp-secao" id="liga-2"><div class="step-header"><div class="step-number sn-green">🔗</div><div><h2 class="step-title">Liga Pontos · parada 2</h2><p class="step-sub">O notebook, a caixa e o banco.</p></div></div><div class="card">
+<p>Você acabou de ver a caixa funcionar. Agora diga como as peças se ligam, sem olhar os arquivos.</p>
+<div class="lp-area" id="lp-2"></div>
+</div></section><div class="section-connector"><div class="line"></div></div>
+
+<section class="step-section" id="prompt2"><div class="step-header"><div class="step-number sn-green">05</div><div><h2 class="step-title">Prompt 2 · O código vai para o GitHub</h2><p class="step-sub">É de lá que a esteira vai partir.</p></div></div><div class="card">
+<p>A esteira de deploy mora no GitHub. Então o projeto da API precisa estar lá. No Cap 10 você já fez isso com o front; hoje é a vez do back.</p>
+<!--PROMPT 2-->
+<div class="tip"><strong>Se o agente pedir um endereço de repositório:</strong> entre em <a href="https://github.com/new" target="_blank" rel="noopener">github.com/new</a>, dê o nome <code>gestorpro-api</code>, marque <strong>Private</strong>, não marque mais nada e clique em <strong>Create repository</strong>. Copie o endereço que aparece e cole para o agente.</div>
+<h3>A prova</h3>
+<ol class="steps"><li>Abra o repositório no navegador. Os arquivos <code>Dockerfile</code> e <code>compose.yaml</code> estão lá.</li><li>Procure o arquivo <code>.env</code>. <mark>Ele <strong>não</strong> pode estar na lista.</mark> O <code>.env.example</code>, sim.</li></ol>
+<div class="warning"><strong>Achou o <code>.env</code> no GitHub?</strong> Pare. Diga ao agente: “o .env subiu para o repositório; remova do Git sem apagar da minha máquina”. E troque as senhas que estavam nele. O que já subiu uma vez fica no histórico.</div>
+<div class="checkpoint">✓ Antes de continuar: o repositório <code>gestorpro-api</code> existe, é privado e não tem <code>.env</code>.</div>
+</div></section><div class="section-connector"><div class="line"></div></div>
+
+<section class="step-section" id="planta"><div class="step-header"><div class="step-number sn-green">06</div><div><h2 class="step-title">Prompt 3 · A planta da sala</h2><p class="step-sub">O agente desenha. Você entrega a planta à AWS.</p></div></div><div class="card">
+<p>Hora de alugar a sala. O agente escreve a planta (<code>infra.yaml</code>) e faz a chave. Quem leva a planta até a AWS é você, pelo console: assim nenhuma senha da sua conta precisa sair do seu navegador.</p>
+<!--PROMPT 3-->
+<h3>A chave tem duas metades</h3>
+<div class="arrow-compare"><div><small>METADE PÚBLICA</small><code>gestorpro-deploy.pub</code><span>Vai para a AWS. É a <strong>fechadura</strong>. Pode mostrar para qualquer um.</span></div><div><small>METADE PRIVADA</small><code>gestorpro-deploy</code><span>Fica com você. É a <strong>chave</strong>. Quem tem esse arquivo entra na sala.</span></div></div>
+<p>O agente mostrou na tela uma linha que começa com <code>ssh-ed25519</code>. Essa é a metade pública. <mark>Copie essa linha inteira</mark>: você vai colar no próximo passo.</p>
+<h3>O que o agente escreveu</h3>
+<p>Não precisa ler linha por linha. Abra o arquivo e encontre, pelos comentários, os quatro blocos: o porteiro, a chave, a sala e a saída com o IP.</p>
+<details class="answer"><summary>📐 Ver uma planta de exemplo (infra.yaml)</summary><div><!--REF infra.yaml--></div></details>
+<div class="exercise guided"><h3>👨‍🏫 Com o professor · entregar a planta à AWS</h3><ol class="steps"><li>No console da AWS, confira a região (<strong>Norte da Virgínia</strong>) e busque por <strong>CloudFormation</strong>.</li><li>Clique em <strong>Create stack</strong> → <strong>With new resources (standard)</strong>.</li><li>Mantenha <strong>Choose an existing template</strong>, marque <strong>Upload a template file</strong>, clique em <strong>Choose file</strong> e selecione o <code>infra.yaml</code> da pasta da API. Depois, <strong>Next</strong>.</li><li>Em <strong>Stack name</strong>, escreva <code>gestorpro</code>.</li><li>Em <strong>ChavePublica</strong>, <mark>cole a linha <code>ssh-ed25519 ...</code> inteira</mark>. Depois, <strong>Next</strong>.</li><li>Na tela seguinte não mude nada: role até o fim e clique em <strong>Next</strong>. Na última, role até o fim e clique em <strong>Submit</strong>.</li><li>Espere o status mudar de <code>CREATE_IN_PROGRESS</code> para <mark><code>CREATE_COMPLETE</code></mark>. Leva cerca de um minuto. Use o botão de atualizar da lista.</li><li>Abra a aba <strong>Outputs</strong> e copie o valor de <strong>IpPublico</strong>.</li></ol></div>
+<h3>Guarde o IP aqui</h3>
+<p>Cole o IP do seu servidor no campo abaixo. A página troca <code>SEU_IP_AQUI</code> pelo seu IP em todos os comandos, links e prompts daqui para a frente. Ele fica guardado só neste navegador.</p>
+<div class="lab ip-box" id="ip-box"><div class="field-row"><label>IP público do meu servidor<input type="text" id="ip-campo" inputmode="decimal" placeholder="exemplo: 54.210.33.17" autocomplete="off" spellcheck="false"></label><div class="lab-controls field-end"><button type="button" id="ip-salvar">Usar este IP</button><button type="button" id="ip-limpar">Limpar</button></div></div><p class="lab-caption" id="ip-fala" role="status" aria-live="polite">Nenhum IP guardado ainda.</p></div>
+<h3>A prova</h3>
+<p>A sala acabou de ser montada e ainda está instalando o Docker sozinha (está escrito na planta). <mark>Espere dois minutos</mark> e então peça ao agente:</p>
+<!--CODE prompt|Pedido curto · cole no seu agente-->
+Entre por SSH no servidor SEU_IP_AQUI, com o usuário ec2-user e a chave gestorpro-deploy que você criou, e me mostre a versão do Docker e do Docker Compose instalados lá. Aceite a identidade do servidor na primeira conexão.
+<!--/CODE-->
+<p><strong>O que esperar:</strong> duas linhas, uma com <code>Docker version</code> e outra com <code>Docker Compose version</code>. Você acabou de entrar, pela porta 22, em um computador que está em outro país.</p>
+<details class="answer"><summary>🧯 Não deu certo?</summary><div><ul><li><strong>A stack ficou <code>ROLLBACK_COMPLETE</code>:</strong> a AWS desfez tudo porque algo na planta falhou. Abra a aba <strong>Events</strong>, ache a primeira linha vermelha, copie o motivo e cole para o agente. Depois apague a stack e crie de novo com o arquivo corrigido.</li><li><strong>“Permission denied (publickey)”:</strong> a chave pública colada não é a do arquivo <code>gestorpro-deploy.pub</code>. Peça ao agente para mostrar de novo e confira.</li><li><strong>“docker: command not found”:</strong> a instalação ainda não terminou. Espere mais um minuto e tente de novo.</li><li><strong>“Connection timed out”:</strong> confira se o IP está certo e se a stack terminou em <code>CREATE_COMPLETE</code>.</li></ul><p>Se a planta do seu agente não passar de jeito nenhum, use a de conferência: <a href="apoio/infra.yaml" download>baixar infra.yaml ↧</a>.</p></div></details>
+<div class="checkpoint">✓ Antes de continuar: a stack está em CREATE_COMPLETE, o IP está guardado na página e o agente mostrou a versão do Docker do servidor.</div>
+</div></section><div class="section-connector"><div class="line"></div></div>
+
+<section class="step-section" id="esteira"><div class="step-header"><div class="step-number sn-green">07</div><div><h2 class="step-title">Prompt 4 · A esteira</h2><p class="step-sub">Do <code>git push</code> até a sala, sem ninguém carregar caixa.</p></div></div><div class="card">
+<p>Até aqui a sala existe, mas está vazia. Você poderia levar a caixa na mão a cada mudança. Ninguém faz isso: monta-se uma <strong>esteira</strong>.</p>
+<div class="analogy"><h3>🏭 A esteira</h3><p>O <strong>GitHub Actions</strong> é uma transportadora que fica de olho no seu repositório. Chegou código novo na <code>main</code>? Ela pega, <strong>monta a caixa</strong>, <strong>leva até a sala</strong> e <strong>liga</strong>. Para entrar na sala, ela usa uma cópia da chave, guardada num cofre do GitHub chamado <strong>Secrets</strong>.</p></div>
+<p>A esteira, do push ao ar:</p>
+<!--VIDEO esteira-->
+<!--PROMPT 4-->
+<details class="answer"><summary>🏭 Ver uma esteira de exemplo (deploy.yml)</summary><div><!--REF .github/workflows/deploy.yml--></div></details>
+<h3>Guardar os quatro segredos no cofre</h3>
+<p>O agente montou uma lista com quatro nomes e o que colar em cada um. Agora é com você, no site do GitHub.</p>
+<div class="tip"><strong>A senha e o segredo apareceram na conversa com o agente.</strong> Para a aula, tudo bem: esse servidor vai existir por poucas horas. Em um sistema de verdade, você mesmo geraria esses valores e colaria direto no cofre, sem passar por conversa nenhuma.</div>
+<div class="exercise guided"><h3>👨‍🏫 Com o professor · o cofre do GitHub</h3><ol class="steps"><li>Abra o repositório <code>gestorpro-api</code> no navegador e clique em <strong>Settings</strong>.</li><li>No menu da esquerda: <strong>Secrets and variables</strong> → <strong>Actions</strong>.</li><li>Clique em <strong>New repository secret</strong>. Preencha <strong>Name</strong> e <strong>Secret</strong> e clique em <strong>Add secret</strong>. Repita para os quatro:</li></ol>
+<div class="table-scroll"><table><caption>Os quatro segredos (o nome tem que ser idêntico)</caption><thead><tr><th>Name</th><th>O que colar em Secret</th></tr></thead><tbody><tr><td><code>EC2_HOST</code></td><td>O IP do servidor: <code>SEU_IP_AQUI</code></td></tr><tr><td><code>EC2_SSH_KEY</code></td><td>O conteúdo do arquivo da <strong>chave privada</strong> (<code>gestorpro-deploy</code>, sem <code>.pub</code>). <mark>Copie tudo, incluindo as linhas <code>-----BEGIN</code> e <code>-----END</code>.</mark></td></tr><tr><td><code>DB_PASSWORD</code></td><td>A senha de banco que o agente gerou.</td></tr><tr><td><code>JWT_SECRET</code></td><td>O segredo do JWT que o agente gerou.</td></tr></tbody></table></div>
+<p><strong>O que esperar:</strong> a lista <em>Repository secrets</em> mostra os quatro nomes. Os valores nunca mais aparecem, nem para você. É assim mesmo.</p></div>
+<div class="tip"><strong>Para abrir a chave privada e copiar:</strong> peça ao agente “abra o arquivo da chave privada gestorpro-deploy no editor para eu copiar”. Ou, no terminal: <code>cat ~/.ssh/gestorpro-deploy</code>. No Windows, o arquivo fica em <code>C:\Users\SEU_USUARIO\.ssh\</code>.</div>
+<div class="decision" data-explanation="A chave privada abre só aquele servidor. Se ela vazasse, o estrago ficaria numa sala que você pode apagar em um clique. A senha da conta AWS abriria o prédio inteiro, com o seu cartão dentro."><h4>🧠 Por que a esteira recebe a chave da sala, e não a senha da sua conta AWS?</h4><div class="choices"><button type="button" data-choice="false" aria-pressed="false">Porque o GitHub não aceita senhas da AWS.</button><button type="button" data-choice="true" aria-pressed="false">Porque a chave abre só uma sala; a senha da conta abriria tudo.</button><button type="button" data-choice="false" aria-pressed="false">Porque a chave é mais curta.</button></div><p class="feedback" role="status" aria-live="polite">Escolha uma resposta. Você pode tentar novamente.</p></div>
+<div class="checkpoint">✓ Antes de continuar: o arquivo <code>deploy.yml</code> existe no projeto e os quatro segredos aparecem na lista do GitHub.</div>
+</div></section><div class="section-connector"><div class="line"></div></div>
+
+<section class="step-section" id="noar"><div class="step-header"><div class="step-number sn-green">08</div><div><h2 class="step-title">Prompt 5 · No ar!</h2><p class="step-sub">Um push. A esteira faz o resto.</p></div></div><div class="card">
+<p>Tudo pronto: a caixa, a sala, a esteira e o cofre. Falta apertar o botão. E o botão é um <code>git push</code>.</p>
+<!--PROMPT 5-->
+<h3>Assista à esteira trabalhando</h3>
+<p>Abra o repositório no navegador e clique na aba <strong>Actions</strong>. Tem uma execução com uma bolinha amarela girando. Clique nela e depois no nome do job: dá para ver cada passo acontecendo ao vivo. O primeiro deploy leva de três a cinco minutos.</p>
+<p><strong>O que esperar:</strong> a bolinha vira um <mark>✓ verde</mark>.</p>
+<h3>A prova</h3>
+<p>Abra no navegador do notebook:</p>
+<p class="link-grande"><a class="ip-link" href="http://SEU_IP_AQUI:8080/produtos" target="_blank" rel="noopener"><code>http://SEU_IP_AQUI:8080/produtos</code></a></p>
+<!--CODE json|O que esperar-->
+{"status":401,"erro":"Não autenticado","mensagem":"Envie um token válido no cabeçalho Authorization"}
+<!--/CODE-->
+<div class="exercise guided"><h3>📱 Agora a prova de verdade</h3><p>Pegue o celular, <mark>desligue o Wi-Fi</mark> para usar o 4G, e abra o mesmo endereço.</p><p><strong>O que esperar:</strong> o mesmo 401. Só que agora ele saiu de um servidor na Virgínia, atravessou a internet e chegou no seu bolso. <strong>A sua API está no mundo.</strong></p></div>
+<h3>Use a API na nuvem</h3>
+<p>No Insomnia, troque <code>localhost</code> pelo IP nas requisições que você já tem. O banco da nuvem começou vazio, então comece criando uma conta:</p>
+<!--CODE http|Insomnia · criar conta na API da nuvem-->
+POST http://SEU_IP_AQUI:8080/auth/registrar
+Content-Type: application/json
+
+{
+  "nome": "Marina",
+  "email": "marina@gestorpro.com",
+  "senha": "marina123"
+}
+<!--/CODE-->
+<p><strong>O que esperar:</strong> <code>201 Created</code>. Depois faça o login em <code>/auth/login</code>, pegue o token e liste os produtos: <code>200</code> com uma lista vazia <code>[]</code>.</p>
+<h3>A esteira de novo, agora sem você fazer nada</h3>
+<p>O melhor da esteira aparece na segunda vez. Peça ao agente uma mudança pequena:</p>
+<!--CODE prompt|Pedido curto · cole no seu agente-->
+Mude o nome da aplicação em application.properties de "api" para "gestorpro-api". Faça o commit e envie para a main.
+<!--/CODE-->
+<p>Volte à aba <strong>Actions</strong>: uma execução nova começou sozinha. Dessa vez é mais rápida. Quando ficar verde, a caixa nova já está na sala, e <mark>a conta da Marina continua lá</mark>, porque o banco mora no volume.</p>
+<details class="answer"><summary>🧯 O push foi recusado, ou a esteira ficou vermelha?</summary><div><p><strong>O push nem saiu</strong>, com a mensagem <em>“refusing to allow an OAuth App to create or update workflow”</em>: o login do GitHub na sua máquina não tem permissão para enviar arquivos de esteira. Rode no terminal <code>gh auth refresh -s workflow</code>, confirme no navegador e peça ao agente para tentar o push de novo.</p><p><strong>A esteira ficou vermelha:</strong> clique no passo com o ✗, copie as últimas linhas do log e cole para o agente. Os motivos mais comuns:</p><ul><li><strong>“Load key ... error in libcrypto” ou “invalid format”:</strong> a chave privada foi colada pela metade. Refaça o segredo <code>EC2_SSH_KEY</code>.</li><li><strong>“Permission denied (publickey)”:</strong> o segredo <code>EC2_SSH_KEY</code> ficou incompleto. Apague e crie de novo, copiando o arquivo inteiro, da linha <code>-----BEGIN</code> até a <code>-----END</code>, com a quebra de linha do final.</li><li><strong>“Connection timed out” ou “Could not resolve hostname”:</strong> o segredo <code>EC2_HOST</code> está com o IP errado, com espaço sobrando ou com <code>http://</code> na frente. É só o número.</li><li><strong>O último passo falhou esperando a API:</strong> a caixa subiu mas a API não ligou. Quase sempre é segredo com nome diferente do que o arquivo espera, ou <code>JWT_SECRET</code> com menos de 32 caracteres. Confira os quatro nomes, letra por letra.</li><li><strong>“password authentication failed” no log da API:</strong> o segredo <code>DB_PASSWORD</code> foi trocado depois do primeiro deploy. O banco já foi criado com a senha antiga e ela ficou no armário. Volte o segredo para o valor original.</li></ul><p>Depois de corrigir um segredo, não precisa de commit novo: na aba <strong>Actions</strong>, abra a execução e clique em <strong>Re-run all jobs</strong>.</p></div></details>
+<div class="checkpoint">✓ Antes de continuar: ✓ verde na aba Actions e o 401 aparecendo no celular, pelo 4G.</div>
+</div></section><div class="section-connector"><div class="line"></div></div>
+
+<section class="step-section lp-secao" id="liga-3"><div class="step-header"><div class="step-number sn-green">🔗</div><div><h2 class="step-title">Liga Pontos · parada 3</h2><p class="step-sub">Do notebook até a sala, pela esteira.</p></div></div><div class="card">
+<p>Três pontes desta vez. É o caminho do deploy inteiro, que você acabou de ver funcionar duas vezes.</p>
+<div class="lp-area" id="lp-3"></div>
+</div></section><div class="section-connector"><div class="line"></div></div>
+
+<section class="step-section" id="front"><div class="step-header"><div class="step-number sn-green">09</div><div><h2 class="step-title">Prompt 6 · O front em um pedido</h2><p class="step-sub">Uma tela para a API, feita pelo agente lendo o seu código.</p></div></div><div class="card">
+<p>API no ar que só responde no Insomnia não impressiona a sua tia. Falta a tela. No Cap 10 você construiu um front inteiro aos poucos. Hoje o objetivo é outro: <strong>um front pequeno, em um pedido só</strong>, para ver o sistema completo funcionando na internet.</p>
+<p>O truque do prompt: em vez de descrever cada campo, você manda o agente <mark>ler os controllers e os DTOs da sua API</mark>. O contrato já está escrito lá.</p>
+<h3>Prepare o terreno</h3>
+<ol class="steps"><li>A API precisa estar rodando <strong>na sua máquina</strong> também, para testar o front localmente. Os containers do Prompt 1 continuam de pé? Confira com <code>docker compose ps</code>.</li><li>Abra o agente na pasta da API, como antes. Ele vai criar a pasta do front <strong>ao lado</strong> dela.</li></ol>
+<!--PROMPT 6-->
+<h3>Por que tudo começa com <code>/api</code>?</h3>
+<p>Esse detalhe do prompt resolve um problema que aparece na próxima seção. Por enquanto, guarde a ideia: o front nunca escreve o endereço da API. Ele sempre pede para <mark><code>/api/alguma-coisa</code></mark>, e alguém no meio do caminho repassa para o lugar certo.</p>
+<div class="table-scroll"><table><caption>Quem repassa o /api em cada lugar</caption><thead><tr><th>Onde o front está</th><th>Quem repassa</th><th>Para onde</th></tr></thead><tbody><tr><td>Na sua máquina</td><td>O Vite (<code>vite.config.js</code>)</td><td><code>http://localhost:8080</code></td></tr><tr><td>Na internet</td><td>A Vercel (<code>vercel.json</code>)</td><td><code>http://SEU_IP_AQUI:8080</code></td></tr></tbody></table></div>
+<h3>A prova</h3>
+<p>Quando o agente terminar, entre na pasta <code>gestorpro-web</code> e rode:</p>
+<!--CODE terminal|Terminal · dentro de gestorpro-web-->
+npm run dev
+<!--/CODE-->
+<p>Abra o endereço que aparecer (<code>http://localhost:5173</code>), <strong>crie uma conta</strong>, entre, cadastre um fornecedor e um produto.</p>
+<p><strong>O que esperar:</strong> o produto aparece na tabela. Esse front está falando com a API dos containers locais.</p>
+<details class="answer"><summary>🧯 Não deu certo?</summary><div><ul><li><strong>Tela em branco:</strong> abra o Console do navegador (<kbd>F12</kbd>), copie o erro vermelho e cole para o agente.</li><li><strong>Erro ao entrar ou ao criar conta:</strong> a API local está de pé? Abra <code>http://localhost:8080/produtos</code> e confira o 401.</li><li><strong>Ficou feio ou diferente do que você queria:</strong> diga ao agente o que mudar, apontando a tela e o elemento. Pedido específico dá resultado específico, como no Cap 10.</li></ul></div></details>
+<div class="checkpoint">✓ Antes de continuar: o front local cria conta, entra e cadastra um produto.</div>
+</div></section><div class="section-connector"><div class="line"></div></div>
+
+<section class="step-section" id="vitrine"><div class="step-header"><div class="step-number sn-green">10</div><div><h2 class="step-title">Prompt 7 · A vitrine na Vercel</h2><p class="step-sub">O front ganha endereço com cadeado. E o sistema abre no celular.</p></div></div><div class="card">
+<p>Último trecho da mudança. O front vai para a <strong>Vercel</strong>, que você já usou no Cap 10. Antes, um problema que ela resolve para nós.</p>
+<h3>O cadeado e a mistura proibida</h3>
+<p>A Vercel entrega o seu site com <strong>HTTPS</strong>, o cadeado na barra de endereços. A nossa API, na sala, fala <strong>HTTP</strong> puro, sem cadeado. E o navegador tem uma regra de segurança: <mark>página com cadeado não pode chamar endereço sem cadeado</mark>. Se o front chamasse <code>http://SEU_IP_AQUI:8080</code> direto, o navegador bloquearia.</p>
+<div class="analogy"><h3>🛍️ A vitrine e o balcão dos fundos</h3><p>A Vercel é a <strong>vitrine na rua</strong>: bonita, segura, com cadeado. O cliente só conversa com ela. Quando ele pede alguma coisa que começa com <code>/api</code>, a vitrine vai até o <strong>balcão dos fundos</strong> (a sala na AWS), busca a resposta e entrega. Para o navegador, existe um endereço só, com cadeado.</p></div>
+<p>Esse repasse é uma regra de três linhas, que o agente já escreveu no prompt anterior:</p>
+<!--REFWEB vercel.json-->
+<p>Falta só trocar <code>IP_DO_SERVIDOR</code> pelo IP de verdade e mandar o front para o GitHub:</p>
+<!--PROMPT 7-->
+<div class="warning ip-aviso" id="ip-aviso" hidden><strong>O prompt acima ainda está com <code>SEU_IP_AQUI</code>.</strong> Volte à <a href="#planta">seção 06</a> e guarde o IP do servidor na página, ou troque à mão depois de colar.</div>
+<div class="exercise guided"><h3>👨‍🏫 Com o professor · publicar na Vercel</h3><ol class="steps"><li>Entre em <a href="https://vercel.com/new" target="_blank" rel="noopener">vercel.com/new</a> com a sua conta do GitHub.</li><li>Na lista <strong>Import Git Repository</strong>, ache <code>gestorpro-web</code> e clique em <strong>Import</strong>. Se ele não aparecer, clique em <strong>Adjust GitHub App Permissions</strong> e libere o repositório.</li><li>A Vercel reconhece o Vite sozinha. Não mude nada e clique em <strong>Deploy</strong>.</li><li>Espere cerca de um minuto. Quando aparecer a tela de parabéns, clique na imagem do site para abrir.</li></ol></div>
+<h3>A prova final</h3>
+<div class="exercise guided"><h3>📱 No celular, pelo 4G</h3><ol class="steps"><li>Copie o endereço <code>.vercel.app</code> do seu site e mande para você mesmo.</li><li>Abra no celular, com o Wi-Fi desligado.</li><li>Entre com a conta da Marina, criada lá na seção 08 pelo Insomnia.</li><li>Cadastre um fornecedor e um produto.</li><li>Agora mande o link para <strong>outra pessoa</strong>: um colega, alguém de casa. Peça para criar uma conta e olhar a lista de produtos.</li></ol><p><strong>O que esperar:</strong> a outra pessoa vê o produto que você cadastrou. <mark>O seu sistema, com login, banco e tela, está na internet.</mark> Feche o notebook, se quiser: ele continua no ar.</p></div>
+<details class="answer"><summary>🧯 Não deu certo?</summary><div><ul><li><strong>A tela abre, mas o login dá erro:</strong> o <code>vercel.json</code> ainda está com <code>IP_DO_SERVIDOR</code>, ou com o IP errado. Peça ao agente para conferir, corrigir e dar push. A Vercel publica de novo sozinha.</li><li><strong>Erro 404 ao atualizar a página em /produtos:</strong> falta no <code>vercel.json</code> a regra que manda as outras rotas para o <code>index.html</code>. Peça ao agente para comparar com o exemplo acima.</li><li><strong>O build falhou na Vercel:</strong> abra o log, copie o erro e cole para o agente.</li></ul></div></details>
+<div class="checkpoint">✓ Antes de continuar: o sistema abriu no celular, pelo endereço da Vercel, e outra pessoa conseguiu usar.</div>
+</div></section><div class="section-connector"><div class="line"></div></div>
+
+<section class="step-section lp-secao" id="liga-4"><div class="step-header"><div class="step-number sn-green">🔗</div><div><h2 class="step-title">Liga Pontos · parada 4</h2><p class="step-sub">O celular, a vitrine e a sala.</p></div></div><div class="card">
+<p>O caminho do pedido: do celular de qualquer pessoa até o seu servidor.</p>
+<div class="lp-area" id="lp-4"></div>
+</div></section><div class="section-connector"><div class="line"></div></div>
+
+<section class="step-section" id="socorro"><div class="step-header"><div class="step-number sn-green">11</div><div><h2 class="step-title">Deu erro? Leia aqui</h2><p class="step-sub">Saber em qual peça olhar já é metade do conserto.</p></div></div><div class="card">
+<p>Com tantas peças, erro acontece. A diferença entre travar e resolver é saber <strong>em qual ligação</strong> o problema está. Use o mapa: ache o sintoma, veja a peça e peça ao agente já apontando para ela.</p>
+<div class="table-scroll"><table><caption>Do sintoma à peça</caption><thead><tr><th>O que você vê</th><th>Onde olhar</th><th>Por quê</th></tr></thead><tbody>
+<tr><td>O site abre, mas nenhum dado carrega</td><td><code>vercel.json</code> e o IP</td><td>A vitrine não está achando a sala.</td></tr>
+<tr><td><code>http://IP:8080</code> não abre nem no notebook</td><td>Stack e security group</td><td>A sala não existe, ou o porteiro não tem a 8080 na lista.</td></tr>
+<tr><td>A esteira falha no passo de SSH</td><td>Segredos <code>EC2_HOST</code> e <code>EC2_SSH_KEY</code></td><td>A esteira não conseguiu entrar na sala.</td></tr>
+<tr><td>A esteira fica verde, mas a mudança não aparece</td><td>A aba Actions</td><td>Confira se a execução é do commit certo. O push foi mesmo para a <code>main</code>?</td></tr>
+<tr><td>A API liga e desliga sem parar</td><td>Log do container e o <code>.env</code></td><td>Falta uma variável. A API não acha a senha do banco ou o segredo do JWT.</td></tr>
+<tr><td>Os dados sumiram depois de um deploy</td><td>O volume no <code>compose.yaml</code></td><td>O banco ficou sem armário.</td></tr>
+</tbody></table></div>
+<p>Um pedido bom para o agente, em qualquer um desses casos:</p>
+<!--CODE prompt|Modelo de pedido de socorro-->
+Entre por SSH no servidor SEU_IP_AQUI (usuário ec2-user, chave gestorpro-deploy), vá para a pasta gestorpro e me mostre o estado dos containers e as últimas 40 linhas do log da API. Me explique o problema em uma frase antes de propor a correção. Não mostre o conteúdo do .env.
+<!--/CODE-->
+</div></section><div class="section-connector"><div class="line"></div></div>
+
+<section class="step-section lp-secao" id="liga-final"><div class="step-header"><div class="step-number sn-green">🔗</div><div><h2 class="step-title">Liga Pontos · tabuleiros completos</h2><p class="step-sub">Todas as peças de hoje, e as quatro pontes que faltam.</p></div></div><div class="card">
+<p>As pontes das paradas já estão construídas. As que faltam são sobre <strong>você</strong>: o que liga você ao agente, o agente ao projeto, você à esteira e você à conta que chega no cartão.</p>
+<h3>Tabuleiro 1 · A mudança da API</h3>
+<div class="lp-area" id="lp-final-1"></div>
+<h3>Tabuleiro 2 · A esteira e a vitrine</h3>
+<div class="lp-area" id="lp-final-2"></div>
+</div></section><div class="section-connector"><div class="line"></div></div>
+
+<section class="step-section" id="desmontar"><div class="step-header"><div class="step-number sn-green">12</div><div><h2 class="step-title">Entregar a sala</h2><p class="step-sub">Enquanto a sala existir, o relógio corre. Ninguém sai sem fazer esta seção.</p></div></div><div class="card">
+<p>Saber <strong>desligar</strong> faz parte do trabalho tanto quanto saber subir. Um servidor esquecido ligado custa perto de 20 dólares por mês. Desligar agora custa um clique, porque você montou tudo com uma planta.</p>
+<div class="warning"><strong>Vai apagar de verdade.</strong> O servidor, o banco e os dados cadastrados na nuvem deixam de existir. O código continua intacto no seu notebook e no GitHub: dá para subir tudo de novo, do zero, em dez minutos. Essa é a graça de ter a planta e a esteira.</div>
+<div class="exercise guided"><h3>👨‍🏫 Com o professor · todo mundo junto</h3><ol class="steps"><li>No console da AWS, confira a região (<strong>Norte da Virgínia</strong>) e abra o <strong>CloudFormation</strong>.</li><li>Selecione a stack <code>gestorpro</code> e clique em <strong>Delete</strong>. Confirme.</li><li>Espere o status <code>DELETE_IN_PROGRESS</code> terminar. A stack some da lista em cerca de um minuto.</li><li>Na busca do console, abra <strong>EC2</strong> → <strong>Instances</strong>. A instância <code>gestorpro-servidor</code> aparece como <mark><strong>Terminated</strong></mark>, ou nem aparece mais.</li></ol></div>
+<h3>Lista de saída</h3>
+<p>Marque conforme for fazendo. As marcações ficam salvas neste navegador.</p>
+<ul class="saida" id="saida"><li><label><input type="checkbox" data-s="stack"> Apaguei a stack <code>gestorpro</code> no CloudFormation.</label></li><li><label><input type="checkbox" data-s="ec2"> Conferi em EC2 → Instances: nenhuma instância rodando.</label></li><li><label><input type="checkbox" data-s="link"> Abri <code>http://SEU_IP_AQUI:8080/produtos</code> e ele <strong>não</strong> responde mais.</label></li><li><label><input type="checkbox" data-s="billing"> Amanhã vou abrir <strong>Billing and Cost Management</strong> e conferir o gasto do mês.</label></li></ul>
+<p class="lab-caption" id="saida-fala" role="status" aria-live="polite"></p>
+<h3>O que continua existindo</h3>
+<ul><li><strong>Os dois repositórios no GitHub</strong> e <strong>o site na Vercel</strong>: são gratuitos. O site continua abrindo, mas o login vai dar erro, porque a sala dos fundos foi entregue.</li><li><strong>O alarme de 5 dólares</strong>: deixe. Ele não custa nada e protege a conta.</li><li><strong>Os containers no seu notebook</strong>: para desligar, <code>docker compose down</code> na pasta da API.</li></ul>
+<details class="answer"><summary>🏠 Quero deixar o meu sistema no ar, de portfólio</summary><div><p>Pode. Só decida sabendo o preço: enquanto a stack existir, são cerca de <strong>17 a 20 dólares por mês</strong>. Se o servidor for desligado e ligado de novo, o IP muda, e você precisa atualizar o segredo <code>EC2_HOST</code> e o <code>vercel.json</code>. Para um portfólio, costuma valer mais gravar um vídeo curto do sistema funcionando hoje, e subir de novo quando precisar mostrar ao vivo.</p></div></details>
+<div class="checkpoint">✓ Antes de sair da sala: stack apagada e nenhuma instância rodando.</div>
+</div></section><div class="section-connector"><div class="line"></div></div>
+
+<section class="step-section" id="formatura"><div class="step-header"><div class="step-number sn-green">13</div><div><h2 class="step-title">O que você fez hoje</h2><p class="step-sub">Leia devagar. É bastante coisa.</p></div></div><div class="card">
+<div class="finish-banner"><span>GESTORPRO · NA INTERNET</span><h3>Você colocou um sistema completo no ar.</h3><p>Front, API, banco, login e deploy automático. E desligou tudo com um clique.</p></div>
+<div class="three-cards"><article><h4>📦 Empacotou</h4><p>A API virou uma imagem Docker que roda igual em qualquer máquina, com o banco ao lado e as senhas fora do código.</p></article><article><h4>🏢 Alugou e montou</h4><p>Um servidor na AWS, criado a partir de uma planta, com porteiro e chave. Sem clicar em “criar máquina”.</p></article><article><h4>🏭 Automatizou</h4><p>Um <code>git push</code> publica a API. Outro publica o front. Ninguém carrega caixa.</p></article></div>
+<p>E fez isso sem digitar um arquivo. O agente escreveu; <strong>você soube o que pedir, onde colar cada segredo e como provar que funcionou</strong>. Essa é a parte que continua sendo sua, com qualquer ferramenta.</p>
+<h3>O que ficou de fora, de propósito</h3>
+<p>A arquitetura de hoje é de verdade, e é a mais simples que funciona. Em um sistema com clientes pagando, alguns pedaços mudam:</p>
+<ul><li><strong>Endereço próprio com cadeado na API.</strong> Hoje a porta 8080 fica aberta e quem descobre o IP fala com a API sem passar pela vitrine (o crachá do Cap 14 continua barrando). Com um domínio, a API ganha HTTPS também.</li><li><strong>Banco como serviço.</strong> Hoje o banco mora na mesma máquina: se ela morrer, os dados vão junto. Em produção, o banco costuma ir para um serviço gerenciado, com cópia de segurança automática.</li><li><strong>Mais de uma máquina.</strong> Hoje, durante o deploy, a API fica alguns segundos fora do ar. Sistemas grandes usam várias máquinas e trocam uma de cada vez.</li></ul>
+<p>Nenhum desses itens muda o que você aprendeu. São as mesmas peças, com mais cuidado em volta.</p>
+<div class="download-box"><h3>👀 Material de conferência</h3><p>Os arquivos de deploy de uma execução real dos prompts. Use para comparar com o que o seu agente escreveu, ou como resgate.</p><a class="action" href="apoio/arquivos-de-deploy.zip">Baixar arquivos de deploy ↧</a><a class="action secondary" href="apoio/infra.yaml" download>Só a planta (infra.yaml) ↧</a></div>
+<p class="transfer">O sistema que começou com uma tag HTML no Cap 1 terminou com login, banco e endereço na internet. Parabéns pela mudança.</p>
+<div class="chapter-route"><a class="action secondary" href="../14-spring-security-jwt/">← Cap 14 · Segurança e JWT</a><a class="action" href="../../index.html">Voltar ao mapa do curso →</a></div>
+<details class="answer"><summary>📚 Referências usadas nesta página</summary><div><ul><li><a href="https://docs.docker.com/compose/">Docker Compose</a></li><li><a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html">AWS CloudFormation</a></li><li><a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security-groups.html">Security groups do EC2</a></li><li><a href="https://docs.github.com/actions">GitHub Actions</a> e <a href="https://docs.github.com/actions/security-guides/using-secrets-in-github-actions">segredos</a></li><li><a href="https://vercel.com/docs/rewrites">Rewrites na Vercel</a></li></ul></div></details>
+</div></section></main><footer><p>Programa AI · Prof. Kelson Almeida · Capítulo 15</p><p>Entenda. Peça. Confira. Desligue.</p></footer><script src="../../shared/scripts.js" defer></script><script src="../../shared/liga-pontos-local.js" defer></script><script src="../../shared/liga-pontos.js" defer></script><script src="./liga15.js" defer></script><script src="./cap15.js" defer></script></body></html>

@@ -1,0 +1,56 @@
+{
+  "C01": [
+    {
+      "role": "BETO",
+      "text": "Na minha máquina funciona!"
+    }
+  ],
+  "C02": [
+    {
+      "role": "LIA",
+      "text": "E na máquina dos outros, Beto? Falta o Java, falta a versão certa..."
+    }
+  ],
+  "C03": [
+    {
+      "role": "LLM",
+      "text": "Por isso existe a caixa de mudança. Dentro vão a API e o Java que ela precisa."
+    }
+  ],
+  "C04": [
+    {
+      "role": "LLM",
+      "text": "O Dockerfile é a lista do que vai na caixa. Lacrou? Ela abre igual em qualquer lugar."
+    }
+  ],
+  "C05": [
+    {
+      "role": "LLM",
+      "text": "Essa é a imagem Docker: a caixa lacrada."
+    }
+  ],
+  "C06": [
+    {
+      "role": "LLM",
+      "text": "Na sala alugada, o compouse diz quem mora junto: a API e o Postgres."
+    }
+  ],
+  "C07": [
+    {
+      "role": "LIA",
+      "text": "E o volume é o armário. Trocou a caixa da API? O armário com os dados fica."
+    }
+  ],
+  "C08": [
+    {
+      "role": "LLM",
+      "text": "Esse é o compouse: quem mora junto na sala."
+    }
+  ],
+  "C09": [
+    {
+      "role": "BETO",
+      "text": "Agora funciona em qualquer máquina. Anotado, professor Kelson!"
+    }
+  ]
+}
