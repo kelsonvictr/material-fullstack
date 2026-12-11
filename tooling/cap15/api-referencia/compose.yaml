@@ -3,13 +3,13 @@ services:
     image: postgres:17
     restart: unless-stopped
     environment:
-      POSTGRES_DB: gestorpro
+      POSTGRES_DB: gestorpro_deploy
       POSTGRES_USER: gestorpro
       POSTGRES_PASSWORD: ${DB_PASSWORD}
     volumes:
       - dados-postgres:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U gestorpro -d gestorpro"]
+      test: ["CMD-SHELL", "pg_isready -U gestorpro -d gestorpro_deploy"]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -24,7 +24,7 @@ services:
       db:
         condition: service_healthy
     environment:
-      DB_URL: jdbc:postgresql://db:5432/gestorpro
+      DB_URL: jdbc:postgresql://db:5432/gestorpro_deploy
       DB_USER: gestorpro
       DB_PASSWORD: ${DB_PASSWORD}
       JWT_SECRET: ${JWT_SECRET}

@@ -1,6 +1,6 @@
 # GestorPRO API · regras da casa
 
-API REST do GestorPRO, um sistema de gestão com fornecedores, produtos e clientes.
+API REST do GestorPRO, um sistema de gestão com fornecedores e produtos.
 Projeto de curso: o código precisa ser simples de ler por quem está aprendendo.
 
 ## Stack (versões exatas, não troque)
@@ -21,7 +21,7 @@ Exemplos antigos da internet não compilam aqui.
 
 ## Como o código é escrito aqui
 
-- Use `ClienteController`, `ClienteService`, `Cliente` e os DTOs de Cliente como modelo de estilo.
+- Use `ProdutoController`, `ProdutoService`, `Produto` e os DTOs de Produto como modelo de estilo.
 - Controller recebe e devolve **DTO**, nunca a entidade. Não tem regra de negócio.
 - DTO é `record`, com sufixo `RequestDTO` ou `ResponseDTO`. Validação com Bean Validation e
   mensagens em português. O Controller usa `@RequestBody @Valid`.

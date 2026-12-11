@@ -144,6 +144,9 @@ def build_apoio():
     (apoio / 'arquivos-de-deploy.zip').write_bytes(buffer.getvalue())
     if (REF / 'infra.yaml').exists():
         shutil.copyfile(REF / 'infra.yaml', apoio / 'infra.yaml')
+    colecao = CAP / 'insomnia' / 'gestorpro-insomnia.json'
+    if colecao.exists():
+        shutil.copyfile(colecao, apoio / 'gestorpro-insomnia.json')
 
 
 if __name__ == '__main__':

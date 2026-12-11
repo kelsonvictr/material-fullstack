@@ -97,3 +97,18 @@ caracteres (duas falas regeradas: "git push" passou a ser escrito "guit push" pa
 
 **Não conferido:** ninguém assistiu com som do começo ao fim (pronúncia verificada só por transcrição; vale ouvir
 "Lacrou!", "Vercel" e "compouse"). O principal ficou em -23 dB, cerca de 2 dB abaixo das vinhetas.
+
+## API base da turma — 2026-12-11 (pedido do professor)
+
+Para a sala inteira partir do mesmo back-end, a seção 04 começa com um **`git clone`** (preferido a um prompt de
+construção): repositório público `kelsonvictr/gestorpro-api-turma06`, clonado na pasta `gestorpro-api`. Cópia de
+trabalho em `~/Documents/workspace/curso-fullstack/turma06/gestorpro-api-turma06`; a fonte no material continua em
+`tooling/cap15/api-inicial/` (**mudou a API? atualize os dois**).
+
+- **Banco `gestorpro_deploy`**, criado pelo aluno no DBeaver: nome diferente de propósito, para não tocar no banco
+  das aulas anteriores. O mesmo nome vale no compose (Prompt 1). Usuário `gestorpro` / senha local inalterados.
+- **Collection do Insomnia** (`tooling/cap15/insomnia/gestorpro-insomnia.json` → `apoio/` e pasta `insomnia/` do
+  repositório): 11 requisições numeradas, ambientes **Local** e **Nuvem (troque o IP)**, token encadeado a partir
+  do login. Conferido: clone anônimo, API de pé num Postgres temporário e as 11 requisições com o status esperado
+  (por script). **Não conferido: a importação e o encadeamento do token dentro do Insomnia de verdade.**
+- Prompt 2 passou a mandar remover o `origin` do clone. `AGENTS.md` da base agora cita Produto, não Cliente.

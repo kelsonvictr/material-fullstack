@@ -1,0 +1,275 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-12-11T00:00:00.000Z",
+  "__export_source": "insomnia.desktop.app:v10",
+  "resources": [
+    {
+      "_id": "wrk_gestorpro_t06",
+      "_type": "workspace",
+      "parentId": null,
+      "name": "GestorPRO · Turma 06",
+      "description": "API do GestorPRO: login com JWT, fornecedores e produtos. Rode as requisições na ordem dos números.",
+      "scope": "collection"
+    },
+    {
+      "_id": "env_gestorpro_base",
+      "_type": "environment",
+      "parentId": "wrk_gestorpro_t06",
+      "name": "Base Environment",
+      "data": {
+        "token": "{% response 'body', 'req_gp_login', 'b64::JC50b2tlbg==::46b', 'no-history', 60 %}"
+      }
+    },
+    {
+      "_id": "env_gestorpro_local",
+      "_type": "environment",
+      "parentId": "env_gestorpro_base",
+      "name": "Local (meu computador)",
+      "color": "#22c55e",
+      "metaSortKey": 1,
+      "data": {
+        "base_url": "http://localhost:8080"
+      }
+    },
+    {
+      "_id": "env_gestorpro_nuvem",
+      "_type": "environment",
+      "parentId": "env_gestorpro_base",
+      "name": "Nuvem (troque o IP)",
+      "color": "#f59e0b",
+      "metaSortKey": 2,
+      "data": {
+        "base_url": "http://COLE_O_IP_AQUI:8080"
+      }
+    },
+    {
+      "_id": "fld_gp_1",
+      "_type": "request_group",
+      "parentId": "wrk_gestorpro_t06",
+      "name": "1 · Conta e login",
+      "metaSortKey": 1
+    },
+    {
+      "_id": "fld_gp_2",
+      "_type": "request_group",
+      "parentId": "wrk_gestorpro_t06",
+      "name": "2 · Fornecedores",
+      "metaSortKey": 2
+    },
+    {
+      "_id": "fld_gp_3",
+      "_type": "request_group",
+      "parentId": "wrk_gestorpro_t06",
+      "name": "3 · Produtos",
+      "metaSortKey": 3
+    },
+    {
+      "_id": "req_gp_semtoken",
+      "_type": "request",
+      "parentId": "fld_gp_1",
+      "name": "1.0 Sem token (espera 401)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/produtos",
+      "metaSortKey": 1,
+      "description": "A prova de que a API está no ar e trancada.",
+      "headers": [],
+      "authentication": {},
+      "body": {}
+    },
+    {
+      "_id": "req_gp_registrar",
+      "_type": "request",
+      "parentId": "fld_gp_1",
+      "name": "1.1 Criar conta (201)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/auth/registrar",
+      "metaSortKey": 2,
+      "description": "Na segunda vez responde 409: o e-mail já existe.",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Marina\",\n  \"email\": \"marina@gestorpro.com\",\n  \"senha\": \"marina123\"\n}"
+      }
+    },
+    {
+      "_id": "req_gp_login",
+      "_type": "request",
+      "parentId": "fld_gp_1",
+      "name": "1.2 Entrar (200 + token)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/auth/login",
+      "metaSortKey": 3,
+      "description": "O token desta resposta é usado sozinho pelas outras requisições.",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"email\": \"marina@gestorpro.com\",\n  \"senha\": \"marina123\"\n}"
+      }
+    },
+    {
+      "_id": "req_gp_eu",
+      "_type": "request",
+      "parentId": "fld_gp_1",
+      "name": "1.3 Quem sou eu (200)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/auth/eu",
+      "metaSortKey": 4,
+      "description": "",
+      "headers": [],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      },
+      "body": {}
+    },
+    {
+      "_id": "req_gp_forn_criar",
+      "_type": "request",
+      "parentId": "fld_gp_2",
+      "name": "2.1 Criar fornecedor (201)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/fornecedores",
+      "metaSortKey": 1,
+      "description": "",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      },
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Distribuidora Nordeste\",\n  \"cnpj\": \"12.345.678/0001-90\",\n  \"categoria\": \"Bebidas\",\n  \"telefone\": \"(83) 99999-0000\"\n}"
+      }
+    },
+    {
+      "_id": "req_gp_forn_listar",
+      "_type": "request",
+      "parentId": "fld_gp_2",
+      "name": "2.2 Listar fornecedores (200)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/fornecedores",
+      "metaSortKey": 2,
+      "description": "",
+      "headers": [],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      },
+      "body": {}
+    },
+    {
+      "_id": "req_gp_forn_buscar",
+      "_type": "request",
+      "parentId": "fld_gp_2",
+      "name": "2.3 Buscar fornecedor 1 (200)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/fornecedores/1",
+      "metaSortKey": 3,
+      "description": "",
+      "headers": [],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      },
+      "body": {}
+    },
+    {
+      "_id": "req_gp_prod_criar",
+      "_type": "request",
+      "parentId": "fld_gp_3",
+      "name": "3.1 Criar produto (201)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/produtos",
+      "metaSortKey": 1,
+      "description": "Precisa do fornecedor 1 criado antes.",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      },
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Água mineral 500 ml\",\n  \"preco\": 2.5,\n  \"estoque\": 120,\n  \"categoria\": \"Bebidas\",\n  \"fornecedorId\": 1\n}"
+      }
+    },
+    {
+      "_id": "req_gp_prod_listar",
+      "_type": "request",
+      "parentId": "fld_gp_3",
+      "name": "3.2 Listar produtos (200)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/produtos",
+      "metaSortKey": 2,
+      "description": "",
+      "headers": [],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      },
+      "body": {}
+    },
+    {
+      "_id": "req_gp_prod_buscar",
+      "_type": "request",
+      "parentId": "fld_gp_3",
+      "name": "3.3 Buscar produto 1 (200)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/produtos/1",
+      "metaSortKey": 3,
+      "description": "",
+      "headers": [],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      },
+      "body": {}
+    },
+    {
+      "_id": "req_gp_prod_invalido",
+      "_type": "request",
+      "parentId": "fld_gp_3",
+      "name": "3.4 Produto inválido (espera 400)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/produtos",
+      "metaSortKey": 4,
+      "description": "A validação do Cap 13 respondendo.",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      },
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"\",\n  \"preco\": -1,\n  \"estoque\": 5,\n  \"fornecedorId\": 1\n}"
+      }
+    }
+  ]
+}
