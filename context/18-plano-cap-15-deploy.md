@@ -195,3 +195,5 @@ celular (barra embaixo, lista em cartões). Sem biblioteca nova. O Prompt 6 pass
 aparência em detalhe, porque o resultado de cada aluno depende do agente dele. Conferido no navegador com a API
 de referência no Docker (desktop e 375 px, cadastro de produto). Não conferido: o que o agente de um aluno gera
 com o prompt novo.
+
+**Plano B do front (12/12):** repositório público `kelsonvictr/gestorpro-web-turma06` (cópia de `tooling/cap15/web-referencia/`; cópia de trabalho em `~/Documents/workspace/curso-fullstack/turma06/gestorpro-web-turma06`). Bloco recolhido na seção 09. Mudou o front de referência? Atualize os dois.
