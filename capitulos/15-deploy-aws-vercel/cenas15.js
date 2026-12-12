@@ -14,10 +14,9 @@
     ],
     2: [
       { v: 'conferindo', t: 'Antes de tudo, confere que nenhuma senha vai subir.', add: [['🚫', '.env fora do Git', 'ok']] },
-      { v: 'ajustando', t: 'Desliga o projeto do repositório do professor: o novo vai ser seu.', add: [['✂️', 'origin antigo removido']] },
+      { v: 'ajustando', t: 'Desliga o projeto do repositório do professor e liga no seu, que você criou no site.', add: [['🔒', 'gestorpro-api (seu, privado)']] },
       { v: 'guardando', t: 'Faz um commit com o que mudou.', add: [['💾', 'commit']] },
-      { v: 'criando', t: 'Cria um repositório privado na sua conta do GitHub.', add: [['🔒', 'gestorpro-api (privado)']] },
-      { v: 'enviando', t: 'Envia o código para a branch main e mostra o endereço.', add: [['⬆️', 'push na main', 'ok']] }
+      { v: 'enviando', t: 'Envia o código para a branch main do seu repositório.', add: [['⬆️', 'push na main', 'ok']] }
     ],
     3: [
       { v: 'escrevendo', t: 'Escreve a planta da sala: o arquivo infra.yaml.', add: [['📐', 'infra.yaml']] },
@@ -38,9 +37,9 @@
     5: [
       { v: 'conferindo', t: 'Confere o que falta enviar: a planta e a esteira.', add: [['📐', 'infra.yaml'], ['🏭', 'deploy.yml']] },
       { v: 'enviando', t: 'Faz o commit e o push na main. É o push que liga a esteira.', add: [['⬆️', 'push na main']] },
-      { v: 'acompanhando', t: 'A esteira monta a sala na AWS: o servidor nasce sem ninguém clicar.', add: [['🏗️', 'sala montada na AWS']] },
-      { v: 'acompanhando', t: 'Depois leva a caixa e liga. Se algo falhar, ele lê o log e explica a causa.', add: [['🚚', 'caixa entregue']] },
-      { v: 'conferindo', t: 'Esteira verde. Ele mostra o IP do servidor, que responde 401: a API está no ar.', add: [['🟢', 'esteira verde', 'ok'], ['✅', '401 no IP da nuvem', 'ok']] }
+      { v: 'esperando', t: 'O trabalho dele termina aqui. Agora é a esteira que trabalha, e você assiste na aba Actions.', add: [['👀', 'sua vez: aba Actions']] },
+      { v: 'esperando', t: 'A esteira monta a sala na AWS, leva a caixa e liga. O servidor nasce sem ninguém clicar.', add: [['🏗️', 'sala montada na AWS'], ['🚚', 'caixa entregue']] },
+      { v: 'esperando', t: 'Esteira verde: o IP do servidor aparece no resumo e responde 401. A API está no ar.', add: [['🟢', 'esteira verde', 'ok'], ['✅', '401 no IP da nuvem', 'ok']] }
     ],
     6: [
       { v: 'lendo', t: 'Lê os controllers e os DTOs da API. As rotas e os campos saem de lá.', add: [['📄', 'controllers'], ['📄', 'DTOs']] },
@@ -53,7 +52,7 @@
     7: [
       { v: 'ajustando', t: 'Troca o espaço reservado do vercel.json pelo IP do seu servidor.', add: [['🧩', 'vercel.json com o seu IP']] },
       { v: 'mostrando', t: 'Mostra a linha alterada para você conferir: http, IP e porta 8080.', add: [['👀', 'linha conferida', 'ok']] },
-      { v: 'criando', t: 'Cria o repositório privado do front no seu GitHub.', add: [['🔒', 'gestorpro-web (privado)']] },
+      { v: 'ajustando', t: 'Liga a pasta do front ao repositório que você criou no site.', add: [['🔒', 'gestorpro-web (seu, privado)']] },
       { v: 'enviando', t: 'Envia o front para a main, sem node_modules e sem senha.', add: [['⬆️', 'push na main', 'ok']] },
       { v: 'esperando', t: 'Daqui em diante é com você: importar o repositório na Vercel.', add: [['🙋', 'sua vez: Vercel']] }
     ]

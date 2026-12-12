@@ -197,3 +197,9 @@ de referência no Docker (desktop e 375 px, cadastro de produto). Não conferido
 com o prompt novo.
 
 **Plano B do front (12/12):** repositório público `kelsonvictr/gestorpro-web-turma06` (cópia de `tooling/cap15/web-referencia/`; cópia de trabalho em `~/Documents/workspace/curso-fullstack/turma06/gestorpro-web-turma06`). Bloco recolhido na seção 09. Mudou o front de referência? Atualize os dois.
+
+## Repositórios criados pelo site — 2026-12-12 (decisão do professor)
+
+Nada no caminho da aula depende do `gh`. O aluno cria os repositórios `gestorpro-api` e `gestorpro-web` em
+github.com/new (privado, vazio), copia o endereço e troca `COLE_AQUI_O_ENDERECO_DO_REPOSITORIO` nos Prompts 2 e 7.
+O Prompt 5 só faz o push: o aluno assiste a esteira na aba Actions e lê o IP em Summary.
