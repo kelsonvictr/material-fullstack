@@ -112,3 +112,12 @@ trabalho em `~/Documents/workspace/curso-fullstack/turma06/gestorpro-api-turma06
   do login. Conferido: clone anônimo, API de pé num Postgres temporário e as 11 requisições com o status esperado
   (por script). **Não conferido: a importação e o encadeamento do token dentro do Insomnia de verdade.**
 - Prompt 2 passou a mandar remover o `origin` do clone. `AGENTS.md` da base agora cita Produto, não Cliente.
+
+## Cenas mudas abaixo dos prompts — 2026-12-12 (pedido do professor)
+
+Abaixo de cada um dos 7 prompts há uma animação **sem som, com autoplay e em repetição** (`.cena-prompt`,
+`capitulos/15-deploy-aws-vercel/cenas15.js` + bloco no fim de `cap15.css`): um mascote laranja em pixel, peças
+que aparecem (arquivos, repositório, chave, esteira) e uma legenda por passo dizendo o que o agente faz.
+Dados em `CENAS` no topo do `cenas15.js` (**mudou o prompt? atualize a cena**). O build insere o `div` depois de
+cada `<!--PROMPT n-->`. Só roda quando está na tela, tem botão Pausar, e com movimento reduzido vira lista parada.
+Exceção consciente à regra "sem autoplay" dos vídeos: aqui não há som e o pedido foi explícito.

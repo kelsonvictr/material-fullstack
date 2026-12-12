@@ -115,7 +115,7 @@ def build_html():
         lang, titulo, src = m.group(1), m.group(2), m.group(3).strip('\n')
         return b13.bloco(titulo, BADGES[lang], colorir(lang, src))
     page = re.sub(r'<!--CODE (\w+)\|([^>]*?)-->\n?(.*?)<!--/CODE-->', code_sub, page, flags=re.S)
-    page = re.sub(r'<!--PROMPT (\d+)-->', lambda m: prompt_block(int(m.group(1))), page)
+    page = re.sub(r'<!--PROMPT (\d+)-->', lambda m: prompt_block(int(m.group(1))) + f'<div class="cena-prompt" data-cena="{m.group(1)}"></div>', page)
     page = re.sub(r'<!--REF ([\w/.\-]+)(?:\|(\d+-\d+))?-->', lambda m: ref_block(REF, m.group(1), m.group(2)), page)
     page = re.sub(r'<!--REFWEB ([\w/.\-]+)-->', lambda m: ref_block(WEB, m.group(1)), page)
     page = re.sub(r'<!--VIDEO (\w+)-->', lambda m: video(m, gerar), page)

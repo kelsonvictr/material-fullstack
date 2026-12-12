@@ -149,7 +149,7 @@ Altere:
 
 Regras: <mark>nenhuma senha em arquivo que vai para o Git.</mark> Não altere nenhuma classe Java.
 
-Pronto quando: com um `.env` local criado por você (senha qualquer e `JWT_SECRET` com 40 caracteres ou mais), `docker compose up -d --build` sobe os dois containers e <mark>`curl -i http://localhost:8080/produtos` responde 401.</mark></code></pre></div>
+Pronto quando: com um `.env` local criado por você (senha qualquer e `JWT_SECRET` com 40 caracteres ou mais), `docker compose up -d --build` sobe os dois containers e <mark>`curl -i http://localhost:8080/produtos` responde 401.</mark></code></pre></div><div class="cena-prompt" data-cena="1"></div>
 <p>O primeiro build demora de dois a cinco minutos, porque o Docker baixa o Java e as dependências do projeto. Enquanto o agente trabalha, leia o que ele está escrevendo.</p>
 <h3>O que o agente escreveu</h3>
 <p>Seu arquivo pode ter pequenas diferenças. O importante é reconhecer as peças.</p>
@@ -240,7 +240,7 @@ api-db-1    postgres:17     db        Up 13 seconds (healthy)   5432/tcp</code><
 - Se o `gh` estiver instalado e logado (confira com `gh auth status`), crie o repositório com ele. Se não, pare e me peça o endereço de um repositório vazio, que eu crio pelo site. Se o repositório já existir, pare e me pergunte.
 - Não precisa compilar nem subir a aplicação neste pedido.
 
-Pronto quando: `git status` está limpo e o endereço do repositório está na tela.</code></pre></div>
+Pronto quando: `git status` está limpo e o endereço do repositório está na tela.</code></pre></div><div class="cena-prompt" data-cena="2"></div>
 <div class="tip"><strong>Se o agente pedir um endereço de repositório:</strong> entre em <a href="https://github.com/new" target="_blank" rel="noopener">github.com/new</a>, dê o nome <code>gestorpro-api</code>, marque <strong>Private</strong>, não marque mais nada e clique em <strong>Create repository</strong>. Copie o endereço que aparece e cole para o agente.</div>
 <h3>A prova</h3>
 <ol class="steps"><li>Abra o repositório no navegador. Os arquivos <code>Dockerfile</code> e <code>compose.yaml</code> estão lá.</li><li>Procure o arquivo <code>.env</code>. <mark>Ele <strong>não</strong> pode estar na lista.</mark> O <code>.env.example</code>, sim.</li></ol>
@@ -263,7 +263,7 @@ Depois, gere na minha máquina um par de chaves SSH só para este projeto (arqui
 
 Regras: nada de IAM, Elastic IP, banco RDS ou load balancer. Comente cada bloco do YAML com uma linha em português. <mark>Não rode nenhum comando da AWS: quem cria a stack sou eu, pelo console.</mark>
 
-Pronto quando: o arquivo existe, cada recurso tem um comentário e a chave pública está na tela.</code></pre></div>
+Pronto quando: o arquivo existe, cada recurso tem um comentário e a chave pública está na tela.</code></pre></div><div class="cena-prompt" data-cena="3"></div>
 <h3>A chave tem duas metades</h3>
 <div class="arrow-compare"><div><small>METADE PÚBLICA</small><code>gestorpro-deploy.pub</code><span>Vai para a AWS. É a <strong>fechadura</strong>. Pode mostrar para qualquer um.</span></div><div><small>METADE PRIVADA</small><code>gestorpro-deploy</code><span>Fica com você. É a <strong>chave</strong>. Quem tem esse arquivo entra na sala.</span></div></div>
 <p>O agente mostrou na tela uma linha que começa com <code>ssh-ed25519</code>. Essa é a metade pública. <mark>Copie essa linha inteira</mark>: você vai colar no próximo passo.</p>
@@ -386,7 +386,7 @@ Regras: <mark>nenhum segredo escrito no arquivo.</mark> Na primeira conexão, ac
 
 Depois, gere para mim uma senha de banco e um `JWT_SECRET` aleatórios (40 caracteres ou mais, só letras e números) e monte uma lista: nome do segredo, o que colar nele. Para a chave privada, diga só o caminho do arquivo. Não grave esses valores em nenhum arquivo do projeto.
 
-Pronto quando: o arquivo existe e você me explicou cada passo dele em uma frase.</code></pre></div>
+Pronto quando: o arquivo existe e você me explicou cada passo dele em uma frase.</code></pre></div><div class="cena-prompt" data-cena="4"></div>
 <details class="answer"><summary>🏭 Ver uma esteira de exemplo (deploy.yml)</summary><div><div class="code-block"><div class="code-header"><span class="filename">.github/workflows/deploy.yml</span><span class="lang-badge">YAML</span><button type="button" class="copy-code" aria-label="Copiar .github/workflows/deploy.yml">Copiar</button></div><pre data-ref=".github/workflows/deploy.yml"><code>name: Deploy na EC2
 
 <span class="cm"># Roda a cada push na main e também pelo botão "Run workflow"</span>
@@ -479,7 +479,7 @@ jobs:
 
 Depois acompanhe a execução da esteira (com `gh run watch`, se o `gh` estiver disponível) e me avise quando terminar. Se falhar, leia o log do passo que quebrou, me explique a causa em uma frase e proponha a correção antes de mexer.
 
-Pronto quando: <mark>a esteira terminou verde e `http://SEU_IP_AQUI:8080/produtos` responde 401.</mark></code></pre></div>
+Pronto quando: <mark>a esteira terminou verde e `http://SEU_IP_AQUI:8080/produtos` responde 401.</mark></code></pre></div><div class="cena-prompt" data-cena="5"></div>
 <h3>Assista à esteira trabalhando</h3>
 <p>Abra o repositório no navegador e clique na aba <strong>Actions</strong>. Tem uma execução com uma bolinha amarela girando. Clique nela e depois no nome do job: dá para ver cada passo acontecendo ao vivo. O primeiro deploy leva de três a cinco minutos.</p>
 <p><strong>O que esperar:</strong> a bolinha vira um <mark>✓ verde</mark>.</p>
@@ -535,7 +535,7 @@ Como o front fala com a API:
 
 Aparência: menu lateral escuro `#0f172a`, fundo `#f8fafc`, um único azul `#2563eb` para botões e links, fonte Inter (Google Fonts), cantos de 8 px. Erros aparecem em vermelho: a mensagem que a API devolver ou, quando ela não mandar texto, uma frase sua conforme o status (401, 404, 409). Proibido: gradiente, roxo, sombra pesada e emoji como ícone.
 
-Pronto quando: `npm run build` termina sem erro e, com a API local no ar, eu consigo criar conta, entrar, cadastrar um fornecedor e um produto.</code></pre></div>
+Pronto quando: `npm run build` termina sem erro e, com a API local no ar, eu consigo criar conta, entrar, cadastrar um fornecedor e um produto.</code></pre></div><div class="cena-prompt" data-cena="6"></div>
 <h3>Por que tudo começa com <code>/api</code>?</h3>
 <p>Esse detalhe do prompt resolve um problema que aparece na próxima seção. Por enquanto, guarde a ideia: o front nunca escreve o endereço da API. Ele sempre pede para <mark><code>/api/alguma-coisa</code></mark>, e alguém no meio do caminho repassa para o lugar certo.</p>
 <div class="table-scroll"><table><caption>Quem repassa o /api em cada lugar</caption><thead><tr><th>Onde o front está</th><th>Quem repassa</th><th>Para onde</th></tr></thead><tbody><tr><td>Na sua máquina</td><td>O Vite (<code>vite.config.js</code>)</td><td><code>http://localhost:8080</code></td></tr><tr><td>Na internet</td><td>A Vercel (<code>vercel.json</code>)</td><td><code>http://SEU_IP_AQUI:8080</code></td></tr></tbody></table></div>
@@ -567,7 +567,7 @@ Me mostre a linha alterada. Ela tem que ficar com `http://` (sem o "s"), o IP, `
 
 Depois coloque a pasta `gestorpro-web` no GitHub, num repositório privado chamado `gestorpro-web`, na branch `main`, do mesmo jeito que fizemos com a API (sem `node_modules` e sem nenhum arquivo de senha).
 
-Pronto quando: o endereço do repositório está na tela.</code></pre></div>
+Pronto quando: o endereço do repositório está na tela.</code></pre></div><div class="cena-prompt" data-cena="7"></div>
 <div class="warning ip-aviso" id="ip-aviso" hidden><strong>O prompt acima ainda está com <code>SEU_IP_AQUI</code>.</strong> Volte à <a href="#planta">seção 06</a> e guarde o IP do servidor na página, ou troque à mão depois de colar.</div>
 <div class="exercise guided"><h3>👨‍🏫 Com o professor · publicar na Vercel</h3><ol class="steps"><li>Entre em <a href="https://vercel.com/new" target="_blank" rel="noopener">vercel.com/new</a> com a sua conta do GitHub.</li><li>Na lista <strong>Import Git Repository</strong>, ache <code>gestorpro-web</code> e clique em <strong>Import</strong>. Se ele não aparecer, clique em <strong>Adjust GitHub App Permissions</strong> e libere o repositório.</li><li>A Vercel reconhece o Vite sozinha. Não mude nada e clique em <strong>Deploy</strong>.</li><li>Espere cerca de um minuto. Quando aparecer a tela de parabéns, clique na imagem do site para abrir.</li></ol></div>
 <h3>A prova final</h3>
@@ -629,4 +629,4 @@ Pronto quando: o endereço do repositório está na tela.</code></pre></div>
 <p class="transfer">O sistema que começou com uma tag HTML no Cap 1 terminou com login, banco e endereço na internet. Parabéns pela mudança.</p>
 <div class="chapter-route"><a class="action secondary" href="../14-spring-security-jwt/">← Cap 14 · Segurança e JWT</a><a class="action" href="../../index.html">Voltar ao mapa do curso →</a></div>
 <details class="answer"><summary>📚 Referências usadas nesta página</summary><div><ul><li><a href="https://docs.docker.com/compose/">Docker Compose</a></li><li><a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html">AWS CloudFormation</a></li><li><a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security-groups.html">Security groups do EC2</a></li><li><a href="https://docs.github.com/actions">GitHub Actions</a> e <a href="https://docs.github.com/actions/security-guides/using-secrets-in-github-actions">segredos</a></li><li><a href="https://vercel.com/docs/rewrites">Rewrites na Vercel</a></li></ul></div></details>
-</div></section></main><footer><p>Programa AI · Prof. Kelson Almeida · Capítulo 15</p><p>Entenda. Peça. Confira. Desligue.</p></footer><script src="../../shared/scripts.js" defer></script><script src="../../shared/liga-pontos-local.js" defer></script><script src="../../shared/liga-pontos.js" defer></script><script src="./liga15.js" defer></script><script src="./cap15.js" defer></script></body></html>
+</div></section></main><footer><p>Programa AI · Prof. Kelson Almeida · Capítulo 15</p><p>Entenda. Peça. Confira. Desligue.</p></footer><script src="../../shared/scripts.js" defer></script><script src="../../shared/liga-pontos-local.js" defer></script><script src="../../shared/liga-pontos.js" defer></script><script src="./liga15.js" defer></script><script src="./cenas15.js" defer></script><script src="./cap15.js" defer></script></body></html>

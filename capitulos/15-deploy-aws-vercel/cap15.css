@@ -288,3 +288,40 @@ kbd{font-family:'JetBrains Mono',monospace;font-size:.8rem;background:#23263a;bo
 .saida li:has(input:checked){border-color:#4f8a53;background:#14201a}
 @media(max-width:650px){.cap15 .chapter-route.rota-3{grid-template-columns:1fr}}
 .cap15 #ip-fala,.cap15 #saida-fala{min-height:0}
+
+/* ===== Cenas mudas abaixo dos prompts (cenas15.js) ===== */
+.cena-prompt{margin:14px 0 22px;border:1px solid rgba(217,119,87,.35);border-radius:14px;background:rgba(217,119,87,.06);padding:14px 16px 12px}
+.cena-topo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:.9rem;color:#f0b9a4;margin-bottom:10px}
+.cena-nota{font-weight:500;font-size:.75rem;color:var(--text-dim);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:2px 9px}
+.cena-pausa{margin-left:auto;font:inherit;font-size:.78rem;font-weight:600;color:var(--text);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:8px;padding:5px 12px;cursor:pointer}
+.cena-pausa:hover{background:rgba(255,255,255,.13)}
+.cena-pausa:focus-visible{outline:2px solid #f0b9a4;outline-offset:2px}
+.cena-palco{display:grid;grid-template-columns:108px 1fr;gap:14px;align-items:center;min-height:132px}
+.cena-lado{display:flex;flex-direction:column;align-items:center;gap:8px}
+.cena-bicho{width:84px;height:auto;display:block}
+.cena-verbo{font-family:'JetBrains Mono',monospace;font-size:.74rem;color:#f0b9a4;min-height:1.2em;text-align:center}
+.cena-mesa{display:flex;flex-wrap:wrap;gap:8px;align-content:center;min-height:132px;padding:10px;border-radius:10px;background:rgba(0,0,0,.22);border:1px dashed rgba(255,255,255,.12)}
+.cena-peca{display:inline-flex;align-items:center;gap:7px;font-size:.84rem;font-weight:600;color:var(--text);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:9px;padding:6px 11px}
+.cena-peca b{font-weight:400;font-size:1rem}
+.cena-peca.ok{border-color:rgba(6,214,160,.6);background:rgba(6,214,160,.12);color:#b9f5e3}
+.cena-legenda{margin:12px 0 8px;font-size:1rem;font-weight:600;line-height:1.5;min-height:3em;color:var(--text)}
+.cena-pontos{display:flex;gap:6px}
+.cena-pontos i{width:22px;height:4px;border-radius:2px;background:rgba(255,255,255,.14)}
+.cena-pontos i.feito{background:rgba(217,119,87,.55)}
+.cena-pontos i.agora{background:#d97757}
+.cena-lista{margin:8px 0 0 20px;font-size:.92rem;line-height:1.6}
+.cena-lista.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cena-prompt.parada .cena-legenda,.cena-prompt.parada .cena-pontos{display:none}
+.cena-prompt:not(.parada) .cena-peca{opacity:0;animation:cena-pop .45s cubic-bezier(.2,.9,.3,1.3) forwards}
+.cena-prompt .cena-legenda.entra{animation:cena-sobe .4s ease-out}
+.cena-prompt.rodando .cena-bicho{animation:cena-pulo .7s ease-in-out infinite}
+.cena-prompt.rodando .cena-pes.a{animation:cena-pe .35s steps(1) infinite}
+.cena-prompt.rodando .cena-pes.b{animation:cena-pe .35s steps(1) infinite .175s}
+.cena-prompt.rodando .cena-braco.e{animation:cena-braco .5s steps(1) infinite}
+.cena-prompt.rodando .cena-braco.d{animation:cena-braco .5s steps(1) infinite .25s}
+@keyframes cena-pop{from{opacity:0;transform:translateY(8px) scale(.85)}to{opacity:1;transform:none}}
+@keyframes cena-sobe{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes cena-pulo{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes cena-pe{0%,49%{transform:translateY(0)}50%,100%{transform:translateY(-1px)}}
+@keyframes cena-braco{0%,49%{transform:translateY(0)}50%,100%{transform:translateY(-2px)}}
+@media(max-width:560px){.cena-palco{grid-template-columns:1fr}.cena-lado{flex-direction:row;justify-content:flex-start}.cena-bicho{width:58px}.cena-pausa{padding:5px 9px}}
