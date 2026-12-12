@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "historyId": "997a9e2a-18ba-4bcc-a3a1-2b9341648922",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "assets/digita.js": {
+      "hash": "7905e32bb36882e0ebb0dda28f014264bd14d48eeaa804b2857896e0b85dc0cf",
+      "content": "/Users/kelson.almeida/.cache/hyperframes/history/997a9e2a-18ba-4bcc-a3a1-2b9341648922/blobs/79/7905e32bb36882e0ebb0dda28f014264bd14d48eeaa804b2857896e0b85dc0cf"
+    },
+    "assets/fonts/Nunito.ttf": {
+      "hash": "bb55a5ca5c2042335b3991af27c4d0705d0ef41cac6164ac737fd8f2a1e85207",
+      "content": "/Users/kelson.almeida/.cache/hyperframes/history/997a9e2a-18ba-4bcc-a3a1-2b9341648922/blobs/bb/bb55a5ca5c2042335b3991af27c4d0705d0ef41cac6164ac737fd8f2a1e85207"
+    },
+    "assets/hud.css": {
+      "hash": "d3a94fa3fc12e280dc1d68594177885cf691d083090a6de99dd215072aa60752",
+      "content": "/Users/kelson.almeida/.cache/hyperframes/history/997a9e2a-18ba-4bcc-a3a1-2b9341648922/blobs/d3/d3a94fa3fc12e280dc1d68594177885cf691d083090a6de99dd215072aa60752"
+    },
+    "assets/logo-full.svg": {
+      "hash": "49fe2876c94df8fdec77345fcd798a986154016a1956ac12db75ec56f2e1c385",
+      "content": "/Users/kelson.almeida/.cache/hyperframes/history/997a9e2a-18ba-4bcc-a3a1-2b9341648922/blobs/49/49fe2876c94df8fdec77345fcd798a986154016a1956ac12db75ec56f2e1c385"
+    },
+    "assets/scene.js": {
+      "hash": "08617055b1adff686b08642e08cd499964b181dcb7530fe5b4a9d3263e9d79bc",
+      "content": "/Users/kelson.almeida/.cache/hyperframes/history/997a9e2a-18ba-4bcc-a3a1-2b9341648922/blobs/08/08617055b1adff686b08642e08cd499964b181dcb7530fe5b4a9d3263e9d79bc"
+    },
+    "assets/timings.js": {
+      "hash": "77206b9d5e9a6b787c2835c07c63038968b0b92ed2594414c4fcc68013ceace4",
+      "content": "/Users/kelson.almeida/.cache/hyperframes/history/997a9e2a-18ba-4bcc-a3a1-2b9341648922/blobs/77/77206b9d5e9a6b787c2835c07c63038968b0b92ed2594414c4fcc68013ceace4"
+    },
+    "assets/vendor/addons/geometries/RoundedBoxGeometry.js": {
+      "hash": "c1b7c9bd2cddff2e3f3a0723f618a3d364a47450e3d25771d21faed88410bec8",
+      "content": "/Users/kelson.almeida/.cache/hyperframes/history/997a9e2a-18ba-4bcc-a3a1-2b9341648922/blobs/c1/c1b7c9bd2cddff2e3f3a0723f618a3d364a47450e3d25771d21faed88410bec8"
+    },
+    "assets/vendor/gsap.min.js": {
+      "hash": "19e3ad578c9c583ddf9bdca2ad87bb55c3d70b331058e28abacab898f799b2ee",
+      "content": "/Users/kelson.almeida/.cache/hyperframes/history/997a9e2a-18ba-4bcc-a3a1-2b9341648922/blobs/19/19e3ad578c9c583ddf9bdca2ad87bb55c3d70b331058e28abacab898f799b2ee"
+    },
+    "assets/vendor/three.module.js": {
+      "hash": "1bb0b770bac5da2b59b21aa5fff4c547eeb864d4e408e4c36fbc6ced1dce0e9e",
+      "content": "/Users/kelson.almeida/.cache/hyperframes/history/997a9e2a-18ba-4bcc-a3a1-2b9341648922/blobs/1b/1bb0b770bac5da2b59b21aa5fff4c547eeb864d4e408e4c36fbc6ced1dce0e9e"
+    },
+    "hyperframes.json": {
+      "hash": "35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7",
+      "content": "/Users/kelson.almeida/.cache/hyperframes/history/997a9e2a-18ba-4bcc-a3a1-2b9341648922/blobs/35/35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7"
+    },
+    "index.html": {
+      "hash": "5bfd6af74bfc6ccb64aa04f56db2c60ef0d452f30aacfb6095eb7b4dc3c860f4",
+      "content": "/Users/kelson.almeida/.cache/hyperframes/history/997a9e2a-18ba-4bcc-a3a1-2b9341648922/blobs/5b/5bfd6af74bfc6ccb64aa04f56db2c60ef0d452f30aacfb6095eb7b4dc3c860f4"
+    },
+    "meta.json": {
+      "hash": "08c0a0e2825a5080dd9413925f43b79d3a517223e215644571e47c89b8a05126",
+      "content": "/Users/kelson.almeida/.cache/hyperframes/history/997a9e2a-18ba-4bcc-a3a1-2b9341648922/blobs/08/08c0a0e2825a5080dd9413925f43b79d3a517223e215644571e47c89b8a05126"
+    },
+    "package.json": {
+      "hash": "922cabfca59b97cca1883b65bd56de9729aafe1a940997bb4b7478248f3d7ac7",
+      "content": "/Users/kelson.almeida/.cache/hyperframes/history/997a9e2a-18ba-4bcc-a3a1-2b9341648922/blobs/92/922cabfca59b97cca1883b65bd56de9729aafe1a940997bb4b7478248f3d7ac7"
+    },
+    "assets/musica.mp3": {
+      "hash": "ac69810d9b667722e4924872e6c94938ba13df4b2c166d17ec47eb9e67fcea82",
+      "content": "/Users/kelson.almeida/.cache/hyperframes/history/997a9e2a-18ba-4bcc-a3a1-2b9341648922/blobs/ac/ac69810d9b667722e4924872e6c94938ba13df4b2c166d17ec47eb9e67fcea82"
+    },
+    "assets/vendor/three.core.js": {
+      "hash": "03fb6e9fa08628385a9096948593251ae473239c7039496d7c280cba73d84631",
+      "content": "/Users/kelson.almeida/.cache/hyperframes/history/997a9e2a-18ba-4bcc-a3a1-2b9341648922/blobs/03/03fb6e9fa08628385a9096948593251ae473239c7039496d7c280cba73d84631"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "85122a26-c925-494a-a56e-937ad5de1008",
+      "completedAt": 1797092332204,
+      "output": "/Users/kelson.almeida/Documents/workspace/uniesp/super-html/novo-material-fullstack/tooling/cap15/musicas/clipes/clipe-esteira/renders/h.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
+}

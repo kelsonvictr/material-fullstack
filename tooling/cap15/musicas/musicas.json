@@ -1,0 +1,297 @@
+{
+ "cap15-musica-mudanca": {
+  "titulo": "Encaixota, aluga e publica",
+  "blocos": [
+   {
+    "tipo": "intro",
+    "s": 0.0,
+    "e": 3.0,
+    "linhas": []
+   },
+   {
+    "tipo": "verso",
+    "s": 3.0,
+    "e": 14.5,
+    "linhas": [
+     "Minha API mora no notebook,",
+     "só eu consigo entrar pra ver.",
+     "Mandei localhost pro colega:",
+     "abriu o dele, e nada de aparecer."
+    ]
+   },
+   {
+    "tipo": "verso",
+    "s": 14.5,
+    "e": 26.0,
+    "linhas": [
+     "A caixa leva a API inteira,",
+     "a sala alugada fica na nuvem,",
+     "a esteira carrega a cada push,",
+     "e a vitrine abre a porta pra rua."
+    ]
+   },
+   {
+    "tipo": "refrao",
+    "s": 26.0,
+    "e": 34.0,
+    "linhas": [
+     "Encaixota, aluga e publica!",
+     "Encaixota, aluga e publica!"
+    ]
+   },
+   {
+    "tipo": "junto",
+    "s": 34.0,
+    "e": 60.0,
+    "linhas": [
+     "Encaixota, aluga e publica!"
+    ]
+   },
+   {
+    "tipo": "fim",
+    "s": 60.0,
+    "e": 67.0,
+    "linhas": [
+     "Hoje a sua API sai de casa.",
+     "E já sai pagando aluguel."
+    ]
+   }
+  ]
+ },
+ "cap15-musica-caixa": {
+  "titulo": "Lacrou a caixa, roda igual",
+  "blocos": [
+   {
+    "tipo": "intro",
+    "s": 0.0,
+    "e": 3.0,
+    "linhas": []
+   },
+   {
+    "tipo": "verso",
+    "s": 3.0,
+    "e": 14.5,
+    "linhas": [
+     "Na minha máquina funciona,",
+     "na do colega é só erro.",
+     "Faltou o Java, faltou a versão,",
+     "faltou avisar o mundo inteiro."
+    ]
+   },
+   {
+    "tipo": "verso",
+    "s": 14.5,
+    "e": 26.0,
+    "linhas": [
+     "O Dockerfile é a lista da mudança,",
+     "a imagem é a caixa lacrada.",
+     "Vai a API com tudo que ela usa,",
+     "e a senha fica fora, bem guardada."
+    ]
+   },
+   {
+    "tipo": "refrao",
+    "s": 26.0,
+    "e": 34.0,
+    "linhas": [
+     "Lacrou a caixa, roda igual!",
+     "Lacrou a caixa, roda igual!"
+    ]
+   },
+   {
+    "tipo": "junto",
+    "s": 34.0,
+    "e": 60.0,
+    "linhas": [
+     "Lacrou a caixa, roda igual!"
+    ]
+   },
+   {
+    "tipo": "fim",
+    "s": 60.0,
+    "e": 67.0,
+    "linhas": [
+     "Na minha máquina funciona?",
+     "Ótimo. Agora a gente envia a máquina."
+    ]
+   }
+  ]
+ },
+ "cap15-musica-porteiro": {
+  "titulo": "Só passa 22 e 8080",
+  "blocos": [
+   {
+    "tipo": "intro",
+    "s": 0.0,
+    "e": 3.0,
+    "linhas": []
+   },
+   {
+    "tipo": "verso",
+    "s": 3.0,
+    "e": 14.5,
+    "linhas": [
+     "Aluguei uma sala lá na nuvem,",
+     "computador ligado noite e dia.",
+     "Não cliquei em nada, entreguei a planta,",
+     "e a sala apareceu, que alegria."
+    ]
+   },
+   {
+    "tipo": "verso",
+    "s": 14.5,
+    "e": 26.0,
+    "linhas": [
+     "Na porta da sala tem porteiro,",
+     "e ele só conhece dois números:",
+     "22 pra quem tem a chave,",
+     "8080 pra falar com a API."
+    ]
+   },
+   {
+    "tipo": "refrao",
+    "s": 26.0,
+    "e": 34.0,
+    "linhas": [
+     "Só passa 22 e 8080!",
+     "Só passa 22 e 8080!"
+    ]
+   },
+   {
+    "tipo": "junto",
+    "s": 34.0,
+    "e": 60.0,
+    "linhas": [
+     "Só passa 22 e 8080!"
+    ]
+   },
+   {
+    "tipo": "fim",
+    "s": 60.0,
+    "e": 67.0,
+    "linhas": [
+     "Tentou entrar pela porta errada?",
+     "O porteiro nem te responde."
+    ]
+   }
+  ]
+ },
+ "cap15-musica-esteira": {
+  "titulo": "Deu 401, tá no ar",
+  "blocos": [
+   {
+    "tipo": "intro",
+    "s": 0.0,
+    "e": 3.0,
+    "linhas": []
+   },
+   {
+    "tipo": "verso",
+    "s": 3.0,
+    "e": 14.5,
+    "linhas": [
+     "Dei um push e fui pegar café,",
+     "a esteira carregou a caixa.",
+     "Pegou as senhas lá no cofre,",
+     "senha no código ninguém acha."
+    ]
+   },
+   {
+    "tipo": "verso",
+    "s": 14.5,
+    "e": 26.0,
+    "linhas": [
+     "Abri no celular, no 4G:",
+     "401, levei um susto.",
+     "Não é erro, é a porta trancada:",
+     "tá no ar e só entra com crachá."
+    ]
+   },
+   {
+    "tipo": "refrao",
+    "s": 26.0,
+    "e": 34.0,
+    "linhas": [
+     "Deu 401, tá no ar!",
+     "Deu 401, tá no ar!"
+    ]
+   },
+   {
+    "tipo": "junto",
+    "s": 34.0,
+    "e": 60.0,
+    "linhas": [
+     "Deu 401, tá no ar!"
+    ]
+   },
+   {
+    "tipo": "fim",
+    "s": 60.0,
+    "e": 67.0,
+    "linhas": [
+     "Comemorar um erro, quem diria?",
+     "Programação é isso aí."
+    ]
+   }
+  ]
+ },
+ "cap15-musica-sala": {
+  "titulo": "Entregou a sala, parou o relógio",
+  "blocos": [
+   {
+    "tipo": "intro",
+    "s": 0.0,
+    "e": 3.0,
+    "linhas": []
+   },
+   {
+    "tipo": "verso",
+    "s": 3.0,
+    "e": 14.5,
+    "linhas": [
+     "A vitrine brilha lá na Vercel,",
+     "abriu no celular da minha tia.",
+     "Mas a sala alugada cobra por hora,",
+     "dormindo, acordada, noite e dia."
+    ]
+   },
+   {
+    "tipo": "verso",
+    "s": 14.5,
+    "e": 26.0,
+    "linhas": [
+     "No CloudFormation, apaga a stack,",
+     "espera sumir, confere de novo.",
+     "A planta continua no GitHub:",
+     "pra subir outra vez, é só pedir."
+    ]
+   },
+   {
+    "tipo": "refrao",
+    "s": 26.0,
+    "e": 34.0,
+    "linhas": [
+     "Entregou a sala, parou o relógio!",
+     "Entregou a sala, parou o relógio!"
+    ]
+   },
+   {
+    "tipo": "junto",
+    "s": 34.0,
+    "e": 60.0,
+    "linhas": [
+     "Entregou a sala, parou o relógio!"
+    ]
+   },
+   {
+    "tipo": "fim",
+    "s": 60.0,
+    "e": 67.0,
+    "linhas": [
+     "Esqueceu a sala ligada?",
+     "A fatura lembra por você."
+    ]
+   }
+  ]
+ }
+}

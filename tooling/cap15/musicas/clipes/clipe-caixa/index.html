@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>Lacrou a caixa, roda igual · Ukelson · Programa AI</title>
+<link rel="stylesheet" href="assets/hud.css" />
+<script type="importmap">{"imports": {"three": "./assets/vendor/three.module.js", "three/addons/": "./assets/vendor/addons/"}}</script>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/timings.js"></script>
+<script src="assets/digita.js"></script>
+</head>
+<body class="h" style="width:1920px;height:1080px">
+<div id="root" data-composition-id="main" data-start="0" data-duration="69.68" data-width="1920" data-height="1080" data-fps="30">
+  <canvas id="cena" width="1920" height="1080"></canvas>
+  <div id="rotulos"></div>
+  <div id="editor"><div class="barra"><i></i><i></i><i></i><span id="editor-titulo" data-layout-ignore>index.html</span></div><div id="editor-texto"></div></div>
+  <div id="pecas"></div>
+  <div id="titulo-peca"><span id="titulo-letra"></span><span id="titulo-nome"></span></div>
+  <div id="legenda"><span id="palavra"></span></div>
+  <div id="carimbo">CONFERIDO<small>PROF. KELSON · PROGRAMA AI</small></div>
+  <div id="fim"><img src="assets/logo-full.svg" alt="Programa AI" /><h1></h1><p></p></div>
+<audio id="musica" src="assets/musica.mp3" data-start="0" data-duration="67.08" data-track-index="8" data-volume="1"></audio>
+</div>
+<script>
+  // A cena 3D é desenhada pelo hf-seek (scene.js); a linha do tempo GSAP só registra a composição.
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = gsap.timeline({ paused: true });
+</script>
+<script type="module" src="assets/scene.js"></script>
+</body>
+</html>
