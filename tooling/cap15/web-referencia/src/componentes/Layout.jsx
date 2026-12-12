@@ -1,10 +1,20 @@
+import { useEffect, useState } from 'react'
 import { NavLink, Navigate, Outlet, useNavigate } from 'react-router-dom'
+import api from '../api.js'
+import { IconeCaixa, IconeCaminhao, IconeSair, Logo } from './Icones.jsx'
 
-// Moldura das telas de dentro: menu lateral + conteúdo. Sem token, manda para Entrar.
+// Moldura das telas de dentro: menu lateral (no celular, barra embaixo) + conteúdo.
 export default function Layout() {
   const navigate = useNavigate()
+  const [usuario, setUsuario] = useState(null)
+  const temToken = Boolean(localStorage.getItem('token'))
 
-  if (!localStorage.getItem('token')) {
+  useEffect(() => {
+    if (!temToken) return
+    api.get('/auth/eu').then((resposta) => setUsuario(resposta.data)).catch(() => {})
+  }, [temToken])
+
+  if (!temToken) {
     return <Navigate to="/entrar" replace />
   }
 
@@ -13,17 +23,26 @@ export default function Layout() {
     navigate('/entrar')
   }
 
+  const iniciais = usuario ? usuario.nome.trim().slice(0, 2).toUpperCase() : '··'
+
   return (
     <div className="moldura">
       <aside className="menu">
-        <h1>GestorPRO</h1>
+        <Logo claro />
         <nav>
-          <NavLink to="/produtos">Produtos</NavLink>
-          <NavLink to="/fornecedores">Fornecedores</NavLink>
+          <NavLink to="/produtos"><IconeCaixa /> <span>Produtos</span></NavLink>
+          <NavLink to="/fornecedores"><IconeCaminhao /> <span>Fornecedores</span></NavLink>
         </nav>
-        <button type="button" className="botao-sair" onClick={sair}>
-          Sair
-        </button>
+        <div className="menu-usuario">
+          <span className="avatar">{iniciais}</span>
+          <div>
+            <strong>{usuario ? usuario.nome : 'Carregando'}</strong>
+            <small>{usuario ? usuario.email : ''}</small>
+          </div>
+          <button type="button" className="botao-icone" onClick={sair} aria-label="Sair" title="Sair">
+            <IconeSair />
+          </button>
+        </div>
       </aside>
       <main className="conteudo">
         <Outlet />

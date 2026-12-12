@@ -186,3 +186,12 @@ Saíram do caminho principal e viraram blocos recolhidos "Opcional, para fazer e
 (seção 03), rodar a API pelo IntelliJ com banco criado no DBeaver (seção 04) e a collection do Insomnia (seções
 04 e 08). Na aula: `git clone` → Prompt 1 (Docker sobe API + Postgres) → prova só com GET no navegador (401).
 O DBeaver não entra na aula. A conta de usuário é criada pela tela do front, na seção 10.
+
+## Front com acabamento — 2026-12-12 (pedido do professor: "bonito e moderno, isso é importante")
+
+`tooling/cap15/web-referencia/` foi redesenhado: login em tela dividida, indicadores, busca, selos de estoque,
+cartões de fornecedor, painel lateral de cadastro, aviso de sucesso, estados de carregando e vazio, e versão de
+celular (barra embaixo, lista em cartões). Sem biblioteca nova. O Prompt 6 passou a descrever essas telas e a
+aparência em detalhe, porque o resultado de cada aluno depende do agente dele. Conferido no navegador com a API
+de referência no Docker (desktop e 375 px, cadastro de produto). Não conferido: o que o agente de um aluno gera
+com o prompt novo.
