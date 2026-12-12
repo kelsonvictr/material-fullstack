@@ -179,3 +179,10 @@ key", par de chaves `gestorpro-deploy`, parâmetro `ChavePublica` e segredos `EC
   desta vez). Os vídeos ainda dizem "você entrega a planta" e "a chave da sala no cofre": continuam aceitáveis.
 - `SEM_MUSICA=1 python3 tooling/build-cap15.py` gera a página sem os clipes de música (usado na publicação de
   12/12, porque as músicas ainda não tinham sido aprovadas).
+
+## Cortes para caber em 4 h — 2026-12-12 (decisão do professor)
+
+Saíram do caminho principal e viraram blocos recolhidos "Opcional, para fazer em casa": o alarme de gastos
+(seção 03), rodar a API pelo IntelliJ com banco criado no DBeaver (seção 04) e a collection do Insomnia (seções
+04 e 08). Na aula: `git clone` → Prompt 1 (Docker sobe API + Postgres) → prova só com GET no navegador (401).
+O DBeaver não entra na aula. A conta de usuário é criada pela tela do front, na seção 10.
