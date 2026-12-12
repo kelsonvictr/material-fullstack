@@ -325,3 +325,7 @@ kbd{font-family:'JetBrains Mono',monospace;font-size:.8rem;background:#23263a;bo
 @keyframes cena-pe{0%,49%{transform:translateY(0)}50%,100%{transform:translateY(-1px)}}
 @keyframes cena-braco{0%,49%{transform:translateY(0)}50%,100%{transform:translateY(-2px)}}
 @media(max-width:560px){.cena-palco{grid-template-columns:1fr}.cena-lado{flex-direction:row;justify-content:flex-start}.cena-bicho{width:58px}.cena-pausa{padding:5px 9px}}
+
+/* ---------- músicas do Ukelson (clipe + letra) ---------- */
+.musica15{margin-top:28px;padding-top:6px;border-top:1px dashed rgba(255,255,255,.14)}
+.musica15 .letra15 p{margin:10px 0 0;line-height:1.6}

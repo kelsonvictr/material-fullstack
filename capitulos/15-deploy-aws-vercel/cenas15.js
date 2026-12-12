@@ -21,26 +21,26 @@
     ],
     3: [
       { v: 'escrevendo', t: 'Escreve a planta da sala: o arquivo infra.yaml.', add: [['📐', 'infra.yaml']] },
-      { v: 'desenhando', t: 'Na planta: um servidor pequeno, com o porteiro liberando só as portas 22 e 8080.', add: [['🖥️', 'servidor t3.small'], ['🚪', 'portas 22 e 8080']] },
-      { v: 'desenhando', t: 'E a receita do primeiro dia: instalar o Docker e o Compose sozinho.', add: [['🐳', 'Docker no primeiro boot']] },
-      { v: 'gerando', t: 'Gera o par de chaves da sala, no seu computador.', add: [['🗝️', 'chave privada (fica com você)'], ['🔓', 'chave pública']] },
-      { v: 'mostrando', t: 'Mostra só a chave pública, para você colar no console.', add: [['📋', 'chave pública na tela', 'ok']] },
-      { v: 'esperando', t: 'Ele não toca na AWS. Quem envia a planta pelo console é você.', add: [['🙋', 'sua vez: console da AWS']] }
+      { v: 'desenhando', t: 'Na planta: um servidor pequeno, alugado por hora.', add: [['🖥️', 'servidor t3.small']] },
+      { v: 'desenhando', t: 'O porteiro, liberando só as portas 22 e 8080.', add: [['🚪', 'portas 22 e 8080']] },
+      { v: 'desenhando', t: 'A receita do primeiro dia: instalar o Docker e o Compose sozinho.', add: [['🐳', 'Docker no primeiro boot']] },
+      { v: 'anotando', t: 'E as saídas: o IP e o identificador do servidor, para a esteira ler.', add: [['📍', 'saída: IP público', 'ok']] },
+      { v: 'esperando', t: 'Nada é criado na AWS ainda. Quem monta a sala é a esteira, no próximo passo.', add: [['⏸️', 'AWS ainda vazia']] }
     ],
     4: [
       { v: 'escrevendo', t: 'Escreve a esteira: o arquivo deploy.yml.', add: [['🏭', 'deploy.yml']] },
-      { v: 'montando', t: 'Passo a passo da esteira: empacotar a caixa nova a cada push.', add: [['📦', 'construir a imagem']] },
-      { v: 'montando', t: 'Levar a caixa até a sala, pela porta 22, com a chave.', add: [['🚚', 'enviar por SSH']] },
+      { v: 'montando', t: 'Primeiro passo da esteira: entrar na AWS com a chave que está no cofre.', add: [['🔑', 'chave vem do cofre']] },
+      { v: 'montando', t: 'Depois, conferir a planta e montar a sala, se ela ainda não existir.', add: [['📐', 'planta → sala montada']] },
+      { v: 'montando', t: 'Empacotar a caixa nova e levar até a sala.', add: [['📦', 'construir a imagem'], ['🚚', 'enviar para o servidor']] },
       { v: 'montando', t: 'Ligar tudo na sala e bater na porta 8080 até ouvir o 401.', add: [['▶️', 'compose up'], ['✅', 'esperar o 401', 'ok']] },
-      { v: 'gerando', t: 'Gera uma senha de banco e um segredo do JWT aleatórios.', add: [['🎲', 'senha + JWT_SECRET']] },
-      { v: 'listando', t: 'Entrega a lista dos quatro segredos. Quem guarda no cofre do GitHub é você.', add: [['🧾', '4 segredos para o cofre'], ['🙋', 'sua vez: GitHub Secrets']] }
+      { v: 'gerando', t: 'Por fim, gera a senha do banco e o segredo do JWT para você guardar no cofre.', add: [['🎲', 'senha + JWT_SECRET'], ['🙋', 'sua vez: GitHub Secrets']] }
     ],
     5: [
       { v: 'conferindo', t: 'Confere o que falta enviar: a planta e a esteira.', add: [['📐', 'infra.yaml'], ['🏭', 'deploy.yml']] },
       { v: 'enviando', t: 'Faz o commit e o push na main. É o push que liga a esteira.', add: [['⬆️', 'push na main']] },
-      { v: 'acompanhando', t: 'Acompanha a esteira passo a passo, sem você atualizar a página.', add: [['⏳', 'esteira rodando']] },
-      { v: 'lendo', t: 'Se algo falhar, lê o log, explica a causa e propõe o conserto antes de mexer.', add: [['🧯', 'log lido, causa explicada']] },
-      { v: 'conferindo', t: 'Esteira verde, e o seu IP responde 401: a API está no ar.', add: [['🟢', 'esteira verde', 'ok'], ['✅', '401 no IP da nuvem', 'ok']] }
+      { v: 'acompanhando', t: 'A esteira monta a sala na AWS: o servidor nasce sem ninguém clicar.', add: [['🏗️', 'sala montada na AWS']] },
+      { v: 'acompanhando', t: 'Depois leva a caixa e liga. Se algo falhar, ele lê o log e explica a causa.', add: [['🚚', 'caixa entregue']] },
+      { v: 'conferindo', t: 'Esteira verde. Ele mostra o IP do servidor, que responde 401: a API está no ar.', add: [['🟢', 'esteira verde', 'ok'], ['✅', '401 no IP da nuvem', 'ok']] }
     ],
     6: [
       { v: 'lendo', t: 'Lê os controllers e os DTOs da API. As rotas e os campos saem de lá.', add: [['📄', 'controllers'], ['📄', 'DTOs']] },

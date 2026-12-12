@@ -70,7 +70,7 @@
     deploy: [
       { nos: ['voce', 'github'], fios: ['voce-github'], fala: '1 de 4 · Você pede, o agente faz o commit e o git push. O código sai do notebook e vai para o GitHub.' },
       { nos: ['github', 'esteira'], fios: ['github-esteira'], fala: '2 de 4 · O push liga a esteira. Ninguém aperta botão: o GitHub Actions começa sozinho.' },
-      { nos: ['esteira', 'api'], fios: ['esteira-api'], fala: '3 de 4 · A esteira monta a caixa nova da API, entra na sala por SSH e liga. A API está atualizada.' },
+      { nos: ['esteira', 'api'], fios: ['esteira-api'], fala: '3 de 4 · A esteira confere a planta, monta a caixa nova da API, leva até a sala e liga. A API está atualizada.' },
       { nos: ['github', 'vitrine'], fios: ['github-vitrine'], fala: '4 de 4 · O front tem a esteira dele: a Vercel acompanha o repositório e publica a cada push.' }
     ],
     pedido: [

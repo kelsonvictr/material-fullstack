@@ -10,7 +10,7 @@ window.LIGA_CAP15_MUDANCA = {
     { id: 'banco', emoji: '🐘', nome: 'Postgres', x: 63, y: 22, desc: 'o banco. Mora na mesma sala da API e guarda os dados no armário (volume).' },
     { id: 'sala', emoji: '🏢', nome: 'Servidor EC2', x: 76, y: 70, desc: 'a sala alugada na AWS, ligada 24 horas, cobrada por hora.' },
     { id: 'porteiro', emoji: '🚪', nome: 'Security group', x: 93, y: 28, desc: 'o porteiro do prédio: só deixa entrar pelas portas da lista.' },
-    { id: 'planta', emoji: '📐', nome: 'infra.yaml', x: 93, y: 92, desc: 'a planta da sala. A AWS lê e monta tudo o que está escrito nela.' }
+    { id: 'planta', emoji: '📐', nome: 'infra.yaml', x: 93, y: 92, desc: 'a planta da sala. A esteira entrega, e a AWS monta tudo o que está escrito nela.' }
   ],
   ligacoes: [
     { id: 'planta-sala', de: 'planta', para: 'sala', rotulo: 'CloudFormation',
@@ -64,10 +64,10 @@ window.LIGA_CAP15_ESTEIRA = {
       missao: 'Ninguém apertou botão de deploy. Mesmo assim, segundos depois do push, a esteira começou a rodar. Por quê?',
       com: { certa: 'O deploy.yml manda rodar a cada push na main', erradas: ['A AWS fica vigiando o seu GitHub', 'O agente ficou acordado esperando'] },
       porque: 'O arquivo da esteira mora no próprio repositório. O GitHub lê e executa em uma máquina dele.' },
-    { id: 'esteira-sala', de: 'esteira', para: 'sala', rotulo: 'SSH + chave',
-      missao: 'A esteira roda em uma máquina do GitHub. Como ela consegue entrar no SEU servidor para entregar a caixa?',
-      com: { certa: 'Por SSH, com a chave privada guardada nos segredos do GitHub', erradas: ['Com a senha da sua conta AWS', 'Pela porta 8080, como qualquer visitante'] },
-      porque: 'A chave abre só aquela sala. Se vazar, o estrago fica nela, não na sua conta AWS.' },
+    { id: 'esteira-sala', de: 'esteira', para: 'sala', rotulo: 'chave no cofre',
+      missao: 'A esteira roda em uma máquina do GitHub. Como ela consegue montar a sala e entregar a caixa na SUA conta da AWS?',
+      com: { certa: 'Com a chave da AWS guardada nos Secrets do GitHub', erradas: ['Com o e-mail e a senha que você usa para entrar na AWS', 'Pela porta 8080, como qualquer visitante'] },
+      porque: 'No cofre, a esteira usa a chave sem ninguém conseguir ler de volta. E no fim da aula a chave é apagada.' },
     { id: 'github-vitrine', de: 'github', para: 'vitrine', rotulo: 'importar repositório',
       missao: 'O front foi para o GitHub e, um minuto depois, tinha endereço na internet. Quem publicou?',
       com: { certa: 'A Vercel: ela acompanha o repositório e publica a cada push', erradas: ['O GitHub Actions, com o mesmo deploy.yml da API', 'O servidor EC2'] },

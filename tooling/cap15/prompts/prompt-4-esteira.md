@@ -1,16 +1,18 @@
-Crie a esteira de deploy em `.github/workflows/deploy.yml`.
+Crie a esteira de deploy em `.github/workflows/deploy.yml`. As chaves da AWS não ficam na minha máquina: estão só nos Secrets do repositório.
 
-==A cada push na `main`==, e também por botão manual, ela:
-1. Espera, por até 3 minutos, o comando `docker compose version` funcionar no servidor (no primeiro deploy a máquina ainda pode estar instalando o Docker).
-2. Constrói a imagem `gestorpro-api` com o Dockerfile.
-3. Envia para o servidor, por SSH: a imagem (`docker save` de um lado, `docker load` do outro), o `compose.yaml` e um arquivo `.env` montado com os segredos. Tudo na pasta `gestorpro` do usuário `ec2-user`.
-4. No servidor, roda `docker compose up -d --no-build` e apaga as imagens antigas sem nome com `docker image prune -f`. Nunca apague volumes.
-5. Por fim, espera a API responder em `http://IP:8080/produtos`. ==Resposta 401 conta como "no ar".== Se não responder em 2 minutos, a esteira falha e mostra o log do container.
+==A cada push na `main`==, e também por botão manual, um deploy por vez, ela:
+1. Entra na AWS com os Secrets ==`AWS_ACCESS_KEY_ID`== e ==`AWS_SECRET_ACCESS_KEY`==, região `us-east-1`.
+2. ==Monta a sala com a planta==: `aws cloudformation deploy` com o `infra.yaml`, stack `gestorpro`, sem falhar quando não houver mudança.
+3. Lê da stack as saídas `IpPublico` e `IdDaInstancia` e escreve o IP no resumo da execução (`GITHUB_STEP_SUMMARY`), para eu copiar.
+4. Constrói a imagem `gestorpro-api` com o Dockerfile.
+5. Entra no servidor por SSH sem chave guardada: gera uma chave descartável na hora e, antes de cada conexão, libera essa chave com `aws ec2-instance-connect send-ssh-public-key` (usuário `ec2-user`; a liberação vale 60 segundos).
+6. Espera, por até 5 minutos, `docker compose version` e `docker info` funcionarem no servidor (no primeiro deploy a máquina ainda está instalando o Docker).
+7. Envia para a pasta `gestorpro` do servidor: a imagem (`docker save` de um lado, `docker load` do outro), o `compose.yaml` e um `.env` montado com os Secrets ==`DB_PASSWORD`== e ==`JWT_SECRET`==.
+8. No servidor, roda `docker compose up -d --no-build` e apaga as imagens antigas sem nome com `docker image prune -f`. Nunca apague volumes.
+9. Por fim, espera a API responder em `http://IP:8080/produtos`. ==Resposta 401 conta como "no ar".== Se não responder em 2 minutos, a esteira falha e mostra o log do container.
 
-Segredos que eu vou cadastrar no GitHub: ==`EC2_HOST`== (o IP), ==`EC2_SSH_KEY`== (a chave privada), ==`DB_PASSWORD`== e ==`JWT_SECRET`==.
+Regras: ==nenhum segredo escrito no arquivo==, só `${{ secrets.NOME }}`. Na primeira conexão, aceite a identidade do servidor (`StrictHostKeyChecking accept-new`). De actions prontas, só `actions/checkout` e `aws-actions/configure-aws-credentials`. Um comentário curto em cada passo. Não rode `git push` nem comando da AWS.
 
-Regras: ==nenhum segredo escrito no arquivo.== Na primeira conexão, aceite a identidade do servidor (`StrictHostKeyChecking accept-new`). Ao gravar a chave no runner, remova caracteres `\r` e use permissão 600. Use só `ssh` e `scp` do próprio runner; de actions prontas, apenas a oficial `actions/checkout`.
-
-Depois, gere para mim uma senha de banco e um `JWT_SECRET` aleatórios (40 caracteres ou mais, só letras e números) e monte uma lista: nome do segredo, o que colar nele. Para a chave privada, diga só o caminho do arquivo. Não grave esses valores em nenhum arquivo do projeto.
+Depois, gere para mim uma senha de banco e um `JWT_SECRET` aleatórios (40 caracteres ou mais, só letras e números) e me mostre os dois, para eu guardar nos Secrets. Não grave esses valores em nenhum arquivo do projeto.
 
 Pronto quando: o arquivo existe e você me explicou cada passo dele em uma frase.

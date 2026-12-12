@@ -12,9 +12,11 @@ Marcadores aceitos no template:
   <!--REF caminho|a-b-->                   arquivo (ou linhas a..b) de api-referencia/
   <!--REFWEB caminho-->                    arquivo de web-referencia/
   <!--VIDEO nome-->                        player + transcrição (falas de video-mudanca/scripts/gerar.py)
+  <!--MUSICA nome-->                       clipe do Ukelson + letra (tooling/cap15/musicas/musicas.json)
 """
 from pathlib import Path
-import html, importlib.util, re, shutil, subprocess, zipfile, io
+import os
+import html, importlib.util, json, re, shutil, subprocess, zipfile, io
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -36,6 +38,13 @@ VIDEOS = {  # nome em gerar.py: (arquivo publicado, título, nota)
     'nuvem': ('vinheta-nuvem', '🎬 O que é a nuvem', ''),
     'caixa': ('vinheta-caixa', '🎬 A caixa de mudança', ''),
     'esteira': ('vinheta-esteira', '🎬 A esteira: do push ao ar', ''),
+}
+MUSICAS = {  # nome: (chamada da seção, frase antes do clipe)
+    'mudanca': ('o plano inteiro em três verbos', 'Você acabou de ver o plano da mudança. Agora ele vai grudar na cabeça do jeito mais antigo que existe: cantando.'),
+    'caixa': ('o fim do “na minha máquina funciona”', 'A sua API acabou de entrar na caixa. Antes de seguir, a turma inteira canta o motivo.'),
+    'porteiro': ('os dois números do porteiro', 'O porteiro já está desenhado na planta. Para ninguém esquecer quais portas ele abre:'),
+    'esteira': ('o erro que a gente comemora', 'O 401 apareceu no celular, pelo 4G. É o único erro do curso que merece música.'),
+    'sala': ('a despedida da sala', 'Stack apagada, relógio parado. A última música do curso é sobre isso.'),
 }
 PAPEL = {'LLM': 'Tico', 'BETO': 'Beto', 'LIA': 'Lia'}
 
@@ -107,6 +116,33 @@ def video(m, gerar):
             f'<details class="answer transcricao-box"><summary>Transcrição do vídeo</summary><div><ol class="transcricao">{falas}</ol></div></details></figure>')
 
 
+def musica(m):
+    """Clipe do Ukelson no fim da seção: mesmo formato da Aula 03 da turma 07 (vídeo sem autoplay, dica e letra recolhida)."""
+    nome = m.group(1); chamada, frase = MUSICAS[nome]
+    mp4 = CHAPTER / 'video' / f'clipe-{nome}.mp4'
+    spec = CAP / 'musicas/musicas.json'
+    if os.environ.get('SEM_MUSICA'):  # SEM_MUSICA=1 gera a página sem os clipes (enquanto o professor não aprovou)
+        return ''
+    if not mp4.exists() or not spec.exists():
+        print(f'  aviso: clipe "{nome}" ainda não publicado; a música ficou de fora nesta geração')
+        return ''
+    c = json.loads(spec.read_text())[f'cap15-musica-{nome}']
+    d = duracao(mp4); tempo = f'{int(d // 60)} min {int(d % 60):02d} s'
+    versos = [b['linhas'] for b in c['blocos'] if b['tipo'] == 'verso']
+    refrao = b13.esc(next(b['linhas'][0] for b in c['blocos'] if b['tipo'] == 'junto'))
+    fim = next(b['linhas'] for b in c['blocos'] if b['tipo'] == 'fim')
+    par = lambda linhas: '<p>' + '<br>'.join(b13.esc(l) for l in linhas) + '</p>'
+    letra = (''.join(par(v) for v in versos) + f'<p><strong>{refrao}<br>{refrao}</strong></p>'
+             f'<p><em>Canta comigo!</em> <strong>{refrao}</strong> <em>(várias vezes, com a turma)</em></p>' + par(fim))
+    return (f'<div class="musica15" id="musica-{nome}"><h3>🎵 Hora da música: {chamada}</h3><p>{frase}</p>'
+            f'<figure class="video-pecas vinheta" aria-labelledby="mus-{nome}"><video controls preload="none" playsinline poster="video/clipe-{nome}-capa.jpg" width="1920" height="1080">'
+            f'<source src="video/clipe-{nome}.mp4" type="video/mp4">Seu navegador não reproduz vídeo. A letra está logo abaixo.</video>'
+            f'<figcaption id="mus-{nome}"><b>🎵 {b13.esc(c["titulo"])}</b> ({tempo}, com som). Ukelson, o músico assistente do prof. Kelson.</figcaption>'
+            f'<details class="answer transcricao-box"><summary>Ver a letra</summary><div class="letra15">{letra}</div></details></figure>'
+            f'<div class="tip"><strong>Como funciona:</strong> quando o Ukelson gritar <strong>“canta comigo!”</strong>, o refrão aparece grande na tela e ele repete várias vezes, '
+            f'mais baixinho, para a sala cantar por cima: <strong>“{refrao}”</strong></div></div>')
+
+
 def build_html():
     gerar = carrega('gerar15', GERAR) if GERAR.exists() else None
     page = (CAP / 'pagina.html').read_text()
@@ -119,7 +155,8 @@ def build_html():
     page = re.sub(r'<!--REF ([\w/.\-]+)(?:\|(\d+-\d+))?-->', lambda m: ref_block(REF, m.group(1), m.group(2)), page)
     page = re.sub(r'<!--REFWEB ([\w/.\-]+)-->', lambda m: ref_block(WEB, m.group(1)), page)
     page = re.sub(r'<!--VIDEO (\w+)-->', lambda m: video(m, gerar), page)
-    sobra = re.findall(r'<!--(?:CODE|PROMPT|REF|REFWEB|VIDEO)[^>]*-->', page)
+    page = re.sub(r'<!--MUSICA (\w+)-->', musica, page)
+    sobra = re.findall(r'<!--(?:CODE|PROMPT|REF|REFWEB|VIDEO|MUSICA)[^>]*-->', page)
     assert not sobra, f'Marcadores sem substituição: {sobra}'
     for pre in re.findall(r'<pre[^>]*><code>(.*?)</code></pre>', page, flags=re.S):
         cru = re.sub(r'</?(?:span|mark)[^>]*>', '', pre)

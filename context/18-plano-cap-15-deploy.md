@@ -121,3 +121,61 @@ que aparecem (arquivos, repositório, chave, esteira) e uma legenda por passo di
 Dados em `CENAS` no topo do `cenas15.js` (**mudou o prompt? atualize a cena**). O build insere o `div` depois de
 cada `<!--PROMPT n-->`. Só roda quando está na tela, tem botão Pausar, e com movimento reduzido vira lista parada.
 Exceção consciente à regra "sem autoplay" dos vídeos: aqui não há som e o pedido foi explícito.
+
+## Músicas do Ukelson — 2026-12-12 (pedido do professor)
+
+Mesmo formato da Aula 03 da turma 07 (ClassContent, `materiais/fullstack/tooling/musicas/` e
+`tooling/videos/scripts/montar-clipe.py`): **cinco clipes musicais**, só ukulele e voz, 110 bpm, 67 s de música
+(clipe de 1 min 09 s): intro, 2 estrofes, refrão 2×, **"canta comigo" de 26 s** (o cantor repete o refrão e o
+refrão aparece grande na tela, palavra acendendo no compasso) e piada final. Sem autoplay, letra recolhida em
+"Ver a letra", dica "Como funciona" abaixo do player. Sempre no fim da seção, antes do checkpoint:
+
+| Clipe (`video/clipe-*.mp4`) | Seção | Refrão |
+|---|---|---|
+| `mudanca` | 00 `#casa` | Encaixota, aluga e publica! |
+| `caixa` | 04 `#prompt1` | Lacrou a caixa, roda igual! |
+| `porteiro` | 06 `#planta` | Só passa 22 e 8080! |
+| `esteira` | 08 `#noar` | Deu 401, tá no ar! |
+| `sala` | 12 `#desmontar` | Entregou a sala, parou o relógio! |
+
+Fonte em `tooling/cap15/musicas/`:
+- `gerar-musicas.py`: letras (par `(mostra, canta)` quando a voz precisa de outra grafia: "Dóquer fáil",
+  "quatro zero um", "stéqui") e chamada ao Eleven Music (`music_v2_5`, chave `ELEVENLABS_API_KEY` no Keychain).
+  Grava `final/<nome>.mp3` e `musicas.json`. **Cada música gerada é cobrada**; `--so-spec` regrava só o JSON.
+- `whisper final/*.mp3 --model medium --language pt --word_timestamps True --output_format json --output_dir palavras`
+- `montar-clipes.py montar` cria `clipes/clipe-*/` (HyperFrames; `base/` é cópia do motor, da cena do músico e
+  do rodapé da turma 07) e `montar-clipes.py render [clipe-nome]` renderiza e publica mp4 + capa.
+- Na página: marcador `<!--MUSICA nome-->` em `pagina.html`; textos de chamada em `MUSICAS` no `build-cap15.py`;
+  a letra vem do `musicas.json`. Estilo `.musica15` no fim de `cap15.css`.
+
+Foi gerada **uma tomada de cada música** (cinco gerações, sem regravação).
+
+**Estado em 12/12, 13h30:** cinco clipes publicados em `capitulos/15-deploy-aws-vercel/video/clipe-*.mp4`
+(1 min 09 s, ~15 MB cada) e na página. Conferido: transcrição das cinco letras (whisper), volume por bloco igual
+ao da referência, quadros dos clipes, e no navegador a 375 px os cinco players sem autoplay, um deles tocando,
+sem erro de console e sem estouro horizontal. **Não conferido: ninguém ouviu as músicas.** Vale ouvir o fim do
+`porteiro` ("pela porta errada" saiu embolado na transcrição) e olhar o cartão final do `sala`, em que o título
+longo encosta na borda esquerda. O render pede uns 3 GB livres em disco (o HyperFrames recusa com 1 GB).
+
+## MUDANÇA DE ARQUITETURA DO DEPLOY — 2026-12-12 (decisão do professor)
+
+O professor preferiu o mesmo desenho do Cap 05 de Backend Moderno: **chaves da AWS nos Secrets do GitHub e a
+esteira cria tudo**. Isto substitui o que está escrito acima sobre "CloudFormation pelo console", "nenhuma access
+key", par de chaves `gestorpro-deploy`, parâmetro `ChavePublica` e segredos `EC2_HOST`/`EC2_SSH_KEY`.
+
+- **Aluno na AWS**: região + budget (seção 03); IAM → usuário `deploy-gestorpro` com AdministratorAccess → access
+  key (seção 07); ver a stack nascer (seção 08); apagar a stack **e o usuário IAM** (seção 12).
+- **Segredos (4)**: `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `DB_PASSWORD`, `JWT_SECRET`.
+- **Esteira** (`deploy.yml`): entra na AWS → `aws cloudformation deploy` do `infra.yaml` (stack `gestorpro`) → lê
+  as saídas `IpPublico` e `IdDaInstancia` e escreve o IP no resumo → build da imagem → SSH com **chave descartável
+  liberada por EC2 Instance Connect** (`send-ssh-public-key`, vale 60 s, antes de cada conexão) → save/load →
+  compose up → espera o 401. Sem par de chaves na planta e sem chave SSH guardada em lugar nenhum.
+- **Prompt 3** só escreve a planta (nada é criado). **Prompt 4** escreve a esteira e gera senha + JWT.
+  **Prompt 5** faz o push; o primeiro deploy monta a sala. O campo do IP foi para a seção 08.
+- **Risco novo tratado no texto**: com a chave no cofre, qualquer push recria a sala; por isso a seção 12 manda
+  apagar o usuário IAM, e a lista de saída ganhou esse item.
+- **NÃO conferido**: nada disso rodou numa conta real. Em especial o EC2 Instance Connect no Amazon Linux 2023 e
+  o `cloudformation deploy` pela esteira. Os dois YAML só foram lidos por um parser (sem cfn-lint/actionlint
+  desta vez). Os vídeos ainda dizem "você entrega a planta" e "a chave da sala no cofre": continuam aceitáveis.
+- `SEM_MUSICA=1 python3 tooling/build-cap15.py` gera a página sem os clipes de música (usado na publicação de
+  12/12, porque as músicas ainda não tinham sido aprovadas).

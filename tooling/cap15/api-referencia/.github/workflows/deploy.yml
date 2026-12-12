@@ -1,4 +1,4 @@
-name: Deploy na EC2
+name: Deploy na AWS
 
 # Roda a cada push na main e também pelo botão "Run workflow"
 on:
@@ -6,39 +6,84 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# Um deploy por vez: se chegar outro push, ele espera este terminar
+concurrency: deploy
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    env:
-      EC2_HOST: ${{ secrets.EC2_HOST }}
 
     steps:
       - name: Baixar o código
         uses: actions/checkout@v4
 
+      # As chaves vêm dos Secrets do repositório. Elas nunca aparecem no código nem no log.
+      - name: Entrar na AWS
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: us-east-1
+
+      # Na primeira vez cria o servidor. Nas seguintes, só muda algo se a planta mudou.
+      - name: Montar a sala com a planta (CloudFormation)
+        run: |
+          aws cloudformation deploy \
+            --template-file infra.yaml \
+            --stack-name gestorpro \
+            --no-fail-on-empty-changeset
+
+      - name: Descobrir o endereço da sala
+        run: |
+          saida() {
+            aws cloudformation describe-stacks --stack-name gestorpro \
+              --query "Stacks[0].Outputs[?OutputKey=='$1'].OutputValue" --output text
+          }
+          IP=$(saida IpPublico)
+          ID=$(saida IdDaInstancia)
+          echo "IP=$IP" >> "$GITHUB_ENV"
+          echo "ID=$ID" >> "$GITHUB_ENV"
+          # O IP aparece no resumo da execução, para você copiar
+          echo "### IP do servidor: $IP" >> "$GITHUB_STEP_SUMMARY"
+
       - name: Construir a imagem gestorpro-api
         run: docker build -t gestorpro-api .
 
-      - name: Preparar o SSH
-        env:
-          EC2_SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
+      - name: Preparar a entrada por SSH
         run: |
           mkdir -p ~/.ssh
           chmod 700 ~/.ssh
-          # Grava a chave privada (tirando o \r de quem colou pelo Windows) com permissão 600
-          printf '%s\n' "$EC2_SSH_KEY" | tr -d '\r' > ~/.ssh/gestorpro-deploy
-          chmod 600 ~/.ssh/gestorpro-deploy
-          # Apelido "servidor": na primeira conexão aceita a identidade da máquina sem perguntar
+          # Chave descartável: nasce nesta execução e some com a máquina do GitHub
+          ssh-keygen -q -t ed25519 -N "" -f ~/.ssh/esteira
           cat > ~/.ssh/config <<CONFIG
           Host servidor
-            HostName $EC2_HOST
+            HostName $IP
             User ec2-user
-            IdentityFile ~/.ssh/gestorpro-deploy
+            IdentityFile ~/.ssh/esteira
             IdentitiesOnly yes
             StrictHostKeyChecking accept-new
-            ConnectTimeout 20
+            ConnectTimeout 15
           CONFIG
           chmod 600 ~/.ssh/config
+          # "liberar": pede à AWS para aceitar a chave descartável por 60 segundos
+          cat > ~/liberar.sh <<SCRIPT
+          aws ec2-instance-connect send-ssh-public-key --instance-id $ID --instance-os-user ec2-user --ssh-public-key file://$HOME/.ssh/esteira.pub > /dev/null
+          SCRIPT
+          chmod +x ~/liberar.sh
+
+      - name: Esperar o servidor ficar pronto (até 5 minutos)
+        run: |
+          # No primeiro deploy a máquina ainda está instalando o Docker
+          for tentativa in $(seq 1 30); do
+            if ~/liberar.sh && ssh servidor 'docker compose version && docker info' > /dev/null 2>&1; then
+              echo "Servidor pronto."
+              exit 0
+            fi
+            echo "Tentativa $tentativa: ainda não."
+            sleep 10
+          done
+          echo "O servidor não ficou pronto em 5 minutos."
+          exit 1
 
       - name: Montar o .env com os segredos
         env:
@@ -50,26 +95,25 @@ jobs:
 
       - name: Enviar a imagem, o compose.yaml e o .env para o servidor
         run: |
-          # Espera o primeiro boot do servidor terminar de instalar o Docker (até 3 minutos)
-          ssh servidor 'timeout 180 sh -c "until docker compose version >/dev/null 2>&1; do sleep 5; done"'
-          ssh servidor 'mkdir -p ~/gestorpro'
-          scp compose.yaml .env servidor:gestorpro/
-          docker save gestorpro-api | gzip | ssh servidor 'gunzip | docker load'
+          ~/liberar.sh && ssh servidor 'mkdir -p ~/gestorpro'
+          ~/liberar.sh && scp compose.yaml .env servidor:gestorpro/
+          ~/liberar.sh && docker save gestorpro-api | gzip | ssh servidor 'gunzip | docker load'
 
       - name: Subir os containers no servidor
-        run: ssh servidor 'cd ~/gestorpro && docker compose up -d --no-build && docker image prune -f'
+        run: |
+          ~/liberar.sh && ssh servidor 'cd ~/gestorpro && docker compose up -d --no-build && docker image prune -f'
 
       - name: Esperar a API responder (401 = no ar)
         run: |
           for tentativa in $(seq 1 24); do
-            codigo=$(curl -s -o /dev/null -m 5 -w '%{http_code}' "http://$EC2_HOST:8080/produtos" || true)
+            codigo=$(curl -s -o /dev/null -m 5 -w '%{http_code}' "http://$IP:8080/produtos" || true)
             echo "Tentativa $tentativa: HTTP $codigo"
             if [ "$codigo" = "401" ]; then
-              echo "API no ar."
+              echo "API no ar em http://$IP:8080"
               exit 0
             fi
             sleep 5
           done
           echo "A API não respondeu em 2 minutos. Log do container:"
-          ssh servidor 'cd ~/gestorpro && docker compose logs --tail 100 api'
+          ~/liberar.sh && ssh servidor 'cd ~/gestorpro && docker compose logs --tail 100 api'
           exit 1

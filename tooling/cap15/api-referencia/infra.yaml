@@ -2,18 +2,13 @@ AWSTemplateFormatVersion: "2010-09-09"
 Description: GestorPRO - servidor EC2 com Docker para rodar a API e o banco
 
 Parameters:
-  # Chave pública SSH (conteúdo do arquivo gestorpro-deploy.pub), colada no console
-  ChavePublica:
-    Type: String
-    Description: Chave publica SSH (linha que comeca com ssh-ed25519)
-
   # Imagem do Amazon Linux 2023 mais recente, buscada no parâmetro público do SSM (sem ID fixo)
   ImagemAmazonLinux:
     Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
     Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64
 
 Resources:
-  # Firewall do servidor: entrada só nas portas 22 (SSH) e 8080 (API), de qualquer origem
+  # Porteiro do servidor: entrada só nas portas 22 (por onde a esteira entra) e 8080 (API)
   GrupoDeSeguranca:
     Type: AWS::EC2::SecurityGroup
     Properties:
@@ -28,20 +23,12 @@ Resources:
           ToPort: 8080
           CidrIp: 0.0.0.0/0
 
-  # Par de chaves criado a partir da chave pública recebida no parâmetro
-  ParDeChaves:
-    Type: AWS::EC2::KeyPair
-    Properties:
-      KeyName: gestorpro-deploy
-      PublicKeyMaterial: !Ref ChavePublica
-
   # Servidor: EC2 t3.small com Amazon Linux 2023, disco de 20 GB gp3, na rede padrão da conta
   Servidor:
     Type: AWS::EC2::Instance
     Properties:
       InstanceType: t3.small
       ImageId: !Ref ImagemAmazonLinux
-      KeyName: !Ref ParDeChaves
       SecurityGroupIds:
         - !GetAtt GrupoDeSeguranca.GroupId
       BlockDeviceMappings:
@@ -79,7 +66,12 @@ Resources:
           echo "/swapfile none swap sw 0 0" >> /etc/fstab
 
 Outputs:
-  # IP público do servidor (vai no segredo EC2_HOST e no vercel.json)
+  # IP público do servidor (a esteira lê daqui; você usa no navegador e no vercel.json)
   IpPublico:
     Description: IP publico do servidor
     Value: !GetAtt Servidor.PublicIp
+
+  # Identificador da instância (a esteira usa para pedir a entrada temporária por SSH)
+  IdDaInstancia:
+    Description: ID da instancia EC2
+    Value: !Ref Servidor
