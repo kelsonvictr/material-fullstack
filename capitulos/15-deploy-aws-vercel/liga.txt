@@ -1,0 +1,123 @@
+COLINHA DO LIGA PONTOS · CAP 15 (deploy AWS + Vercel)
+=====================================================
+Formato: PONTO A <-> PONTO B   |   resposta certa   |   a frase para dizer
+
+
+PARADA 1  (depois da seção 01 · nuvem)
+--------------------------------------
+
+1. infra.yaml (planta) <-> Servidor EC2
+   Missão: você não clicou em "criar máquina" e o servidor apareceu. O que fez a AWS montar?
+   CERTA: A planta: a AWS leu o infra.yaml e criou cada item escrito nele
+   Dizer: infraestrutura em arquivo dá para ler, guardar no Git e desfazer inteira.
+          Apagou a stack, a AWS desmonta tudo.
+
+2. Security group (porteiro) <-> Servidor EC2
+   Missão: um curioso tenta entrar direto no banco pela porta 5432. Quem barra?
+   CERTA: O security group: só as portas 22 e 8080 estão na lista
+   Dizer: o porteiro vem antes de tudo. O JWT só confere quem já passou pela 8080.
+
+
+PARADA 2  (depois do Prompt 1 · a caixa)
+----------------------------------------
+
+3. Seu notebook <-> Imagem Docker
+   Missão: no servidor não existe Java instalado. Como a API roda lá?
+   CERTA: O Dockerfile monta uma imagem com a API e o Java dentro
+   Dizer: a caixa leva tudo de que a API precisa. Onde houver Docker, ela abre igual.
+
+4. Imagem Docker <-> Postgres
+   Missão: a API precisa achar o banco e ninguém escreveu IP. O que apresenta um ao outro?
+   CERTA: O compose.yaml: os dois moram juntos e a API chama o banco pelo nome db
+   Dizer: o compose cria uma rede só dos dois. Por isso a porta do banco
+          nunca precisou abrir para a internet.
+
+
+PARADA 3  (depois do Prompt 5 · no ar)
+--------------------------------------
+
+5. Seu notebook <-> GitHub
+   Missão: você mudou o código. O que faz a mudança sair da sua máquina?
+   CERTA: git push: o commit vai para o repositório
+   Dizer: tudo começa no push. Sem ele, a esteira nem fica sabendo.
+
+6. GitHub <-> GitHub Actions (esteira)
+   Missão: ninguém apertou botão de deploy e a esteira rodou. Por quê?
+   CERTA: O deploy.yml manda rodar a cada push na main
+   Dizer: o arquivo da esteira mora no próprio repositório.
+          O GitHub lê e executa numa máquina dele.
+
+7. GitHub Actions <-> Servidor EC2
+   Missão: a esteira roda numa máquina do GitHub. Como ela mexe na SUA conta da AWS?
+   CERTA: Com a chave da AWS guardada nos Secrets do GitHub
+   Dizer: no cofre, a esteira usa a chave sem ninguém conseguir ler de volta.
+          E no fim da aula a chave é apagada.
+
+
+PARADA 4  (depois do Prompt 7 · vitrine)
+----------------------------------------
+
+8. GitHub <-> Vercel
+   Missão: o front foi para o GitHub e um minuto depois tinha endereço. Quem publicou?
+   CERTA: A Vercel: ela acompanha o repositório e publica a cada push
+   Dizer: são duas esteiras diferentes. A do front é da própria Vercel,
+          sem arquivo nenhum.
+
+9. Vercel <-> Servidor EC2
+   Missão: o site tem cadeado (HTTPS) e a API não. Como o login funciona?
+   CERTA: O navegador só fala com a Vercel, e ela repassa o que começa com /api
+   Dizer: para o navegador existe um endereço só, com cadeado.
+          Quem conversa com a sala é a vitrine, nos bastidores.
+
+10. Celular do cliente <-> Vercel
+    Missão: sua tia abre o link no celular. Com quem o celular conversa primeiro?
+    CERTA: Com a Vercel, pelo endereço .vercel.app com cadeado
+    Dizer: seu notebook pode estar desligado. O sistema mora em máquinas ligadas.
+
+
+TABULEIROS COMPLETOS  (antes de desmontar) · as pontes sobre VOCÊ
+------------------------------------------------------------------
+(as dez de cima já aparecem construídas; faltam estas quatro)
+
+Tabuleiro 1 · a mudança
+
+11. Você <-> Agente de IA
+    Missão: o que garantiu que o agente entregou o que precisava?
+    CERTA: O pedido com regras e um "Pronto quando" que dá para conferir
+    Dizer: quem pede define o que é estar pronto. O 401 foi a prova,
+           não a palavra do agente.
+
+12. Agente de IA <-> Seu notebook
+    Missão: Dockerfile, compose, infra.yaml, deploy.yml. Onde ele deixou tudo?
+    CERTA: Na pasta do projeto, no seu notebook, onde você pode abrir e ler
+    Dizer: o que ele escreveu é seu: dá para ler, corrigir e guardar no Git.
+
+13. Você <-> Servidor EC2
+    Missão: a aula acabou. O que faz a AWS parar de cobrar?
+    CERTA: Apagar a stack no console: a AWS desmonta tudo o que a planta criou
+    Dizer: enquanto a sala existir, o relógio corre. Entregar a sala é parte do trabalho.
+
+Tabuleiro 2 · a esteira e a vitrine
+
+14. Você <-> GitHub Actions
+    Missão: a esteira terminou com X vermelho. O que liga você ao que aconteceu lá?
+    CERTA: A aba Actions do repositório, com o log de cada passo
+    Dizer: o log diz em qual passo quebrou. É o melhor contexto para dar ao agente.
+
+
+RESUMO DE UMA LINHA (cabos)
+---------------------------
+planta -> sala ........ CloudFormation
+porteiro -> sala ...... portas 22 e 8080
+notebook -> caixa ..... Dockerfile
+caixa -> banco ........ compose.yaml
+notebook -> GitHub .... git push
+GitHub -> esteira ..... push na main
+esteira -> sala ....... chave no cofre
+GitHub -> Vercel ...... importar repositório
+Vercel -> sala ........ rewrite /api
+celular -> Vercel ..... HTTPS
+você -> agente ........ prompt + "Pronto quando"
+agente -> notebook .... arquivos no projeto
+você -> sala .......... apagar a stack
+você -> esteira ....... aba Actions
